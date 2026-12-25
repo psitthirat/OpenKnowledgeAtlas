@@ -1,4 +1,4 @@
-// Shared hover tooltip + info-icon (ⓘ) definitions -- used by app.js (map,
+// Shared tooltip (hover, tap and keyboard) + info-button definitions -- used by app.js (map,
 // network, and per-field charts) and by hub_compare.js (cross-field
 // comparison charts on the hub page). Deliberately not wrapped in an IIFE:
 // showTooltip/hideTooltip are meant to be called as bare globals from every
@@ -10,24 +10,47 @@
 
 const tooltipEl = document.getElementById("tooltip");
 
+// Keep the box inside the window, whichever side of the pointer it lands on.
+function placeTooltip(x, y, pad) {
+  const rect = tooltipEl.getBoundingClientRect();
+  const w = document.documentElement.clientWidth, h = window.innerHeight;
+  let left = x + pad, top = y + pad;
+  if (left + rect.width > w - 8) left = x - rect.width - pad;
+  if (top + rect.height > h - 8) top = y - rect.height - pad;
+  tooltipEl.style.left = Math.max(8, Math.min(left, w - rect.width - 8)) + "px";
+  tooltipEl.style.top = Math.max(8, Math.min(top, h - rect.height - 8)) + "px";
+}
+
+let tooltipAnchor = null; // set while a tooltip belongs to a focused element, not a pointer
+
 function showTooltip(html, evt) {
+  tooltipAnchor = null;
   tooltipEl.innerHTML = html;
   tooltipEl.style.opacity = 1;
   moveTooltip(evt);
 }
 
-function moveTooltip(evt) {
-  const pad = 14;
-  let x = evt.clientX + pad;
-  let y = evt.clientY + pad;
-  const rect = tooltipEl.getBoundingClientRect();
-  if (x + rect.width > window.innerWidth) x = evt.clientX - rect.width - pad;
-  if (y + rect.height > window.innerHeight) y = evt.clientY - rect.height - pad;
-  tooltipEl.style.left = x + "px";
-  tooltipEl.style.top = y + "px";
+function moveTooltip(evt) { placeTooltip(evt.clientX, evt.clientY, 14); }
+
+// For keyboard focus, where there is no pointer: place the box by the element,
+// and keep it there while the page scrolls the element into view.
+function showTooltipAt(html, el, at) {
+  tooltipAnchor = () => {
+    const r = el.getBoundingClientRect();
+    const [dx, dy] = at ? at(r) : [Math.min(r.width / 2, 40), r.height - 4];
+    placeTooltip(r.left + dx, r.top + dy, 10);
+  };
+  tooltipEl.innerHTML = html;
+  tooltipEl.style.opacity = 1;
+  tooltipAnchor();
 }
 
-function hideTooltip() { tooltipEl.style.opacity = 0; }
+function hideTooltip() { tooltipAnchor = null; tooltipEl.style.opacity = 0; }
+
+// A tap shows a tooltip and it stays until the next tap, a scroll or Escape.
+document.addEventListener("pointerdown", (evt) => { if (evt.pointerType !== "mouse") hideTooltip(); });
+document.addEventListener("scroll", () => { if (tooltipAnchor) tooltipAnchor(); else hideTooltip(); }, { passive: true, capture: true });
+document.addEventListener("keydown", (evt) => { if (evt.key === "Escape") hideTooltip(); });
 
 // ---------------------------------------------------------------------
 // Metric definitions (info-icon hover, wired via delegation so it covers
@@ -72,16 +95,28 @@ const METRIC_DEFINITIONS = {
   },
 };
 
-document.addEventListener("mousemove", (evt) => {
-  const icon = evt.target.closest(".info-icon");
-  if (!icon) return;
+function infoHtml(icon) {
   const def = METRIC_DEFINITIONS[icon.dataset.metric];
-  if (!def) return;
-  showTooltip(`<div class="tt-title">${def.label}</div><div class="tt-desc">${def.text}</div>`, evt);
+  if (def) return `<div class="tt-title">${def.label}</div><div class="tt-desc">${def.text}</div>`;
+  // An info button can also carry its own text (the journal list in the hero).
+  return icon.dataset.tip || "";
+}
+const infoIcon = (evt) => (evt.target.closest ? evt.target.closest(".info-icon") : null);
+
+document.addEventListener("pointermove", (evt) => {
+  if (evt.pointerType !== "mouse") return;
+  const icon = infoIcon(evt);
+  if (icon) showTooltip(infoHtml(icon), evt);
 });
 document.addEventListener("mouseout", (evt) => {
-  const icon = evt.target.closest(".info-icon");
+  const icon = infoIcon(evt);
   if (!icon) return;
-  if (evt.relatedTarget && evt.relatedTarget.closest(".info-icon") === icon) return;
+  if (evt.relatedTarget && evt.relatedTarget.closest && evt.relatedTarget.closest(".info-icon") === icon) return;
   hideTooltip();
 });
+document.addEventListener("click", (evt) => { const icon = infoIcon(evt); if (icon) showTooltipAt(infoHtml(icon), icon); });
+document.addEventListener("focusin", (evt) => {
+  const icon = infoIcon(evt);
+  if (icon && icon.matches(":focus-visible")) showTooltipAt(infoHtml(icon), icon);
+});
+document.addEventListener("focusout", (evt) => { if (infoIcon(evt)) hideTooltip(); });

@@ -33,43 +33,60 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="shared/style.css?v=28">
+<link rel="preload" href="shared/fonts/DMSerifDisplay-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="shared/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="shared/style.css?v=40">
 </head>
-<body class="viz-root">
+<body class="is-hub">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="OpenKnowledgeAtlas, home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="8" opacity=".75"/><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9" opacity=".4"/><circle cx="16" cy="16" r="3.2" fill="currentColor" stroke="none"/></svg><span class="brand-name">OpenKnowledgeAtlas</span></a>
+    <details class="field-menu">
+      <summary><span>Fields</span></summary>
+      <ul aria-label="Fields">
+        <li><a href="meded/">Health Professions Education</a></li>
+        <li><a href="econ/">Economics &amp; Business</a></li>
+        <li><a href="palli/">Hospice &amp; Palliative Care</a></li>
+      </ul>
+    </details>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/></svg></button>
+  </header>
+  <div id="tooltip" role="tooltip"></div>
 
-  <div id="tooltip"></div>
-
-  <div id="map-layer"></div>
-  <div class="map-vignette"></div>
-
-  <div id="content" style="width:min(1180px, 94vw); margin:0 auto; padding:64px 24px 96px;">
-
-    <header class="glass hero">
-      <p class="hero-eyebrow">Global Epistemic Decolonization</p>
+  <div class="hub-hero">
+    <svg class="polar" viewBox="-200 -200 400 400" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle r="30"/><circle r="62"/><circle r="96"/><circle r="132"/><circle r="170"/><circle r="198"/><path d="M30.0 0.0L198.0 0.0M-30.0 -0.0L-198.0 -0.0"/><path d="M29.0 7.8L191.3 51.2M-29.0 -7.8L-191.3 -51.2"/><path d="M26.0 15.0L171.5 99.0M-26.0 -15.0L-171.5 -99.0"/><path d="M21.2 21.2L140.0 140.0M-21.2 -21.2L-140.0 -140.0"/><path d="M15.0 26.0L99.0 171.5M-15.0 -26.0L-99.0 -171.5"/><path d="M7.8 29.0L51.2 191.3M-7.8 -29.0L-51.2 -191.3"/><path d="M0.0 30.0L0.0 198.0M-0.0 -30.0L-0.0 -198.0"/><path d="M-7.8 29.0L-51.2 191.3M7.8 -29.0L51.2 -191.3"/><path d="M-15.0 26.0L-99.0 171.5M15.0 -26.0L99.0 -171.5"/><path d="M-21.2 21.2L-140.0 140.0M21.2 -21.2L140.0 -140.0"/><path d="M-26.0 15.0L-171.5 99.0M26.0 -15.0L171.5 -99.0"/><path d="M-29.0 7.8L-191.3 51.2M29.0 -7.8L191.3 -51.2"/><circle r="9" fill="currentColor" stroke="none"/></svg>
+    <div class="container">
+      <p class="kicker">Global Epistemic Decolonization</p>
       <h1>OpenKnowledgeAtlas</h1>
-      <p>Social network analysis of academic co-authorship, tracing who collaborates with whom across the
+      <p class="lede">Social network analysis of academic co-authorship, tracing who collaborates with whom across the
         global research system &mdash; and who is structurally left out. Each field below is analysed
         independently with the same method: bibliometric records from OpenAlex, institutional-country
         geocoding, and network/equity analysis against World Bank income classifications.</p>
-    </header>
+    </div>
+  </div>
 
-    <section class="glass panel">
-      <h2>Fields</h2>
+  <main id="main" class="container" tabindex="-1">
+
+    <section id="panel-fields" aria-labelledby="h-fields">
+      <div class="sec-head"><h2 id="h-fields">Fields</h2></div>
       <div class="field-grid">
-        <a class="field-card" href="meded/">
+        <a class="field-card" href="meded/" style="--fc:var(--field-meded)">
           <span class="field-card-eyebrow">Since 2024</span>
           <h3>Health Professions Education</h3>
           <p>Co-authorship patterns across five leading HPE journals, 2015&ndash;2026.</p>
+          <span class="go">View this field</span>
         </a>
-        <a class="field-card" href="econ/">
+        <a class="field-card" href="econ/" style="--fc:var(--field-econ)">
           <span class="field-card-eyebrow">Since 2026</span>
           <h3>Economics &amp; Business</h3>
           <p>Co-authorship patterns across twenty leading economics, finance, and business journals, 2015&ndash;2026.</p>
+          <span class="go">View this field</span>
         </a>
-        <a class="field-card" href="palli/">
+        <a class="field-card" href="palli/" style="--fc:var(--field-palli)">
           <span class="field-card-eyebrow">Since 2026</span>
           <h3>Hospice &amp; Palliative Care</h3>
           <p>Co-authorship patterns across the top 20 hospice and palliative care journals (Google Scholar Metrics), 2015&ndash;2026.</p>
+          <span class="go">View this field</span>
         </a>
         <div class="field-card is-placeholder">
           <span class="field-card-eyebrow">Next</span>
@@ -79,68 +96,74 @@
       </div>
     </section>
 
-    <section class="glass panel" id="panel-compare">
-      <h2>Across fields</h2>
-      <p class="panel-sub">The same structural-equity lens, applied to every field side by side &mdash; how
-        collaboration is shared between high-income and developing-country authors, how tightly each network
-        clusters over time, and who sits at its core.</p>
-
-      <div class="compare-layout">
-        <div class="ts-card compare-hero">
-          <h3>Small-world coefficient over time <span class="info-icon" data-metric="small-world">&#9432;</span></h3>
-          <svg id="chart-compare-smallworld" class="chart" width="100%" height="320"></svg>
-          <div class="ts-legend" id="compare-smallworld-legend"></div>
-        </div>
-
-        <div class="compare-bottom">
-          <div class="ts-card">
-            <h3>Collaboration equity, latest year <span class="info-icon" data-metric="collab-equity">&#9432;</span></h3>
-            <div class="equity-rows" id="compare-equity"></div>
-            <div class="ts-legend" id="compare-equity-legend"></div>
-          </div>
-
-          <div class="ts-card">
-            <h3>Most central countries, by degree centrality <span class="info-icon" data-metric="degree">&#9432;</span></h3>
-            <div class="leaders-columns" id="compare-leaders"></div>
-          </div>
-        </div>
+    <section class="section" id="panel-compare">
+      <div class="sec-head">
+        <h2>Across fields</h2>
+        <p>The same structural-equity lens, applied to every field side by side &mdash; how
+          collaboration is shared between high-income and developing-country authors, how tightly each network
+          clusters over time, who sits at its core, and whether papers about a country include an author based there.</p>
+      </div>
+      <div class="grid-2">
+        <figure class="panel fig" id="fig-compare-place" data-table="compare-place">
+          <figcaption class="fig-head"><h3>When a title names a country, is an author based there?</h3></figcaption>
+          <p class="fig-text">Share of titles with at least one author based in the country named, by that country's income group.</p>
+          <svg id="chart-compare-place" class="chart"></svg>
+          <p class="fig-note" id="compare-place-note"></p>
+        </figure>
+        <figure class="panel fig" data-table="compare-smallworld">
+          <figcaption class="fig-head"><h3>Small-world coefficient over <span class="nb">time <button type="button" class="info-icon" data-metric="small-world" aria-label="What is the small-world coefficient?">i</button></span></h3></figcaption>
+          <p class="fig-text">Above 1, a network is tightly clustered locally and still reachable in a few steps.</p>
+          <svg id="chart-compare-smallworld" class="chart"></svg>
+        </figure>
+        <figure class="panel fig" data-table="compare-equity">
+          <figcaption class="fig-head"><h3>Collaboration equity, latest <span class="nb">year <button type="button" class="info-icon" data-metric="collab-equity" aria-label="What is collaboration equity?">i</button></span></h3></figcaption>
+          <div class="equity-rows" id="compare-equity"></div>
+          <div class="legend" id="compare-equity-legend"></div>
+        </figure>
+        <figure class="panel fig">
+          <figcaption class="fig-head"><h3>Most central countries, by degree <span class="nb">centrality <button type="button" class="info-icon" data-metric="degree" aria-label="What is degree centrality?">i</button></span></h3></figcaption>
+          <div class="leaders-columns" id="compare-leaders"></div>
+          <div class="legend" id="compare-leaders-legend"></div>
+        </figure>
       </div>
     </section>
 
-    <footer class="glass" id="site-footer">
+  </main>
+
+  <footer id="site-footer">
+    <div class="container">
       <div class="footer-col">
         <p class="footer-title">OpenKnowledgeAtlas</p>
-        <p class="footer-sub">A multi-field study of decolonization in academic knowledge networks</p>
-        <p class="footer-authors">P. Sitthirat, et al.</p>
+        <p>A multi-field study of decolonization in academic knowledge networks</p>
+        <p>P. Sitthirat, et al.</p>
       </div>
       <div class="footer-col">
         <p class="footer-label">Source</p>
-        <p class="footer-sources">
-          <a href="https://github.com/psitthirat/OpenKnowledgeAtlas" target="_blank" rel="noopener">github.com/psitthirat/OpenKnowledgeAtlas</a>
-        </p>
-        <p class="footer-label" style="margin-top:12px;">Contact</p>
+        <p><a href="https://github.com/psitthirat/OpenKnowledgeAtlas" target="_blank" rel="noopener">github.com/psitthirat/OpenKnowledgeAtlas</a></p>
+        <p class="footer-label">Contact</p>
         <p><a href="mailto:peerasitsitthirat@gmail.com">peerasitsitthirat@gmail.com</a></p>
       </div>
       <div class="footer-col">
         <p class="footer-label">Share</p>
         <div class="share-row" id="share-row">
-          <button type="button" id="share-copy" title="Copy link" aria-label="Copy link">&#128279;</button>
-          <a id="share-x" href="#" target="_blank" rel="noopener" title="Share on X" aria-label="Share on X">&#120143;</a>
-          <a id="share-linkedin" href="#" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share on LinkedIn">in</a>
-          <a id="share-email" href="#" title="Share by email" aria-label="Share by email">&#9993;</a>
+          <button type="button" id="share-copy" title="Copy link" aria-label="Copy link"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4.2 4.2 0 0 0 6 0l3.2-3.2a4.2 4.2 0 0 0-6-6L12 6M14 10a4.2 4.2 0 0 0-6 0l-3.2 3.2a4.2 4.2 0 0 0 6 6L12 18"/></svg><svg class="i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <a id="share-x" href="#" target="_blank" rel="noopener" title="Share on X" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 4.5 14 15M18.5 4.5l-13 15"/></svg></a>
+          <a id="share-linkedin" href="#" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 10v8.5M10.8 18.5V10M10.8 13.6c.7-2.3 2.5-3.6 4.300-3.6 2.2 0 3.4 1.5 3.4 3.9v4.6"/><circle cx="6" cy="5.6" r=".8" fill="currentColor"/></svg></a>
+          <a id="share-email" href="#" title="Share by email" aria-label="Share by email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a>
         </div>
-        <p class="footer-label" style="margin-top:12px;">Views</p>
-        <p id="view-counter">&#128065;&nbsp;<span id="view-count">&mdash;</span></p>
+        <p class="footer-label">Views</p>
+        <p id="view-counter"><span id="view-count">&mdash;</span></p>
       </div>
-    </footer>
-
-  </div>
+    </div>
+  </footer>
 
   <script src="shared/vendor/d3.v7.min.js"></script>
-  <script src="shared/tooltip.js?v=1"></script>
+  <script src="shared/tooltip.js?v=40"></script>
+  <script src="shared/ui.js?v=40"></script>
   <script src="shared/hub_comparison.js?v=1"></script>
-  <script src="shared/hub_compare.js?v=1"></script>
-  <script src="shared/share.js?v=1"></script>
+  <script src="shared/hub_authorship.js?v=1"></script>
+  <script src="shared/hub_compare.js?v=40"></script>
+  <script src="shared/share.js?v=40"></script>
 
   <!-- Privacy-friendly page-view tracking: https://www.goatcounter.com -->
   <script data-goatcounter="https://psitthirat.goatcounter.com/count"

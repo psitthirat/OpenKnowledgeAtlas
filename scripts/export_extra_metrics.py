@@ -1,0 +1,169 @@
+"""
+Export the two authorship-position measures added in December 2026:
+
+  lead   who leads: how often a country's (or income group's) papers have a
+         first or last author based there, and who holds those positions on
+         papers that join high-income and other countries
+  place  who writes about whom: papers whose title names a country, and whether
+         anyone based in that country is among the authors
+
+Both come from the metadata already saved in data/metadata/<field>/; nothing is
+fetched. Output: dashboard/<field>/extra.js (window.DASHBOARD_EXTRA). The
+original dashboard/<field>/data.js is read by nothing here and never written.
+
+Run from the project root:
+    python3 -m scripts.export_extra_metrics --field meded
+"""
+import argparse
+import json
+import os
+import unicodedata
+
+import geopandas as gpd
+import pandas as pd
+
+from scripts.export_dashboard_data import ISO2_PATCH, LATEST_FULL_YEAR
+from scripts.title_places import places
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INCOME_ORDER = ["High income", "Upper middle income", "Lower middle income", "Low income"]
+
+
+def load_income_groups():
+    world = gpd.read_file(os.path.join(REPO_ROOT, "data/world-map/ne_10m_admin_0_countries.zip"), ignore_geometry=True)
+    inc = pd.read_csv(os.path.join(REPO_ROOT, "data/world-map/country_group.csv"))
+    inc = inc.merge(world[["ADM0_A3", "ISO_A2_EH"]], how="left", left_on="Code", right_on="ADM0_A3")
+    inc["ISO_A2_EH"] = inc["ISO_A2_EH"].fillna(inc["Code"].map(ISO2_PATCH))
+    return inc.dropna(subset=["ISO_A2_EH"]).drop_duplicates("ISO_A2_EH").set_index("ISO_A2_EH")
+
+
+def surname(name):
+    parts = unicodedata.normalize("NFKD", str(name)).split()
+    return parts[-1].lower() if parts else ""
+
+
+def main(field):
+    inc = load_income_groups()
+    base = os.path.join(REPO_ROOT, "data/metadata", field)
+    works = pd.read_csv(os.path.join(base, "works.csv"), usecols=["work_id", "title", "journal_name"])
+    # keep_default_na=False: pandas would otherwise read Namibia's code, NA, as "missing"
+    a = pd.read_csv(
+        os.path.join(base, "authorships.csv"), keep_default_na=False,
+        usecols=["work_id", "publication_year", "author_id", "author_name", "author_position",
+                 "is_corresponding", "institution_country_code"],
+    )
+    a["iso"] = a["institution_country_code"].str.strip("'")
+    a["year"] = a["publication_year"].astype(float).astype(int)
+    a = a[a["year"] <= LATEST_FULL_YEAR + 1]
+    a["group"] = a["iso"].map(inc["Income group"])
+    a["hi"] = a["group"].eq("High income")
+    a["known"] = a["group"].notna()
+    works = works[works["work_id"].isin(a["work_id"])].drop_duplicates("work_id")
+
+    n_authors = a.groupby("work_id").size()
+    multi = set(n_authors[n_authors > 1].index)
+    first = a[a["author_position"] == "first"]
+    # On a single-author paper the only author is "first"; "last" means last of two or more.
+    last = a[(a["author_position"] == "last") & a["work_id"].isin(multi)]
+
+    # -- lead -----------------------------------------------------------------
+    two = a[a["work_id"].isin(n_authors[n_authors == 2].index)]
+    pairs = two.assign(s=two["author_name"].map(surname)).groupby("work_id")["s"].agg(list)
+    alphabetical = float((pairs.map(lambda s: s == sorted(s))).mean())
+
+    def count_by(keys):
+        key = keys if isinstance(keys, list) else [keys]
+        out = pd.DataFrame({
+            "any": a[a["known"]].groupby(key)["work_id"].nunique(),
+            "any_multi": a[a["known"] & a["work_id"].isin(multi)].groupby(key)["work_id"].nunique(),
+            "first": first[first["known"]].groupby(key)["work_id"].nunique(),
+            "last": last[last["known"]].groupby(key)["work_id"].nunique(),
+        }).fillna(0).astype(int)
+        return out.reset_index()
+
+    by_income = count_by("group")
+    by_income["o"] = by_income["group"].map(INCOME_ORDER.index)
+    countries = count_by("iso")
+    countries["economy"] = countries["iso"].map(inc["Economy"])
+    countries["income_group"] = countries["iso"].map(inc["Income group"])
+
+    flags = a.groupby("work_id").agg(hi=("hi", "any"), known=("known", "any"), year=("year", "first"))
+    flags["other"] = a.assign(o=a["known"] & ~a["hi"]).groupby("work_id")["o"].any()
+    mixed = flags[flags["hi"] & flags["other"]]
+    poorer = set(a[a["group"].isin(["Low income", "Lower middle income"])]["work_id"])
+
+    def positions(ids):
+        ids = set(ids)
+        m = a[a["work_id"].isin(ids) & a["known"]]
+        f = first[first["work_id"].isin(ids) & first["known"]]
+        l = last[last["work_id"].isin(ids) & last["known"]]
+        return {
+            "works": len(ids),
+            "authors": len(m), "authors_high": int(m["hi"].sum()),
+            "first": len(f), "first_high": int(f["hi"].sum()),
+            "last": len(l), "last_high": int(l["hi"].sum()),
+        }
+
+    lead = {
+        "order_informative": alphabetical < 0.65,
+        "two_author_works": int(len(pairs)),
+        "two_author_alphabetical_share": round(alphabetical, 4),
+        "works": int(works["work_id"].nunique()),
+        "works_with_corresponding": int(a[a["is_corresponding"].astype(str).eq("True")]["work_id"].nunique()),
+        "by_income": by_income.sort_values("o").drop(columns="o").to_dict("records"),
+        "by_income_year": count_by(["year", "group"]).to_dict("records"),
+        "mixed": positions(mixed.index),
+        "mixed_with_low_or_lower_middle": positions(set(mixed.index) & poorer),
+        "mixed_by_year": [{"year": int(y), **positions(g.index)} for y, g in mixed.groupby("year")],
+        "countries": countries.sort_values("any", ascending=False).to_dict("records"),
+    }
+
+    # -- place ----------------------------------------------------------------
+    iso_of = a.groupby("work_id")["iso"].agg(set)
+    first_of = first.groupby("work_id")["iso"].agg(set)
+    p = works.assign(place=works["title"].map(places))
+    naming = int(p["place"].map(bool).sum())
+    p = p.explode("place").dropna(subset=["place"])
+    p["income_group"] = p["place"].map(inc["Income group"])
+    p["local"] = [c in iso_of[w] for c, w in zip(p["place"], p["work_id"])]
+    p["local_first"] = [c in first_of.get(w, set()) for c, w in zip(p["place"], p["work_id"])]
+    # No local author found, but some author's country is unknown: cannot be judged, so left out.
+    unknown = [(not l) and "" in iso_of[w] for l, w in zip(p["local"], p["work_id"])]
+    judged = p[[not u for u in unknown]]
+
+    def tally(frame, key):
+        return frame.groupby(key).agg(n=("local", "size"), local=("local", "sum"), local_first=("local_first", "sum")).astype(int).reset_index()
+
+    place_income = tally(judged, "income_group")
+    place_income["countries"] = place_income["income_group"].map(judged.groupby("income_group")["place"].nunique())
+    place_income["o"] = place_income["income_group"].map(INCOME_ORDER.index)
+    place_countries = tally(judged, "place").rename(columns={"place": "iso"})
+    place_countries["economy"] = place_countries["iso"].map(inc["Economy"])
+    place_countries["income_group"] = place_countries["iso"].map(inc["Income group"])
+    place = {
+        "works": int(len(works)), "works_naming_a_country": naming,
+        "pairs": int(len(judged)), "pairs_unknown": int(sum(unknown)),
+        "by_income": place_income.sort_values("o").drop(columns="o").to_dict("records"),
+        "countries": place_countries.sort_values("n", ascending=False).to_dict("records"),
+    }
+    # One column of short country profiles by a single UK author makes up much of the
+    # low-income total in palliative care, so the page also states the figure without it.
+    series = judged["title"].str.startswith("Politics and palliative care")
+    if series.any():
+        rest = tally(judged[~series], "income_group")
+        rest["o"] = rest["income_group"].map(INCOME_ORDER.index)
+        place["series"] = {
+            "title": "Politics and palliative care", "pairs": int(series.sum()),
+            "by_income_without": rest.sort_values("o").drop(columns="o").to_dict("records"),
+        }
+
+    out = os.path.join(REPO_ROOT, "dashboard", field, "extra.js")
+    with open(out, "w") as f:
+        f.write("window.DASHBOARD_EXTRA = " + json.dumps({"lead": lead, "place": place}, separators=(",", ":"), ensure_ascii=False) + ";\n")
+    print(field, os.path.getsize(out), "bytes")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--field", required=True)
+    main(parser.parse_args().field)

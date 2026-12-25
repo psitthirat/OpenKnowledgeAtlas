@@ -31,12 +31,11 @@
     if (copyBtn) {
       copyBtn.addEventListener("click", () => {
         navigator.clipboard.writeText(pageUrl).then(() => {
-          const original = copyBtn.textContent;
-          copyBtn.textContent = "✓";
-          copyBtn.classList.add("copied");
+          copyBtn.classList.add("copied"); // style.css swaps the icon for a tick
+          copyBtn.setAttribute("aria-label", "Link copied");
           setTimeout(() => {
-            copyBtn.textContent = original;
             copyBtn.classList.remove("copied");
+            copyBtn.setAttribute("aria-label", "Copy link");
           }, 1500);
         });
       });
