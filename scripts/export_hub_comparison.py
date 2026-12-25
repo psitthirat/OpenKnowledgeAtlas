@@ -48,7 +48,7 @@ def build_field_summary(field, data):
     name = FIELD_NAMES.get(field, field)
 
     # Collaboration equity: normalize each year's High-only / Developing-only /
-    # Mixed counts to shares, so fields of very different size are comparable.
+    # Mixed / Unclassified counts to shares, so fields of very different size are comparable.
     equity_series = []
     for row in sorted(data["collaboration_equity"], key=lambda r: r["year"]):
         total = sum(row.get(k, 0) for k in ("High only", "Developing only", "Mixed", "Unclassified"))
@@ -59,6 +59,7 @@ def build_field_summary(field, data):
             "high_only_share": row.get("High only", 0) / total,
             "developing_only_share": row.get("Developing only", 0) / total,
             "mixed_share": row.get("Mixed", 0) / total,
+            "unclassified_share": row.get("Unclassified", 0) / total,
         })
 
     # Small-world coefficient: one value per cumulative-network year.

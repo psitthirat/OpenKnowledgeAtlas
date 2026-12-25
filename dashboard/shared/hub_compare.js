@@ -24,6 +24,7 @@
     { key: "high_only_share", label: "High-income only", v: "--bloc-high" },
     { key: "mixed_share", label: "Mixed group", v: "--bloc-mixed" },
     { key: "developing_only_share", label: "Developing-country only", v: "--bloc-dev" },
+    { key: "unclassified_share", label: "Income group unknown", v: "--line" },
   ];
   // hub_comparison.js does not say where its last year stops; the field pages do: June 2026.
   const PART_YEARS = { 2026: "January–June 2026" };

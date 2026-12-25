@@ -90,6 +90,9 @@ def main(field):
     print(f"Loading works/authorships for field '{field}'...")
     works_df = pd.read_csv(os.path.join(REPO_ROOT, "data/metadata", field, "works.csv"))
     authorships_df = pd.read_csv(os.path.join(REPO_ROOT, "data/metadata", field, "authorships.csv"))
+    # process.py stores Namibia's code as 'NA', quotes included, so pandas does not
+    # read it as missing. Strip the quotes or it matches no income group and no shape.
+    authorships_df["institution_country_code"] = authorships_df["institution_country_code"].str.strip("'")
 
     income_gr = pd.read_csv(os.path.join(REPO_ROOT, "data/world-map/country_group.csv"))
     income_gr = income_gr.merge(

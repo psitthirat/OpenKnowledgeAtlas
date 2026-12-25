@@ -67,12 +67,15 @@ scripts/
   visualization.py                # Choropleth/bump-chart/network plotting helpers (used inside each field's notebook)
   export_dashboard_data.py         # Exports one field's aggregations to dashboard/<field>/data.js + dashboard/shared/world.js
   export_hub_comparison.py         # Re-aggregates every field's data.js into dashboard/shared/hub_comparison.js for the hub page's cross-field comparison
+  title_places.py                  # Finds country names in paper titles (used by export_extra_metrics.py)
+  export_extra_metrics.py          # "Who leads" and "who is written about" for every field -> dashboard/<field>/extra.js
+  export_hub_authorship.py         # Folds every field's extra.js into dashboard/shared/hub_authorship.js for the hub page
 
 dashboard/
   index.html            # Hub page, links to each field + the cross-field comparison section
   shared/                # style.css, app.js, world.js, vendor/, tooltip.js, share.js -- identical across every field, not duplicated
                             # hub_comparison.js + hub_compare.js are hub-page-only (cross-field comparison data + renderer)
-  meded/, econ/, palli/   # One index.html + data.js per field
+  meded/, econ/, palli/   # One index.html + data.js + extra.js per field
 
 legacy/                # Pre-OpenAlex, Scopus-era pipeline and the original Thailand subanalysis -- kept for reference, not maintained (see legacy/README.md)
 ```
@@ -178,14 +181,15 @@ Then open a field's notebook (e.g. `fields/meded/pipeline.ipynb`) to reproduce t
 analysis, or run the pipeline scripts directly for a given field:
 ```bash
 python3 -m scripts.export_dashboard_data --field meded   # regenerate dashboard/meded/data.js
+python3 -m scripts.export_hub_comparison                 # always run after it, or the hub page shows old numbers
 ```
 
 ---
 
 ## Citation
-**Health Professions Education study**: Sitthirat P, et al. *Decolonizing Health Professions
-Education Research: An Analysis of Global Network Patterns and Equity Implications.* (Preprint /
-Under Review).
+**Health Professions Education study**: Sitthirat P, Yoadsanit S, Limchantra P, et al. Moving Towards
+Decolonizing Health Professions Education Research: An Analysis of Global Network Patterns and Equity
+Implications. *Scientometrics*. 2026. [doi:10.1007/s11192-026-05860-2](https://doi.org/10.1007/s11192-026-05860-2)
 
 ---
 
