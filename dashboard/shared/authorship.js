@@ -13,7 +13,7 @@
     document.querySelectorAll('.toc a[href="#panel-lead"], .toc a[href="#panel-place"]').forEach((a) => a.remove());
     return;
   }
-  const { tok, incomeColor, shortIncome, fmtInt, fmtShare, isNarrow, ttTitle, ttRow, bindTip, frame, textWidth, lines, legend, registerTable, lookup, esc, partYear, INCOME_ORDER } = window.OKA;
+  const { tok, incomeColor, shortIncome, fmtInt, fmtShare, isNarrow, ttTitle, ttRow, bindTip, frame, textWidth, lines, legend, registerTable, lookup, esc, partYear, INCOME_ORDER, leadGap, gapText } = window.OKA;
   const { lead: L, place: P } = X;
   const MIN_JOINT = 20, MIN_PLACE = 10, SMALL_GROUP = 100;
   const pct = (a, b) => fmtShare(a, b);
@@ -60,7 +60,7 @@
             <svg id="chart-lead-year" class="chart"></svg><div class="legend" id="lead-year-legend"></div>
             <p class="fig-note" id="lead-year-note"></p>`)}
         </div>
-        ${lookupFig("lead-countries", "Look up a country", `Papers written with at least one other country, in the ${fmtInt(listed.length)} countries with ${MIN_JOINT} or more of them. Share of authors is the country’s average share of the author list on those papers.`)}
+        ${lookupFig("lead-countries", "Look up a country", `Papers written with at least one other country, in the ${fmtInt(listed.length)} countries with ${MIN_JOINT} or more of them. Share of authors is the country’s average share of the author list on those papers. <span class="up">▲</span> or <span class="down">▼</span> marks a clear gap above or below it: larger than chance alone would usually give for that many papers.`)}
       </div>`;
   }
 
@@ -129,7 +129,7 @@
     const g = f.g.selectAll(".r").data(rows).join("g").attr("transform", (d, i) => `translate(0,${i * step})`);
     g.append("rect").attr("width", f.innerW).attr("height", 24).attr("fill", surface);
     const t = g.append("text").attr("y", 16);
-    t.append("tspan").attr("class", "t1").style("font-weight", 500).style("font-size", "13px").text((d) => d.group);
+    t.append("tspan").attr("class", "t1").style("font-weight", 500).style("font-size", "13px").text((d) => (f.innerW < 290 ? shortIncome(d.group) : d.group));
     if (!narrow) t.append("tspan").attr("dx", 8).text((d) => `${fmtInt(d.joint)} papers`);
     cols.forEach((c) => g.append("text").attr("class", "t1 b").attr("x", c.x).attr("y", 16).attr("text-anchor", "end").text((d) => d[c.key].toFixed(1) + "%"));
     const my = 39;
@@ -244,6 +244,13 @@
   }
 
   // ------------------------------------------------------------ country lists
+  // A mark only where the gap to the share of authors is clear, the same rule as on the map.
+  const withMark = (r, key) => {
+    const g = leadGap(r, key), v = pct(r[`joint_${key}`], r[`joint_${key}_known`]);
+    if (!g.clear) return `<span class="mark"></span>${v}`;
+    const up = g.points > 0;
+    return `<span class="mark ${up ? "up" : "down"}" title="${gapText(g)} its share of authors"><span aria-hidden="true">${up ? "▲" : "▼"}</span></span>${v}<span class="vh">, ${gapText(g)} its share of authors</span>`;
+  };
   function buildLookups() {
     if (L.order_informative) {
       lookup("lead-countries", {
@@ -253,8 +260,8 @@
           { key: "economy", label: "Country", value: (r) => r.economy },
           { key: "joint", label: "Joint papers", value: (r) => r.joint, text: (r) => fmtInt(r.joint) },
           { key: "author_share", label: "Share of authors", value: (r) => r.author_share, text: (r) => pct(r.author_share, 1) },
-          { key: "first", label: "First", value: (r) => share(r.joint_first, r.joint_first_known), text: (r) => pct(r.joint_first, r.joint_first_known) },
-          { key: "last", label: "Last", value: (r) => share(r.joint_last, r.joint_last_known), text: (r) => pct(r.joint_last, r.joint_last_known) },
+          { key: "first", label: "First", value: (r) => share(r.joint_first, r.joint_first_known), text: (r) => withMark(r, "first") },
+          { key: "last", label: "Last", value: (r) => share(r.joint_last, r.joint_last_known), text: (r) => withMark(r, "last") },
         ],
       });
     }

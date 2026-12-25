@@ -7,7 +7,7 @@
   const {
     INCOME_ORDER, tok, incomeColor, shortIncome, isNum, fmtInt, fmtCompact, fmtDec, fmtShare, isNarrow,
     ttTitle, ttRow, bindTip, frame, textWidth, spread, crosshair, lines, legend, registerTable, refreshTable,
-    partYear, MONTHS,
+    partYear, MONTHS, leadGap, gapText,
   } = window.OKA;
 
   const COUNTRY = new Map(DATA.country_stats.map((c) => [c.ISO_A2_EH, c]));
@@ -295,43 +295,47 @@
   // Layer 3: who leads. On papers written with another country: how often the
   // first or last author is from there, against the country's share of the
   // author list. Papers written inside one country are left out, because they
-  // are led from there by definition. Only where author order means something.
+  // are led from there by definition. Only gaps larger than chance would usually
+  // give are coloured. Only where author order means something.
   // ---------------------------------------------------------------------
   const MIN_JOINT = 20;
-  const GAP_STEPS = [-10, -3, 3, 10]; // points above or below the share of authors
+  const BIG_GAP = 10; // points above or below the share of authors
   const canLead = !!(LEAD && LEAD.order_informative);
-  const leadShare = (c, k) => c[`joint_${k}`] / c[`joint_${k}_known`];
   const leadPct = (c, k) => fmtShare(c[`joint_${k}`], c[`joint_${k}_known`]);
-  const leadGap = (c, k) => 100 * (leadShare(c, k) - c.author_share);
-  const fmtGap = (v) => `${v < 0 ? "−" : "+"}${Math.abs(v).toFixed(1)}`;
+  const KEY_NAME = { first: "First author", last: "Last author" };
   const enoughJoint = (c) => c.joint >= MIN_JOINT;
 
   function renderLead() {
     const by = new Map(LEAD.countries.map((c) => [c.iso, c])), key = state.leadKey;
     const get = (d) => by.get(d.properties.ISO_A2_EH);
-    const step = d3.scaleThreshold().domain(GAP_STEPS).range(C.div);
+    const color = (c) => {
+      const { points, clear } = leadGap(c, key);
+      if (!clear) return C.div[2];
+      return Math.abs(points) < BIG_GAP ? C.div[points < 0 ? 1 : 3] : C.div[points < 0 ? 0 : 4];
+    };
 
     const pat = defs.selectAll("pattern").data([0]).join("pattern").attr("id", "hatch").attr("patternUnits", "userSpaceOnUse")
       .attr("width", 5).attr("height", 5).attr("patternTransform", "rotate(45)");
     pat.html(`<rect width="5" height="5" fill="${C.land}"/><rect width="1.2" height="5" fill="${C.muted}" opacity=".7"/>`);
 
-    paintCountries((d) => (enoughJoint(get(d)) ? step(leadGap(get(d), key)) : "url(#hatch)"), (d) => !!get(d), (d) => {
+    paintCountries((d) => (enoughJoint(get(d)) ? color(get(d)) : "url(#hatch)"), (d) => !!get(d), (d) => {
       const c = get(d);
       if (!c) return null;
-      const lead = (k) => `${leadPct(c, k)} (${fmtGap(leadGap(c, k))})`;
       return ttTitle(c.economy)
         + ttRow("Papers with another country", fmtInt(c.joint))
         + (enoughJoint(c)
-          ? ttRow("Share of their authors", fmtShare(c.author_share, 1)) + ttRow("First author from here", lead("first")) + ttRow("Last author from here", lead("last"))
+          ? ttRow("Share of their authors", fmtShare(c.author_share, 1)) + ttRow("First author from here", leadPct(c, "first")) + ttRow("Last author from here", leadPct(c, "last"))
           : ttRow("First and last author", "too few papers"))
-        + ttRow("Income group", c.income_group || "—");
+        + ttRow("Income group", c.income_group || "—")
+        + (enoughJoint(c) ? `<div class="tt-line">${KEY_NAME[key]}: ${gapText(leadGap(c, key))}${leadGap(c, key).clear ? " its share of authors" : " from its share of authors"}</div>` : "");
     }, (iso) => (by.get(iso) || {}).income_group);
 
     document.getElementById("map-legend").innerHTML = `
       <p class="ml-title">${key === "first" ? "First" : "Last"} authors from the country, against its share of all authors on the same papers</p>
-      <div class="ml-steps">${C.div.map((c) => `<i style="background:${c}"></i>`).join("")}</div>
-      <div class="ml-ticks">${GAP_STEPS.map((v, i) => `<span class="mid" style="left:${(i + 1) * 20}%">${v < 0 ? "−" : "+"}${Math.abs(v)}</span>`).join("")}</div>
-      <div class="ml-ends"><span>Leads less</span><span>points</span><span>Leads more</span></div>
+      <div class="ml-steps">${[0, 1, 3, 4].map((i) => `<i style="background:${C.div[i]}"></i>`).join("")}</div>
+      <div class="ml-ticks">${[[25, `−${BIG_GAP}`], [50, "0"], [75, `+${BIG_GAP}`]].map(([at, t]) => `<span class="mid" style="left:${at}%">${t}</span>`).join("")}</div>
+      <div class="ml-ends"><span>Below</span><span>points</span><span>Above</span></div>
+      <div class="ml-row"><i class="sq" style="background:${C.div[2]}"></i>No clear difference</div>
       <div class="ml-row"><i class="sq hatch"></i>Fewer than ${MIN_JOINT} such papers</div>
       <div class="ml-row"><i class="sq" style="background:${C.land}"></i>No papers</div>`;
   }
@@ -358,9 +362,9 @@
     if (state.mapMode === "lead") {
       return {
         caption: `Who leads on papers written with another country, countries with ${MIN_JOINT} or more`, text: [0, 1],
-        head: ["Country", "Income group", "Joint papers", "Share of authors", "First", "Last"],
+        head: ["Country", "Income group", "Joint papers", "Share of authors", "First", "Last", `${KEY_NAME[state.leadKey]}, against share of authors`],
         rows: LEAD.countries.filter((c) => enoughJoint(c) && on(c.income_group)).sort((a, b) => b.joint - a.joint).map((c) => [
-          c.economy, c.income_group || "—", fmtInt(c.joint), fmtShare(c.author_share, 1), leadPct(c, "first"), leadPct(c, "last")]),
+          c.economy, c.income_group || "—", fmtInt(c.joint), fmtShare(c.author_share, 1), leadPct(c, "first"), leadPct(c, "last"), gapText(leadGap(c, state.leadKey))]),
       };
     }
     const totals = aggregateCountryPubs(state.yearMin, state.yearMax);
