@@ -32,6 +32,7 @@ FIELD_NAMES = {
     "econ": "Economics & Business",
     "palli": "Hospice & Palliative Care",
     "devecon": "Development Economics",
+    "hpsr": "Health Policy & Systems",
 }
 
 TOP_N_LEADERS = 5

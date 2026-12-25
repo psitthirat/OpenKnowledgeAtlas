@@ -29,6 +29,9 @@ from scripts.title_places import places
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Above this share of two-author papers in surname order (chance gives 0.5), order says little about who led.
 ALPHABETICAL = 0.65
+# A journal must also pass on three-author papers (chance gives 0.17), so that a journal with few
+# two-author papers is not set aside by luck.
+ALPHABETICAL_THREE = 1 / 3
 # The test with the country authors state is published where it moves a group of 100 or more titles this much.
 STATED_GAP = 0.03
 INCOME_ORDER = ["High income", "Upper middle income", "Lower middle income", "Low income"]
@@ -72,17 +75,21 @@ def main(field):
     last = a[(a["author_position"] == "last") & a["work_id"].isin(multi)]
 
     # -- lead -----------------------------------------------------------------
-    two = a[a["work_id"].isin(n_authors[n_authors == 2].index)]
-    pairs = two.assign(s=two["author_name"].map(surname)).groupby("work_id")["s"].agg(list)
-    ordered = pairs.map(lambda s: s == sorted(s))
+    def in_order(size):
+        some = a[a["work_id"].isin(n_authors[n_authors == size].index)]
+        names = some.assign(s=some["author_name"].map(surname)).groupby("work_id")["s"].agg(list)
+        return names.map(lambda s: s == sorted(s))
+
+    ordered = in_order(2)
     alphabetical = float(ordered.mean())
     informative = alphabetical < ALPHABETICAL
 
     # A field can mix both customs. Journals that list authors by surname are left out of
     # this section, so that a first place always means the same thing.
     every, journals = a, None
-    by_journal = ordered.groupby(ordered.index.map(works.set_index("work_id")["journal_name"])).agg(["mean", "size"])
-    by_surname = by_journal[by_journal["mean"] >= ALPHABETICAL].sort_values("mean", ascending=False)
+    journal_of = works.set_index("work_id")["journal_name"]
+    of_two, of_three = (o.groupby(o.index.map(journal_of)).mean() for o in (ordered, in_order(3)))
+    by_surname = of_two[(of_two >= ALPHABETICAL) & (of_three.reindex(of_two.index) >= ALPHABETICAL_THREE)].sort_values(ascending=False)
     if informative and len(by_surname):
         kept = set(works[~works["journal_name"].isin(by_surname.index)]["work_id"])
         journals = {

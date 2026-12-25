@@ -503,7 +503,7 @@
     const alpha = LEAD && (!LEAD.order_informative || mixed) && state.networkVariant === "network_lic_first_author";
     document.querySelectorAll("[data-variant-note]").forEach((el) => {
       el.hidden = !alpha;
-      el.textContent = !alpha ? "" : mixed ? `${mixed.left_out.length} of the ${mixed.total} journals often list authors alphabetically, so being first there can reflect a surname, not a leading role.`
+      el.textContent = !alpha ? "" : mixed ? `${mixed.left_out.length === 1 ? `One of the ${mixed.total} journals often lists` : `${mixed.left_out.length} of the ${mixed.total} journals often list`} authors alphabetically, so being first there can reflect a surname, not a leading role.`
         : "Authors in this field are mostly listed alphabetically, so being first here often reflects a surname, not a leading role.";
     });
   }
@@ -832,7 +832,7 @@
     }
     if (canLead && LEAD.journals) {
       const { total, left_out: out } = LEAD.journals;
-      document.querySelector("#lead-group .ctl-note").textContent += ` Uses ${total - out.length} of the ${total} journals: the other ${out.length} often list authors by surname.`;
+      document.querySelector("#lead-group .ctl-note").textContent += ` Uses ${total - out.length} of the ${total} journals: the other ${out.length === 1 ? "one often lists" : `${out.length} often list`} authors by surname.`;
     }
     modes.on("click", function () {
       if (this.getAttribute("aria-disabled") === "true") return;

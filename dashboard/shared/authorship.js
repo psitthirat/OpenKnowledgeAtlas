@@ -16,9 +16,10 @@
   const { tok, incomeColor, shortIncome, fmtInt, fmtShare, isNarrow, ttTitle, ttRow, bindTip, frame, textWidth, lines, legend, registerTable, lookup, esc, partYear, INCOME_ORDER, leadGap, gapText, nPoints } = window.OKA;
   const { lead: L, place: P } = X;
   // Some fields mix journals that list authors by surname with journals that don't (L.journals).
-  // The first are left out of "Who leads", and the titles section drops the first-author split.
-  const J = L.journals || null;
-  const showFirst = L.order_informative && !J;
+  // The first are left out of "Who leads". The titles section keeps the first-author split only
+  // where those journals are a small part of the field.
+  const J = L.journals || null, one = J && J.left_out.length === 1;
+  const showFirst = L.order_informative && (!J || J.left_out_works / P.works < 0.1);
   const MIN_JOINT = 20, MIN_PLACE = 10, SMALL_GROUP = 100;
   const pct = (a, b) => fmtShare(a, b);
   const p1 = (v) => v.toFixed(1) + "%";
@@ -59,8 +60,8 @@
     const m = L.mixed, listed = L.countries.filter((c) => c.joint >= MIN_JOINT);
     host.innerHTML = `<div class="sub-head"><h3>Who leads</h3>
         ${J ? `<p>The first author has usually done most of the work and the last author usually heads the group, unless a journal lists authors by surname.
-        In ${J.left_out.length} of this field’s ${J.total} journals that is common: ${pct(J.left_out_alphabetical_share, 1)} of their papers with two authors are in alphabetical order, against 50% by chance.
-        They are left out of this section and of the “Who leads” map: ${J.left_out.map(esc).join(", ")}. In the other ${J.total - J.left_out.length} journals the share is ${alpha}, nearer to chance.</p>`
+        In ${one ? "one" : J.left_out.length} of this field’s ${J.total} journals that is common: ${pct(J.left_out_alphabetical_share, 1)} of ${one ? "its" : "their"} papers with two authors are in alphabetical order, against 50% by chance.
+        ${one ? `That journal, the ${esc(J.left_out[0])}, is left out of this section and of the “Who leads” map.` : `They are left out of this section and of the “Who leads” map: ${J.left_out.map(esc).join(", ")}.`} In the other ${J.total - J.left_out.length} journals the share is ${alpha}, nearer to chance.</p>`
         : `<p>The first author has usually done most of the work and the last author usually heads the group. Order carries that meaning here:
         only ${alpha} of papers with two authors list them alphabetically, about what chance would give (50%).</p>`}
         <p>Only papers written across countries and territories, or across income groups, are counted. A paper written inside one country is always led from there,
@@ -111,7 +112,7 @@
               ${small.length ? `<li>The ${small.join(" and ")} group is small (fewer than ${SMALL_GROUP} titles), so a few papers can move its share.</li>` : ""}
               ${P.stated ? "<li>An author at an international organization counts at its head office, because that is how OpenAlex records it: staff of the World Bank in Kampala count as based in the United States. The note under the chart gives the shares with the country the authors state themselves.</li>" : ""}
               ${L.order_informative ? "" : "<li>Who comes first is not shown, because authors are usually listed alphabetically in this field.</li>"}
-              ${J ? `<li>All ${J.total} journals are counted. Who comes first is not shown, because ${J.left_out.length} of them often list authors alphabetically.</li>` : ""}
+              ${J ? `<li>All ${J.total} journals are counted${showFirst ? `, with the ${J.left_out.map(esc).join(", ")}, where a first place can reflect a surname (${pct(J.left_out_works, P.works)} of papers).` : `. Who comes first is not shown, because ${J.left_out.length} of them often list authors alphabetically.`}</li>` : ""}
             </ul>
           </div>
         </div>
@@ -159,8 +160,10 @@
     g.append("line").attr("x1", 0).attr("x2", f.innerW).attr("y1", my).attr("y2", my).attr("class", "baseline").attr("opacity", .5);
     g.append("line").attr("x1", (d) => x(Math.min(d.a, d.f, d.l))).attr("x2", (d) => x(Math.max(d.a, d.f, d.l))).attr("y1", my).attr("y2", my).attr("stroke", tok("--muted")).attr("stroke-width", 2);
     g.append("line").attr("x1", (d) => x(d.a)).attr("x2", (d) => x(d.a)).attr("y1", my - 11).attr("y2", my + 11).attr("stroke", c0).attr("stroke-width", 3);
-    g.append("rect").attr("x", -5.5).attr("y", -5.5).attr("width", 11).attr("height", 11).attr("rx", 1.5).attr("transform", (d) => `translate(${x(d.l)},${my}) rotate(45)`).attr("fill", c2).attr("stroke", surface).attr("stroke-width", 1.5);
-    g.append("circle").attr("cx", (d) => x(d.f)).attr("cy", my).attr("r", 6.5).attr("fill", c1).attr("stroke", surface).attr("stroke-width", 1.5);
+    // Two marks on nearly the same value step apart up and down, so neither hides the other.
+    const apart = (d) => (Math.abs(x(d.f) - x(d.l)) < 10 ? 6 : 0);
+    g.append("rect").attr("x", -5.5).attr("y", -5.5).attr("width", 11).attr("height", 11).attr("rx", 1.5).attr("transform", (d) => `translate(${x(d.l)},${my + apart(d)}) rotate(45)`).attr("fill", c2).attr("stroke", surface).attr("stroke-width", 1.5);
+    g.append("circle").attr("cx", (d) => x(d.f)).attr("cy", (d) => my - apart(d)).attr("r", 6.5).attr("fill", c1).attr("stroke", surface).attr("stroke-width", 1.5);
     bindTip(g.append("rect").attr("class", "hit").attr("width", f.innerW).attr("height", step), (d) =>
       ttTitle(d.group) + ttRow("Papers across income groups", fmtInt(d.joint)) + ttRow("Average share of the author list", pct(d.author_share, 1), c0)
       + ttRow("First author based there", pct(d.joint_first, d.joint_first_known), c1) + ttRow("Last author based there", pct(d.joint_last, d.joint_last_known), c2));

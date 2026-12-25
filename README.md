@@ -10,8 +10,8 @@ and pipeline, so the project scales by adding fields rather than by rewriting it
 
 It started as a single-field study — *"Decolonizing Health Professions Education Research: An
 Analysis of Global Network Patterns and Equity Implications"* — and has since expanded to a
-second field (Economics & Business), a third (Hospice & Palliative Care) and a fourth (Development
-Economics), with the pipeline and dashboard built to take an Nth field without restructuring.
+second field (Economics & Business), a third (Hospice & Palliative Care), a fourth (Development
+Economics) and a fifth (Health Policy & Systems), with the pipeline and dashboard built to take an Nth field without restructuring.
 
 ---
 
@@ -33,6 +33,7 @@ GitHub Pages, one per field plus a hub page:
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/econ/** — Economics & Business
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/palli/** — Hospice & Palliative Care
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/devecon/** — Development Economics
+- **https://psitthirat.github.io/OpenKnowledgeAtlas/hpsr/** — Health Policy & Systems
 
 Each is a static D3.js app that reads precomputed data bundles, so it needs no server or API
 calls. Any push to `dashboard/` on `main` redeploys it automatically via GitHub Actions
@@ -59,6 +60,7 @@ fields/
   econ/pipeline.ipynb    # Same pipeline, parameterized for Economics & Business
   palli/pipeline.ipynb   # Same pipeline, parameterized for Hospice & Palliative Care
   devecon/pipeline.ipynb # Same pipeline, parameterized for Development Economics
+  hpsr/pipeline.ipynb    # Same pipeline, parameterized for Health Policy & Systems
 
 scripts/
   scrp_article.py         # Scrapes works/authorships from the OpenAlex API
@@ -79,7 +81,7 @@ dashboard/
   index.html            # Hub page, links to each field + the cross-field comparison section
   shared/                # style.css, app.js, world.js, vendor/, tooltip.js, share.js -- identical across every field, not duplicated
                             # hub_comparison.js + hub_compare.js are hub-page-only (cross-field comparison data + renderer)
-  meded/, econ/, palli/, devecon/   # One index.html + data.js + extra.js per field
+  meded/, econ/, palli/, devecon/, hpsr/   # One index.html + data.js + extra.js per field
 
 legacy/                # Pre-OpenAlex, Scopus-era pipeline and the original Thailand subanalysis -- kept for reference, not maintained (see legacy/README.md)
 ```
@@ -136,9 +138,10 @@ re-running it doesn't regenerate a bloated list of things you've already labeled
 1. Add the field's journal/source IDs to `data/source_id.csv` under a new `group` value.
 2. `python3 -m scripts.fetch_field fetch --field <field>`, then
    `python3 -m scripts.fetch_field pending --field <field>` to list the institutions and affiliation
-   strings that have no country yet. Affiliations that state a country are filled in for you; read a
-   sample, label the rest, and merge them (see the loop above) **before** the next
-   step, so that a stated affiliation is always used ahead of the inference from co-authors.
+   strings whose country cannot be read. Strings that state a country are left out, because the next
+   step reads them itself (`read_country` in `scripts/fetch_field.py`). Label what is left, and merge it
+   (see the loop above) **before** the next step, so that a stated affiliation is always used ahead of
+   the inference from co-authors.
 3. `python3 -m scripts.fetch_field clean --field <field>` writes `data/metadata/<field>/`. Copy
    `fields/devecon/pipeline.ipynb` to `fields/<field>/pipeline.ipynb` and change `group` for the
    exploratory figures.
@@ -163,7 +166,8 @@ re-running it doesn't regenerate a bloated list of things you've already labeled
   journal list is authored once in `data/source_id.csv`, with its selection basis noted in that
   field's pipeline notebook -- the Hospice & Palliative Care list, for instance, is the top 20
   publications under Google Scholar Metrics' *Hospice & Palliative Medicine* subcategory, ranked
-  by h5-index.
+  by h5-index. Development Economics and Health Policy & Systems use the same rule, with the
+  *Development Economics* and *Health Policy & Medical Law* subcategories.
 - **Unit**: Country-level co-authorship.
 - **Analysis**: Bibliometrics, SNA (density, modularity, centrality), visualizations with NetworkX and D3.js.
 

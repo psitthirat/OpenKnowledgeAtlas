@@ -26,11 +26,15 @@ from scripts.affiliation_country import stated_country
 
 ROOT = Path(__file__).resolve().parent.parent
 START_DATE, END_DATE = "2015-01-01", "2026-06-30"
-# Some affiliation fields hold only an e-mail address. A university address still tells the
-# country; it is read here instead of being saved to the shared crosswalk, which is public.
+# Some affiliation fields hold only an e-mail address. A university address still tells the country.
 EMAIL = re.compile(r"@[\w.-]*?\.(edu|ac\.uk|[a-z]{2})(?![\w.])", re.I)
 EMAIL_COUNTRY = {"edu": "US", "ac.uk": "GB", "uk": "GB"}
 PERSONAL_MAIL = re.compile(r"@(?:gmail|hotmail|yahoo|outlook|live|icloud|aol)\.", re.I)
+# Bodies in the United States that authors name without a place. Read only where no country is stated.
+US_BODIES = re.compile(
+    r"\bCMS\b|Office of the Actuary|(?<!Africa )\bCDC\b|HIV/AIDS (?:Prevention|Bureau)|\bHRSA\b|Department of Health and Human Services|"
+    r"Medicare and Medicaid|\bMedPAC\b|\bNASHP\b|\bCalPERS\b|MassHealth|\bJAMA\b|Geisinger|Permanente|Elevance Health|Humana\b|Walgreens|"
+    r"Health Care Cost Institute|Robert Graham Center|Johns Hopkins|Dobson DaVanzo|Precision Health Economics|National Birth Equity Collaborative")
 WORK_TYPES = ["article", "review", "book-chapter", "editorial", "conference-abstract"]
 
 
@@ -92,22 +96,31 @@ def email_country(text):
     return EMAIL_COUNTRY.get(ending, ending.upper())
 
 
+def read_country(text):
+    """The country the text states, or the one its e-mail address or a well-known body belongs to."""
+    return stated_country(text) or email_country(text) or ("US" if US_BODIES.search(str(text)) else None)
+
+
 def pending(field):
     _, a = tables(field)
     a = a[~a["raw_affiliation"].str.contains("@", na=False)]
     for kind in ("institution", "affiliation"):
         geocode_workflow.export_pending(a, kind, field)
-    # Fill in what the text itself states; the rest is for a person to label.
+    # clean() reads the country where the text states one, so only the rest is left to label.
+    # That also keeps those lines, many with an author's name, out of the public crosswalk.
     path = Path(geocode_workflow.PENDING_DIR) / f"geocode_affiliation_{field}.csv"
     rows = pd.read_csv(path)
-    rows["institution_country_code"] = rows["raw_affiliation"].map(stated_country)
-    rows.to_csv(path, index=False)
-    print(f"{rows['institution_country_code'].notna().sum():,} of {len(rows):,} affiliations state a country")
+    unread = rows[rows["raw_affiliation"].map(read_country).isna()]
+    unread.to_csv(path, index=False)
+    print(f"{len(rows) - len(unread):,} of {len(rows):,} affiliations state a country; {len(unread):,} are left to label")
 
 
 def clean(field):
     works, a = tables(field)
-    a["institution_country_code"] = a["institution_country_code"].fillna(a["raw_affiliation"].map(email_country))
+    # Labels in the shared crosswalk come first; impute_country_codes() applies them below.
+    labelled = pd.read_csv(geocode_workflow.CROSSWALKS["affiliation"]["path"], usecols=["raw_affiliation"])["raw_affiliation"]
+    unread = a["institution_country_code"].isna() & a["raw_affiliation"].notna() & ~a["raw_affiliation"].isin(labelled)
+    a.loc[unread, "institution_country_code"] = a.loc[unread, "raw_affiliation"].map(read_country)
     out = ROOT / "data/metadata" / field
     out.mkdir(parents=True, exist_ok=True)
     works.to_csv(out / "works.csv", index=False)

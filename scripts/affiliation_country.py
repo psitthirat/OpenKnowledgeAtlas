@@ -11,7 +11,9 @@ affiliation listed. Used to label affiliations OpenAlex could not match
 
 Checked on the development economics records in December 2026: it agrees with
 OpenAlex for 95% of the affiliations that have both, and most of the rest are
-country offices. Of 38 differences read by hand, 36 were right.
+country offices. Of 38 differences read by hand, 36 were right. The health policy
+records, where many authors only write a city in the United States, added the rules
+for Georgia, Cambridge and Beth Israel below.
 """
 import re
 
@@ -47,7 +49,6 @@ MORE = {
     'GB': r"U\.K\.?|London|Oxford|Cambridge(?!,? MA)|Reino Unido",
     'GH': r"Accra",
     'ID': r"Jakarta",
-    'IL': r"Tel Aviv|Jerusalem",
     'IN': r"New Delhi|Mumbai|Bangalore|Bengaluru|Kolkata|Hyderabad|Chennai",
     'IT': r"Italia|Rome(?=\W*$)",
     'JP': r"Tokyo",
@@ -84,7 +85,8 @@ MORE = {
 }
 # Countries whose title pattern is too narrow, or too wide, for an address.
 INSTEAD = {
-    'GE': r"Georgia(?=\W*$)|Tbilisi",
+    'GE': r"Tbilisi|Batumi|Kutaisi",  # "Georgia" alone is read by _georgia()
+    'IL': r"(?<!Beth )Israel|Tel Aviv|Jerusalem",
     'JO': r"Jordan",
     'MX': r"México|(?<!New )Mexico|Mexique",
     'NE': r"Niger(?! Delta| State)|Niamey",
@@ -99,16 +101,31 @@ US_STATES = (
     "Tennessee|Texas|Utah|Vermont|Virginia|Washington|Wisconsin|Wyoming|Boston|Chicago"
 )
 US_CODES = (
-    r"AL|AK|AZ|AR|CA|CO|CT|DE|FL|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|"
+    r"AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|"
     r"NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC|D\.C\."
 )
 # "Hong Kong, China" is Hong Kong, as in OpenAlex.
-NOT_CHINA = [(code, re.compile(place + r"(?:,? ?(?:SAR|S\.A\.R\.?))?\W*(?:P\.? ?R\.? ?|People.s Republic of |Republic of )?(?:China)?\W*$"))
+NOT_CHINA = [(code, re.compile(place + r"(?:,? ?(?:SAR|S\.A\.R\.?|Special Administrative Region))?\W*(?:P\.? ?R\.? ?|People.s Republic of |Republic of )?(?:China)?\W*$"))
              for code, place in (("HK", r"Hong ?Kong"), ("MO", r"Maca[uo]\b"), ("TW", "Taiwan"))]
 
 _NAMES = {**{k: v + ("|" + MORE[k] if k in MORE else "") for k, v in NAMES.items()}, **INSTEAD}
 _PATTERNS = {code: re.compile(r"(?<![\w-])(?:" + names + r")(?![\w])") for code, names in _NAMES.items()}
 _US = re.compile(r"(?<![\w-])(?:" + US_STATES + r")(?![\w])|(?:, ?|\b)(?:" + US_CODES + r")(?:\.|,)?\s*(?:\d{5}(?:-\d{4})?)?\W*$")
+
+# Georgia the country and Georgia the state, told apart by what else the text names.
+_GEORGIA = re.compile(r"(?<![\w-])Georgia(?![\w])")
+_GEORGIA_COUNTRY = re.compile(r"Tbilisi|Batumi|Kutaisi|Georgian|Ilia State|Caucasus|Curatio")
+_GEORGIA_STATE = re.compile(
+    r"Atlanta|Athens|Augusta|Savannah|Macon|Decatur|Smyrna|Duluth|Columbus|Marietta|Roswell|Alpharetta|Statesboro|Kennesaw|Norcross|"
+    r"Oxford|Emory|Morehouse|University of Georgia|Georgia (?:State|Southern|Tech|Institute of Technology)")
+# Cambridge without a state or country: these names place it in Massachusetts.
+_CAMBRIDGE_US = re.compile(r"Harvard|MIT(?![\w])|Massachusetts|National Bureau of Economic Research|Cambridge Health Alliance|Abt Associates")
+
+
+def _georgia(text):
+    if _GEORGIA_COUNTRY.search(text):
+        return "GE"
+    return "US" if _GEORGIA_STATE.search(text) else None
 
 
 def stated_country(text):
@@ -123,9 +140,12 @@ def stated_country(text):
             return code
     hits = [(m.end(), code) for code, pattern in _PATTERNS.items() for m in pattern.finditer(text)]
     hits += [(m.end(), "US") for m in _US.finditer(text)]
+    hits += [(m.end(), _georgia(text)) for m in _GEORGIA.finditer(text)]
     if not hits:
         return None
     end = max(e for e, _ in hits)
+    if text[:end].endswith("Cambridge") and _CAMBRIDGE_US.search(text):
+        return "US"
     codes = {code for e, code in hits if e == end}
     if codes == {"CD", "CG"}:  # "Democratic Republic of the Congo" contains "Republic of the Congo"
         codes = {"CD"}
