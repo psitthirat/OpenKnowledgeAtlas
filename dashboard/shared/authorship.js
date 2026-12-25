@@ -15,6 +15,10 @@
   }
   const { tok, incomeColor, shortIncome, fmtInt, fmtShare, isNarrow, ttTitle, ttRow, bindTip, frame, textWidth, lines, legend, registerTable, lookup, esc, partYear, INCOME_ORDER, leadGap, gapText, nPoints } = window.OKA;
   const { lead: L, place: P } = X;
+  // Some fields mix journals that list authors by surname with journals that don't (L.journals).
+  // The first are left out of "Who leads", and the titles section drops the first-author split.
+  const J = L.journals || null;
+  const showFirst = L.order_informative && !J;
   const MIN_JOINT = 20, MIN_PLACE = 10, SMALL_GROUP = 100;
   const pct = (a, b) => fmtShare(a, b);
   const p1 = (v) => v.toFixed(1) + "%";
@@ -30,6 +34,10 @@
     const all = L.by_income_joint.flatMap((r) => ["first", "last"].map((key) => ({ r, key, g: leadGap(r, key) })));
     const within = all.filter((d) => !d.g.clear);
     const size = (v) => nPoints(v, 1).replace("point", "percentage point");
+    if (within.length > all.length / 2) {
+      const clear = all.filter((d) => d.g.clear).map(({ r, key, g }) => `${key} authors in ${r.group.toLowerCase().replace(/ /g, "-")} countries (${gapText(g)})`);
+      return clear.length ? `Only ${clear.length === 1 ? "one gap is" : `${clear.length} gaps are`} larger than chance alone would usually give: ${clear.join("; ")}. The rest are not clear differences.` : "No gap here is larger than chance alone would usually give.";
+    }
     return within.map(({ r, key, g }) => `${r.group}, ${key} authors: the gap of ${size(g.points)} is within the ${nPoints(g.margin, 1)} that chance alone could give, so it is not a clear difference.`).join(" ")
       + (within.length ? " The other gaps are" : "Every gap here is") + " larger than chance alone would usually give.";
   }
@@ -50,8 +58,11 @@
     }
     const m = L.mixed, listed = L.countries.filter((c) => c.joint >= MIN_JOINT);
     host.innerHTML = `<div class="sub-head"><h3>Who leads</h3>
-        <p>The first author has usually done most of the work and the last author usually heads the group. Order carries that meaning here:
-        only ${alpha} of papers with two authors list them alphabetically, about what chance would give (50%).</p>
+        ${J ? `<p>The first author has usually done most of the work and the last author usually heads the group, unless a journal lists authors by surname.
+        In ${J.left_out.length} of this field’s ${J.total} journals that is common: ${pct(J.left_out_alphabetical_share, 1)} of their papers with two authors are in alphabetical order, against 50% by chance.
+        They are left out of this section and of the “Who leads” map: ${J.left_out.map(esc).join(", ")}. In the other ${J.total - J.left_out.length} journals the share is ${alpha}, nearer to chance.</p>`
+        : `<p>The first author has usually done most of the work and the last author usually heads the group. Order carries that meaning here:
+        only ${alpha} of papers with two authors list them alphabetically, about what chance would give (50%).</p>`}
         <p>Only papers written across countries and territories, or across income groups, are counted. A paper written inside one country is always led from there,
         so it cannot show who leads when countries work together. If position followed the author list, a place would have the same share of first
         and last authors as of all authors.</p></div>
@@ -98,7 +109,9 @@
               <li>Each author counts once, at the first affiliation listed. An author with a second post in the country named is counted elsewhere.</li>
               ${P.pairs_unknown ? `<li>${fmtInt(P.pairs_unknown)} ${P.pairs_unknown === 1 ? "case is" : "cases are"} left out: no author from the country named was found, and the country of at least one author is unknown.</li>` : ""}
               ${small.length ? `<li>The ${small.join(" and ")} group is small (fewer than ${SMALL_GROUP} titles), so a few papers can move its share.</li>` : ""}
+              ${P.stated ? "<li>An author at an international organization counts at its head office, because that is how OpenAlex records it: staff of the World Bank in Kampala count as based in the United States. The note under the chart gives the shares with the country the authors state themselves.</li>" : ""}
               ${L.order_informative ? "" : "<li>Who comes first is not shown, because authors are usually listed alphabetically in this field.</li>"}
+              ${J ? `<li>All ${J.total} journals are counted. Who comes first is not shown, because ${J.left_out.length} of them often list authors alphabetically.</li>` : ""}
             </ul>
           </div>
         </div>
@@ -219,7 +232,7 @@
   }
 
   function drawPlace() {
-    const order = L.order_informative, c1 = tok("--series-1"), soft = tok("--series-1-soft"), track = tok("--track");
+    const order = showFirst, c1 = tok("--series-1"), soft = tok("--series-1-soft"), track = tok("--track");
     const rows = withoutSeries ? P.series.by_income_without : P.by_income;
     const kinds = order
       ? [{ label: "First author based there", color: c1 }, { label: "Only another author based there", color: soft }, { label: "No author based there", color: track }]
@@ -247,6 +260,10 @@
       const low = g[g.length - 1];
       note.innerHTML = `${fmtInt(P.series.pairs)} of the ${fmtInt(P.pairs)} cases are one series of short country profiles by a single author in the United Kingdom, “${esc(P.series.title)}”.
         Without it, ${pct(low.w.local, low.w.n)} of titles naming a ${low.r.income_group.toLowerCase()} country have an author based there (${pct(low.r.local, low.r.n)} with it).`;
+    } else if (P.stated) {
+      const was = (g) => P.by_income.find((d) => d.income_group === g), last = P.stated.by_income.length - 1;
+      note.textContent = "Counting the country the authors state in their affiliation, instead of the head office of their institution, the shares are "
+        + P.stated.by_income.map((d, i) => `${i === last ? "and " : ""}${pct(d.local, d.n)} for ${d.income_group.toLowerCase().replace(/ /g, "-")} countries${i === last ? ` (${pct(was(d.income_group).local, d.n)} in the chart)` : ""}`).join(", ") + ".";
     } else note.textContent = "The figure at the right of each bar is the share with at least one author based in the country named.";
     registerTable("place-income", () => ({
       caption: `Titles that name a country${withoutSeries ? ", without the series" : ""}`,
@@ -284,7 +301,7 @@
         { key: "economy", label: "Country named", value: (r) => r.economy },
         { key: "n", label: "Titles", value: (r) => r.n, text: (r) => fmtInt(r.n) },
         { key: "local", label: "Any author there", value: (r) => share(r.local, r.n), text: (r) => fmtShare(r.local, r.n, 0) },
-        ...(L.order_informative ? [{ key: "first", label: "First author there", value: (r) => share(r.local_first, r.n), text: (r) => fmtShare(r.local_first, r.n, 0) }] : []),
+        ...(showFirst ? [{ key: "first", label: "First author there", value: (r) => share(r.local_first, r.n), text: (r) => fmtShare(r.local_first, r.n, 0) }] : []),
       ],
     });
   }

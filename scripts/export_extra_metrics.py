@@ -22,10 +22,15 @@ import unicodedata
 import geopandas as gpd
 import pandas as pd
 
+from scripts.affiliation_country import stated_country
 from scripts.export_dashboard_data import ISO2_PATCH, LATEST_FULL_YEAR
 from scripts.title_places import places
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Above this share of two-author papers in surname order (chance gives 0.5), order says little about who led.
+ALPHABETICAL = 0.65
+# The test with the country authors state is published where it moves a group of 100 or more titles this much.
+STATED_GAP = 0.03
 INCOME_ORDER = ["High income", "Upper middle income", "Lower middle income", "Low income"]
 
 
@@ -50,7 +55,7 @@ def main(field):
     a = pd.read_csv(
         os.path.join(base, "authorships.csv"), keep_default_na=False,
         usecols=["work_id", "publication_year", "author_id", "author_name", "author_position",
-                 "is_corresponding", "institution_country_code"],
+                 "is_corresponding", "institution_country_code", "raw_affiliation"],
     )
     a["iso"] = a["institution_country_code"].str.strip("'")
     a["year"] = a["publication_year"].astype(float).astype(int)
@@ -69,7 +74,25 @@ def main(field):
     # -- lead -----------------------------------------------------------------
     two = a[a["work_id"].isin(n_authors[n_authors == 2].index)]
     pairs = two.assign(s=two["author_name"].map(surname)).groupby("work_id")["s"].agg(list)
-    alphabetical = float((pairs.map(lambda s: s == sorted(s))).mean())
+    ordered = pairs.map(lambda s: s == sorted(s))
+    alphabetical = float(ordered.mean())
+    informative = alphabetical < ALPHABETICAL
+
+    # A field can mix both customs. Journals that list authors by surname are left out of
+    # this section, so that a first place always means the same thing.
+    every, journals = a, None
+    by_journal = ordered.groupby(ordered.index.map(works.set_index("work_id")["journal_name"])).agg(["mean", "size"])
+    by_surname = by_journal[by_journal["mean"] >= ALPHABETICAL].sort_values("mean", ascending=False)
+    if informative and len(by_surname):
+        kept = set(works[~works["journal_name"].isin(by_surname.index)]["work_id"])
+        journals = {
+            "total": int(works["journal_name"].nunique()), "left_out": by_surname.index.tolist(),
+            "left_out_works": int(len(works) - len(kept)),
+            "left_out_alphabetical_share": round(float(ordered[~ordered.index.isin(kept)].mean()), 4),
+        }
+        a, first, last = (frame[frame["work_id"].isin(kept)] for frame in (a, first, last))
+        ordered = ordered[ordered.index.isin(kept)]
+        alphabetical = float(ordered.mean())
 
     def count_by(keys):
         key = keys if isinstance(keys, list) else [keys]
@@ -143,10 +166,10 @@ def main(field):
         }
 
     lead = {
-        "order_informative": alphabetical < 0.65,
-        "two_author_works": int(len(pairs)),
+        "order_informative": informative,
+        "two_author_works": int(len(ordered)),
         "two_author_alphabetical_share": round(alphabetical, 4),
-        "works": int(works["work_id"].nunique()),
+        "works": int(a["work_id"].nunique()),
         "works_with_corresponding": int(a[a["is_corresponding"].astype(str).eq("True")]["work_id"].nunique()),
         "by_income": by_income.sort_values("o").drop(columns="o").to_dict("records"),
         "by_income_joint": joint_income.to_dict("records"),
@@ -155,11 +178,13 @@ def main(field):
         "mixed_with_low_or_lower_middle": positions(set(mixed.index) & poorer),
         "mixed_by_year": [{"year": int(y), **positions(g.index)} for y, g in mixed.groupby("year")],
         "countries": countries.sort_values("any", ascending=False).to_dict("records"),
+        **({"journals": journals} if journals else {}),
     }
+    a = every
 
     # -- place ----------------------------------------------------------------
     iso_of = a.groupby("work_id")["iso"].agg(set)
-    first_of = first.groupby("work_id")["iso"].agg(set)
+    first_of = a[a["author_position"] == "first"].groupby("work_id")["iso"].agg(set)
     p = works.assign(place=works["title"].map(places))
     naming = int(p["place"].map(bool).sum())
     p = p.explode("place").dropna(subset=["place"])
@@ -195,6 +220,19 @@ def main(field):
             "title": "Politics and palliative care", "pairs": int(series.sum()),
             "by_income_without": rest.sort_values("o").drop(columns="o").to_dict("records"),
         }
+
+    # OpenAlex gives an author the home country of the institution, so staff of a country
+    # office count at the head office. The same titles again, with the country authors state.
+    b = a[a["work_id"].isin(judged["work_id"])]
+    said = b["raw_affiliation"].map(dict((x, stated_country(x)) for x in b["raw_affiliation"].unique())).str.strip("'")
+    stated_of = b.assign(said=said.fillna(b["iso"])).groupby("work_id")["said"].agg(set)
+    again = judged.assign(local=[c in stated_of[w] for c, w in zip(judged["place"], judged["work_id"])])
+    stated = tally(again, "income_group").drop(columns="local_first").set_index("income_group").reindex(INCOME_ORDER).dropna()
+    before = place_income.set_index("income_group")
+    moved = ((stated["local"] - before["local"]) / before["n"]).abs()[before["n"] >= 100].max()
+    print(f"  country as stated by the authors moves a group by up to {100 * moved:.1f} points")
+    if moved >= STATED_GAP:
+        place["stated"] = {"by_income": stated.astype(int).reset_index().to_dict("records")}
 
     out = os.path.join(REPO_ROOT, "dashboard", field, "extra.js")
     with open(out, "w") as f:

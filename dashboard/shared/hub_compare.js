@@ -12,10 +12,10 @@
   // One colour per field, defined and checked in style.css as --field-<slug>.
   // A new field needs its own, validated against the others in both themes.
   const fieldColor = (slug) => tok(`--field-${slug}`) || tok("--muted");
-  const SHORT = { econ: "Economics", meded: "Health prof. ed.", palli: "Palliative care" };
+  const SHORT = { econ: "Economics", meded: "Health prof. ed.", palli: "Palliative care", devecon: "Dev. economics" };
   const shortName = (f) => SHORT[f.slug] || f.name;
   // The narrowest phones have no room for the full end labels.
-  const TINY = { econ: "Econ.", meded: "HPE", palli: "Palliative" };
+  const TINY = { econ: "Econ.", meded: "HPE", palli: "Palliative", devecon: "Dev. econ." };
   const fmtPct = (v) => (v * 100).toFixed(0) + "%";
   const fmt3 = (v) => (v === null || v === undefined ? "—" : v.toFixed(3));
 
@@ -75,9 +75,10 @@
       tip: (r) => ttTitle(`${r.group} countries named`) + data.map((f) => { const c = cell(f, r.group); return ttRow(f.name, `${fmtShare(c.local, c.n)} of ${fmtInt(c.n)}`, fieldColor(f.slug)); }).join(""),
     });
     const s = data.filter((f) => f.series), low = INCOME_ORDER[3];
-    document.getElementById("compare-place-note").textContent = "Only a country’s name in the title counts, and high-income studies often leave the country out. The low-income groups are the smallest: "
-      + data.map((f) => `${fmtInt(cell(f, low).n)} titles in ${f.name}`).join(", ") + "."
-      + s.map((f) => { const w = f.series.by_income_without.find((r) => r.income_group === low); return ` In ${f.name}, a series of short country profiles by one author lowers the figure; without it the low-income share is ${fmtShare(w.local, w.n, 0)}.`; }).join("");
+    document.getElementById("compare-place-note").textContent = "Only a country’s name in the title counts, and high-income studies often leave the country out. Titles naming a low-income country: "
+      + data.map((f) => `${fmtInt(cell(f, low).n)} in ${f.name}`).join(", ") + "."
+      + s.map((f) => { const w = f.series.by_income_without.find((r) => r.income_group === low); return ` In ${f.name}, a series of short country profiles by one author lowers the figure; without it the low-income share is ${fmtShare(w.local, w.n, 0)}.`; }).join("")
+      + data.filter((f) => f.stated).map((f) => { const w = f.stated.by_income.find((r) => r.income_group === low); return ` In ${f.name}, some authors work in a country office but are counted at the head office abroad; by the country they state themselves the low-income share is ${fmtShare(w.local, w.n, 0)}.`; }).join("");
     registerTable("compare-place", () => ({
       caption: "Titles that name a country: titles counted, and share with an author based there", head: ["Income group of the country named", ...data.flatMap((f) => [`${f.name}, titles`, `${f.name}, share`])],
       rows: INCOME_ORDER.map((g) => [g, ...data.flatMap((f) => { const c = cell(f, g); return c ? [fmtInt(c.n), fmtShare(c.local, c.n)] : ["—", "—"]; })]),

@@ -10,8 +10,8 @@ and pipeline, so the project scales by adding fields rather than by rewriting it
 
 It started as a single-field study — *"Decolonizing Health Professions Education Research: An
 Analysis of Global Network Patterns and Equity Implications"* — and has since expanded to a
-second field (Economics & Business) and a third (Hospice & Palliative Care), with the pipeline
-and dashboard now built to take a fourth or Nth field without restructuring.
+second field (Economics & Business), a third (Hospice & Palliative Care) and a fourth (Development
+Economics), with the pipeline and dashboard built to take an Nth field without restructuring.
 
 ---
 
@@ -32,6 +32,7 @@ GitHub Pages, one per field plus a hub page:
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/meded/** — Health Professions Education
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/econ/** — Economics & Business
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/palli/** — Hospice & Palliative Care
+- **https://psitthirat.github.io/OpenKnowledgeAtlas/devecon/** — Development Economics
 
 Each is a static D3.js app that reads precomputed data bundles, so it needs no server or API
 calls. Any push to `dashboard/` on `main` redeploys it automatically via GitHub Actions
@@ -57,9 +58,12 @@ fields/
   meded/pipeline.ipynb   # Scrape -> clean -> geocode -> SNA for Health Professions Education
   econ/pipeline.ipynb    # Same pipeline, parameterized for Economics & Business
   palli/pipeline.ipynb   # Same pipeline, parameterized for Hospice & Palliative Care
+  devecon/pipeline.ipynb # Same pipeline, parameterized for Development Economics
 
 scripts/
   scrp_article.py         # Scrapes works/authorships from the OpenAlex API
+  fetch_field.py            # Command-line fetch (resumable, keeps full records) and clean for one field
+  affiliation_country.py    # Reads the country an affiliation states (country offices, unmatched strings)
   geocode_workflow.py       # Fills institution_country_code from the shared crosswalk; export/merge loop for new institutions (see below)
   process.py                 # Affiliation-string parsing utilities
   geocoder.py                  # NLP + Google Maps geocoding (legacy fallback, not used by the current pipeline — see legacy/README.md)
@@ -75,7 +79,7 @@ dashboard/
   index.html            # Hub page, links to each field + the cross-field comparison section
   shared/                # style.css, app.js, world.js, vendor/, tooltip.js, share.js -- identical across every field, not duplicated
                             # hub_comparison.js + hub_compare.js are hub-page-only (cross-field comparison data + renderer)
-  meded/, econ/, palli/   # One index.html + data.js + extra.js per field
+  meded/, econ/, palli/, devecon/   # One index.html + data.js + extra.js per field
 
 legacy/                # Pre-OpenAlex, Scopus-era pipeline and the original Thailand subanalysis -- kept for reference, not maintained (see legacy/README.md)
 ```
@@ -130,21 +134,27 @@ re-running it doesn't regenerate a bloated list of things you've already labeled
 
 ## Adding a new field
 1. Add the field's journal/source IDs to `data/source_id.csv` under a new `group` value.
-2. Copy `fields/econ/pipeline.ipynb` to `fields/<field>/pipeline.ipynb`, change `group = "econ"`
-   to `group = "<field>"`, and run it top to bottom (scrape → clean → geocode → SNA).
-3. If rows are still missing a country code after the notebook's automatic imputation, run the
-   geocode export/label/merge loop above for the new institutions/affiliations, then re-run the
-   notebook's geocoding cell.
-4. Run `python3 -m scripts.export_dashboard_data --field <field>` to generate
-   `dashboard/<field>/data.js`.
-5. Copy `dashboard/econ/` to `dashboard/<field>/`, edit the hero copy and meta tags in
+2. `python3 -m scripts.fetch_field fetch --field <field>`, then
+   `python3 -m scripts.fetch_field pending --field <field>` to list the institutions and affiliation
+   strings that have no country yet. Affiliations that state a country are filled in for you; read a
+   sample, label the rest, and merge them (see the loop above) **before** the next
+   step, so that a stated affiliation is always used ahead of the inference from co-authors.
+3. `python3 -m scripts.fetch_field clean --field <field>` writes `data/metadata/<field>/`. Copy
+   `fields/devecon/pipeline.ipynb` to `fields/<field>/pipeline.ipynb` and change `group` for the
+   exploratory figures.
+4. Run `python3 -m scripts.export_dashboard_data --field <field>` and
+   `python3 -m scripts.export_extra_metrics --field <field>` to generate `data.js` and `extra.js`
+   in `dashboard/<field>/`.
+5. Copy `dashboard/devecon/index.html` to `dashboard/<field>/`, edit the hero copy and meta tags in
    `index.html` (paths already point at `../shared/`, no need to touch those).
-6. Add a card for the new field on `dashboard/index.html`'s hub page, and a `FIELD_NAMES`
-   entry in `scripts/export_hub_comparison.py`.
-7. Run `python3 -m scripts.export_hub_comparison` to fold the new field into the hub
+6. Add a card for the new field on `dashboard/index.html`'s hub page, a link in every page's field
+   menu, and a `FIELD_NAMES` entry in `scripts/export_hub_comparison.py`.
+7. Run `python3 -m scripts.export_hub_comparison` and `python3 -m scripts.export_hub_authorship`
+   to fold the new field into the hub
    page's cross-field comparison (collaboration equity, small-world coefficient, most
-   central countries). If this is the 3rd field or beyond, `dashboard/shared/hub_compare.js`
-   also needs a new validated color added to `FIELD_COLOR_VARS` -- see the dataviz skill.
+   central countries). A new field also needs its own colour,
+   `--field-<slug>` in `dashboard/shared/style.css` (light and dark, checked against the other field colours
+   for colour-blind readers), and short names in `dashboard/shared/hub_compare.js`.
 
 ---
 

@@ -499,10 +499,12 @@
   };
   function updateNetworkVariantLabel() {
     setText("network-stats-variant-label", VARIANT_LABELS[state.networkVariant]);
-    const alpha = LEAD && !LEAD.order_informative && state.networkVariant === "network_lic_first_author";
+    const mixed = LEAD && LEAD.journals;
+    const alpha = LEAD && (!LEAD.order_informative || mixed) && state.networkVariant === "network_lic_first_author";
     document.querySelectorAll("[data-variant-note]").forEach((el) => {
       el.hidden = !alpha;
-      el.textContent = alpha ? "Authors in this field are mostly listed alphabetically, so being first here often reflects a surname, not a leading role." : "";
+      el.textContent = !alpha ? "" : mixed ? `${mixed.left_out.length} of the ${mixed.total} journals often list authors alphabetically, so being first there can reflect a surname, not a leading role.`
+        : "Authors in this field are mostly listed alphabetically, so being first here often reflects a surname, not a leading role.";
     });
   }
 
@@ -827,6 +829,10 @@
       const note = document.getElementById("lead-off-note");
       note.hidden = false;
       note.textContent = LEAD ? "“Who leads” is off for this field: authors are usually listed alphabetically, so their order says little about who led." : "“Who leads” has no data for this field.";
+    }
+    if (canLead && LEAD.journals) {
+      const { total, left_out: out } = LEAD.journals;
+      document.querySelector("#lead-group .ctl-note").textContent += ` Uses ${total - out.length} of the ${total} journals: the other ${out.length} often list authors by surname.`;
     }
     modes.on("click", function () {
       if (this.getAttribute("aria-disabled") === "true") return;

@@ -78,6 +78,7 @@
   --field-econ: #4a78e0;
   --field-meded: #2cb487;
   --field-palli: #cf3065;
+  --field-devecon: #c98a1b;
   --shadow: 0 8px 24px rgba(0, 0, 0, .45);
 }
 
@@ -119,6 +120,7 @@
   --field-econ: #034cb3;
   --field-meded: #2a946f;
   --field-palli: #9b2a42;
+  --field-devecon: #a86f00;
   --shadow: 0 8px 24px rgba(15, 22, 32, .16);
 }
 
@@ -244,7 +246,10 @@ button { cursor: pointer; }
 .seg button:hover { color: var(--text); }
 .seg button[aria-pressed="true"]:hover { color: var(--bg); }
 select {
-  width: 100%; min-height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 6px 10px; font-size: var(--fs-small);
+  width: 100%; min-height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 6px 32px 6px 10px; font-size: var(--fs-small);
+  /* Safari ignores the height above on its own select box, so the arrow is drawn here. */
+  -webkit-appearance: none; appearance: none; background-repeat: no-repeat; background-size: 5px 5px; background-position: right 17px center, right 12px center;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-2) 50%), linear-gradient(135deg, var(--text-2) 50%, transparent 50%);
 }
 .year-range { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; color: var(--text); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
 .range-slider { position: relative; height: 32px; }
@@ -430,14 +435,15 @@ a.field-card:hover { background: var(--surface-2); border-color: var(--line); }
 .field-card h3 { font: 400 1.5rem/1.18 var(--serif); margin: 10px 0 10px; }
 .field-card p { font-size: var(--fs-small); margin: 0; }
 .field-card .go { margin-top: auto; padding-top: 14px; color: var(--accent); font-size: var(--fs-small); font-weight: 600; }
-.field-card.is-placeholder { background: transparent; border-style: dashed; border-color: var(--line); }
+/* A full-width strip, so it never sits alone in a row however many fields there are. */
+.field-card.is-placeholder { grid-column: 1 / -1; min-height: 0; background: transparent; border-style: dashed; border-color: var(--line); }
 .field-card.is-placeholder h3 { color: var(--text-2); }
 .equity-rows { display: grid; gap: 18px; }
 .equity-row > span { display: block; font-size: var(--fs-small); color: var(--text); margin-bottom: 5px; }
 .equity-bar { display: flex; gap: 2px; height: 22px; border-radius: 4px; overflow: hidden; }
 .equity-bar span { display: block; min-width: 2px; }
-.leaders-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.leaders-col h4 { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 6px; min-height: 3.4em; display: flex; align-items: flex-end; }
+.leaders-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; }
+.leaders-col h4 { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 6px; display: flex; align-items: flex-end; }
 .leaders-list { list-style: none; margin: 0; padding: 0; font-size: .86rem; font-variant-numeric: tabular-nums; }
 .leaders-list li { display: grid; grid-template-columns: 1.3em 10px minmax(0, 1fr) auto; gap: 6px; align-items: baseline; padding: 4px 0; }
 .leaders-list .rank { color: var(--muted); }
@@ -481,6 +487,7 @@ a.field-card:hover { background: var(--surface-2); border-color: var(--line); }
 @media (max-width: 1180px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .leaders-col h4 { min-height: 3.4em; }
 }
 @media (max-width: 960px) {
   .split, .grid-3, .grid-7-5, .sec-head { grid-template-columns: minmax(0, 1fr); }

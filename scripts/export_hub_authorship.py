@@ -26,7 +26,7 @@ def main():
             "order_informative": extra["lead"]["order_informative"],
             "place_by_income": extra["place"]["by_income"],
             "mixed": extra["lead"]["mixed"],
-            **({"series": extra["place"]["series"]} if "series" in extra["place"] else {}),
+            **{key: extra["place"][key] for key in ("series", "stated") if key in extra["place"]},
         })
     out = os.path.join(SHARED_DIR, "hub_authorship.js")
     with open(out, "w") as f:

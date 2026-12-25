@@ -31,6 +31,7 @@ FIELD_NAMES = {
     "meded": "Health Professions Education",
     "econ": "Economics & Business",
     "palli": "Hospice & Palliative Care",
+    "devecon": "Development Economics",
 }
 
 TOP_N_LEADERS = 5
