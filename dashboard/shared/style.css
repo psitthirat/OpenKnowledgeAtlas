@@ -428,20 +428,18 @@ svg.chart { display: block; width: 100%; overflow: visible; font-family: var(--s
 .hub-hero .polar { position: absolute; right: max(-150px, calc((100vw - 1440px) / 2 - 90px)); top: 50%; width: min(680px, 62vw); aspect-ratio: 1; transform: translateY(-50%); color: var(--accent); opacity: .5; pointer-events: none; -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); }
 .hub-hero .polar * { vector-effect: non-scaling-stroke; }
 .hub-hero .lede { max-width: 56ch; }
-.field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.field-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+/* Three cards per row; the last row stretches, so any number of fields fills the grid. */
+.field-grid > * { grid-column: span 2; }
+.field-grid > :nth-child(3n+1):nth-last-child(2), .field-grid > :nth-child(3n+2):last-child { grid-column: span 3; }
+.field-grid > :nth-child(3n+1):last-child { grid-column: 1 / -1; }
 .field-card { display: flex; flex-direction: column; padding: 18px 20px 20px; border: 1px solid var(--hair); border-radius: 12px; background: var(--surface); color: var(--text-2); text-decoration: none; min-height: 212px; transition: border-color .15s, background .15s; }
 a.field-card:hover { background: var(--surface-2); border-color: var(--line); }
 .field-card-eyebrow { color: var(--muted); font-size: .82rem; display: flex; align-items: center; gap: 8px; }
-.field-card-eyebrow::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--fc, transparent); border: 1.5px dashed var(--fc, var(--muted)); border-style: solid; }
-.is-placeholder .field-card-eyebrow::before { border-style: dashed; }
+.field-card-eyebrow::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--fc, transparent); border: 1.5px solid var(--fc, var(--muted)); }
 .field-card h3 { font: 400 1.5rem/1.18 var(--serif); margin: 10px 0 10px; }
 .field-card p { font-size: var(--fs-small); margin: 0; }
 .field-card .go { margin-top: auto; padding-top: 14px; color: var(--accent); font-size: var(--fs-small); font-weight: 600; }
-.field-card.is-placeholder { background: transparent; border-style: dashed; border-color: var(--line); }
-/* When the fields fill their rows, a full-width strip instead of a card alone in the next row. */
-@media (min-width: 1181px) { .field-card.is-placeholder:nth-child(3n+1) { grid-column: 1 / -1; min-height: 0; } }
-@media (min-width: 621px) and (max-width: 1180px) { .field-card.is-placeholder:nth-child(2n+1) { grid-column: 1 / -1; min-height: 0; } }
-.field-card.is-placeholder h3 { color: var(--text-2); }
 .equity-rows { display: grid; gap: 18px; }
 .equity-row > span { display: block; font-size: var(--fs-small); color: var(--text); margin-bottom: 5px; }
 .equity-bar { display: flex; gap: 2px; height: 22px; border-radius: 4px; overflow: hidden; }
@@ -491,6 +489,8 @@ a.field-card:hover { background: var(--surface-2); border-color: var(--line); }
 @media (max-width: 1180px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field-grid > :nth-child(n):nth-child(n) { grid-column: auto; }
+  .field-grid > :nth-child(odd):last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 960px) {
   .split, .grid-3, .grid-7-5, .sec-head { grid-template-columns: minmax(0, 1fr); }
@@ -551,6 +551,7 @@ a.field-card:hover { background: var(--surface-2); border-color: var(--line); }
   .hub-hero .polar { display: none; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 18px; }
   .field-grid { grid-template-columns: minmax(0, 1fr); }
+  .field-grid > :nth-child(n):nth-child(n) { grid-column: auto; }
   .field-card { min-height: 0; }
 }
 @media (max-width: 349px) { .is-hub .brand-name { display: none; } }
