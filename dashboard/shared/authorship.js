@@ -13,16 +13,26 @@
     document.querySelectorAll('.toc a[href="#panel-lead"], .toc a[href="#panel-place"]').forEach((a) => a.remove());
     return;
   }
-  const { tok, incomeColor, shortIncome, fmtInt, fmtShare, isNarrow, ttTitle, ttRow, bindTip, frame, textWidth, lines, legend, registerTable, lookup, esc, partYear, INCOME_ORDER, leadGap, gapText } = window.OKA;
+  const { tok, incomeColor, shortIncome, fmtInt, fmtShare, isNarrow, ttTitle, ttRow, bindTip, frame, textWidth, lines, legend, registerTable, lookup, esc, partYear, INCOME_ORDER, leadGap, gapText, nPoints } = window.OKA;
   const { lead: L, place: P } = X;
   const MIN_JOINT = 20, MIN_PLACE = 10, SMALL_GROUP = 100;
   const pct = (a, b) => fmtShare(a, b);
+  const p1 = (v) => v.toFixed(1) + "%";
   const share = (a, b) => (b ? (100 * a) / b : null);
 
   // ------------------------------------------------------------------ markup
   const figure = (key, title, body, tag = "h4") => `<figure class="panel fig" data-table="${key}"><figcaption class="fig-head"><${tag}>${title}</${tag}></figcaption>${body}</figure>`;
   const incomeKey = `<div class="legend income-key">${INCOME_ORDER.map((g) => `<span class="legend-item"><i class="swatch" style="background:var(${window.OKA.INCOME_VAR[g]})"></i>${shortIncome(g)}</span>`).join("")}</div>`;
   const lookupFig = (id, title, note) => `<div class="panel fig fill"><div class="fill-in"><h4>${title}</h4><p class="fig-note">${note}</p>${incomeKey}<div id="${id}"></div></div></div>`;
+
+  // Which gaps in the income chart chance alone could give, said from the data.
+  function incomeGaps() {
+    const all = L.by_income_joint.flatMap((r) => ["first", "last"].map((key) => ({ r, key, g: leadGap(r, key) })));
+    const within = all.filter((d) => !d.g.clear);
+    const size = (v) => nPoints(v, 1).replace("point", "percentage point");
+    return within.map(({ r, key, g }) => `${r.group}, ${key} authors: the gap of ${size(g.points)} is within the ${nPoints(g.margin, 1)} that chance alone could give, so it is not a clear difference.`).join(" ")
+      + (within.length ? " The other gaps are" : "Every gap here is") + " larger than chance alone would usually give.";
+  }
 
   function buildLead() {
     const host = document.getElementById("panel-lead");
@@ -42,25 +52,25 @@
     host.innerHTML = `<div class="sub-head"><h3>Who leads</h3>
         <p>The first author has usually done most of the work and the last author usually heads the group. Order carries that meaning here:
         only ${alpha} of papers with two authors list them alphabetically, about what chance would give (50%).</p>
-        <p>Only papers written across countries, or across income groups, are counted. A paper written inside one country is always led from there,
+        <p>Only papers written across countries and territories, or across income groups, are counted. A paper written inside one country is always led from there,
         so it cannot show who leads when countries work together. If position followed the author list, a place would have the same share of first
         and last authors as of all authors.</p></div>
       <div class="grid-7-5">
         <div class="stack">
           ${figure("lead-mixed", "Papers that join high-income and other countries", `
-            <p class="fig-text">Authors in high-income countries are <strong>${pct(m.authors_high, m.authors)}</strong> of all authors on these
-              ${fmtInt(m.works)} papers, <strong>${pct(m.first_high, m.first)}</strong> of first authors and <strong>${pct(m.last_high, m.last)}</strong> of last authors.</p>
+            <p class="fig-text">On these ${fmtInt(m.works)} papers, authors in high-income countries are on average <strong>${pct(m.author_share_high, 1)}</strong> of the author list,
+              but <strong>${pct(m.first_high, m.first)}</strong> of first authors and <strong>${pct(m.last_high, m.last)}</strong> of last authors.</p>
             <div class="legend top" id="lead-mixed-legend"></div><svg id="chart-lead-mixed" class="chart"></svg>`)}
           ${figure("lead-income", "First and last authors, by income group", `
             <p class="fig-text">Papers whose authors span two or more income groups. For each group on a paper: its average share of the author list,
               and how often the first or last author is based there.</p>
             <div class="legend top" id="lead-income-legend"></div><svg id="chart-lead-income" class="chart"></svg>
-            <p class="fig-note">A paper counts once in every group on it, so the groups can’t be added up. The share of authors is averaged paper by paper, so it can differ slightly from the figure above. The axis does not start at zero.</p>`)}
+            <p class="fig-note">A paper counts once in every group on it, so the groups can’t be added up. ${incomeGaps()} The axis does not start at zero.</p>`)}
           ${figure("lead-year", "High-income share by year, on papers that join high-income and other countries", `
             <svg id="chart-lead-year" class="chart"></svg><div class="legend" id="lead-year-legend"></div>
             <p class="fig-note" id="lead-year-note"></p>`)}
         </div>
-        ${lookupFig("lead-countries", "Look up a country", `Papers written with at least one other country, in the ${fmtInt(listed.length)} countries with ${MIN_JOINT} or more of them. Share of authors is the country’s average share of the author list on those papers. <span class="up">▲</span> or <span class="down">▼</span> marks a clear gap above or below it: larger than chance alone would usually give for that many papers.`)}
+        ${lookupFig("lead-countries", "Look up a country", `Papers written with at least one other country, in the ${fmtInt(listed.length)} countries with ${MIN_JOINT} or more of them. Share of authors is the country’s average share of the author list on those papers. <span class="up">▲</span> or <span class="down">▼</span> marks clearly more or fewer than that share: a gap larger than chance alone would usually give on those papers.`)}
       </div>`;
   }
 
@@ -139,9 +149,9 @@
     g.append("rect").attr("x", -5.5).attr("y", -5.5).attr("width", 11).attr("height", 11).attr("rx", 1.5).attr("transform", (d) => `translate(${x(d.l)},${my}) rotate(45)`).attr("fill", c2).attr("stroke", surface).attr("stroke-width", 1.5);
     g.append("circle").attr("cx", (d) => x(d.f)).attr("cy", my).attr("r", 6.5).attr("fill", c1).attr("stroke", surface).attr("stroke-width", 1.5);
     bindTip(g.append("rect").attr("class", "hit").attr("width", f.innerW).attr("height", step), (d) =>
-      ttTitle(d.group) + ttRow("Papers across income groups", fmtInt(d.joint)) + ttRow("Share of all authors", pct(d.author_share, 1), c0)
+      ttTitle(d.group) + ttRow("Papers across income groups", fmtInt(d.joint)) + ttRow("Average share of the author list", pct(d.author_share, 1), c0)
       + ttRow("First author based there", pct(d.joint_first, d.joint_first_known), c1) + ttRow("Last author based there", pct(d.joint_last, d.joint_last_known), c2));
-    legend("lead-income-legend", [{ label: "Share of all authors", color: c0, kind: "tick" }, { label: "First author", color: c1, kind: "swatch" }, { label: "Last author", color: c2, kind: "dia" }]);
+    legend("lead-income-legend", [{ label: "Average share of the author list", color: c0, kind: "tick" }, { label: "First author", color: c1, kind: "swatch" }, { label: "Last author", color: c2, kind: "dia" }]);
     registerTable("lead-income", () => ({
       caption: "Papers whose authors span two or more income groups", head: ["Income group", "Joint papers", "Share of authors", "First", "Last"],
       rows: L.by_income_joint.map((r) => [r.group, fmtInt(r.joint), pct(r.author_share, 1), pct(r.joint_first, r.joint_first_known), pct(r.joint_last, r.joint_last_known)]),
@@ -164,36 +174,38 @@
   function drawLeadMixed() {
     const m = L.mixed, hi = tok("--bloc-high"), dev = tok("--bloc-dev");
     const rows = [
-      { label: "All authors", n: m.authors, h: m.authors_high }, { label: "First authors", n: m.first, h: m.first_high }, { label: "Last authors", n: m.last, h: m.last_high },
+      // The baseline is averaged paper by paper, so a paper with a very long author list counts once, like any other.
+      { label: "Average share of the author list", papers: m.works, v: 100 * m.author_share_high },
+      { label: "First authors", papers: m.first, h: m.first_high, v: share(m.first_high, m.first) }, { label: "Last authors", papers: m.last, h: m.last_high, v: share(m.last_high, m.last) },
     ];
     const step = 50;
     const f = frame("chart-lead-mixed", { height: rows.length * step + 22, label: "High-income share of authors on mixed papers", margin: { top: 2, right: 0, bottom: 20, left: 0 } });
     const x = d3.scaleLinear().domain([0, 100]).range([0, f.innerW]);
     rows.forEach((r, i) => {
-      const g = f.g.append("g").attr("transform", `translate(0,${i * step})`), v = share(r.h, r.n);
+      const g = f.g.append("g").attr("transform", `translate(0,${i * step})`), { v } = r;
+      const cell = (n, p) => (r.h === undefined ? p1(p) : `${fmtInt(n)} (${p1(p)})`);
       g.append("text").attr("class", "t1").style("font-weight", 500).style("font-size", "13px").attr("y", 13).text(r.label);
       g.append("text").attr("class", "t1 b").attr("y", 13).attr("x", f.innerW).attr("text-anchor", "end").text(v.toFixed(1) + "%");
       segments(g, x, [{ v, color: hi }, { v: 100 - v, color: dev }], 20, 20);
       bindTip(g.append("rect").attr("class", "hit").attr("width", f.innerW).attr("height", step - 4), () =>
-        ttTitle(r.label) + ttRow("Based in high-income countries", `${fmtInt(r.h)} (${pct(r.h, r.n)})`, hi) + ttRow("Based in other countries", `${fmtInt(r.n - r.h)} (${pct(r.n - r.h, r.n)})`, dev));
+        ttTitle(r.label) + ttRow("Based in high-income countries", cell(r.h, v), hi) + ttRow("Based in other countries", cell(r.papers - r.h, 100 - v), dev) + ttRow("Papers", fmtInt(r.papers)));
     });
-    // Their share of all authors, carried down as the yardstick for the two leading places.
-    const ref = x(share(m.authors_high, m.authors));
+    // Their share of the author list, carried down as the yardstick for the two leading places.
+    const ref = x(rows[0].v);
     f.g.append("line").attr("x1", ref).attr("x2", ref).attr("y1", 16).attr("y2", f.innerH + 2).attr("stroke", tok("--text")).attr("stroke-width", 1.5).attr("stroke-dasharray", "6 4");
-    f.g.append("text").attr("class", "t2").attr("x", ref).attr("y", f.innerH + 16).attr("text-anchor", "middle").text(`Their share of all authors, ${pct(m.authors_high, m.authors)}`);
+    f.g.append("text").attr("class", "t2").attr("x", ref).attr("y", f.innerH + 16).attr("text-anchor", "middle").text(`Their share of the author list, ${p1(rows[0].v)}`);
     legend("lead-mixed-legend", [{ label: "Based in high-income countries (% shown)", color: hi }, { label: "Based in other countries", color: dev }], "sq");
     registerTable("lead-mixed", () => ({
-      caption: `Authors of the ${fmtInt(m.works)} papers joining high-income and other countries`, head: ["Position", "Authors", "In high-income countries", "Share"],
-      rows: rows.map((r) => [r.label, fmtInt(r.n), fmtInt(r.h), pct(r.h, r.n)]),
+      caption: `Authors of the ${fmtInt(m.works)} papers joining high-income and other countries`, head: ["Position", "Papers", "Based in high-income countries", "Share"],
+      rows: rows.map((r) => [r.label, fmtInt(r.papers), r.h === undefined ? "—" : fmtInt(r.h), p1(r.v)]),
     }));
   }
 
   function drawLeadYear() {
-    const rows = L.mixed_by_year.map((r) => ({ year: r.year, works: r.works, all: share(r.authors_high, r.authors), first: share(r.first_high, r.first), last: share(r.last_high, r.last) }));
-    const S = [{ key: "all", label: "All authors", color: tok("--bloc-mixed") }, { key: "first", label: "First authors", color: tok("--series-1") }, { key: "last", label: "Last authors", color: tok("--series-2") }];
+    const rows = L.mixed_by_year.map((r) => ({ year: r.year, works: r.works, all: 100 * r.author_share_high, first: share(r.first_high, r.first), last: share(r.last_high, r.last) }));
+    const S = [{ key: "all", label: "Average share of the author list", color: tok("--bloc-mixed") }, { key: "first", label: "First authors", color: tok("--series-1") }, { key: "last", label: "Last authors", color: tok("--series-2") }];
     const vals = rows.flatMap((r) => S.map((s) => r[s.key]));
     const part = partYear(DASHBOARD_DATA.summary.date_max);
-    const p1 = (v) => v.toFixed(1) + "%";
     lines("chart-lead-year", {
       rows, series: S.map((s) => ({ ...s, end: Math.round(rows[rows.length - 1][s.key]) + "%" })), fmt: p1, axisFmt: (v) => v + "%", height: 200, name: "High-income share by year",
       dashedFrom: part.year ? part.year - 1 : undefined,
@@ -249,7 +261,7 @@
     const g = leadGap(r, key), v = pct(r[`joint_${key}`], r[`joint_${key}_known`]);
     if (!g.clear) return `<span class="mark"></span>${v}`;
     const up = g.points > 0;
-    return `<span class="mark ${up ? "up" : "down"}" title="${gapText(g)} its share of authors"><span aria-hidden="true">${up ? "▲" : "▼"}</span></span>${v}<span class="vh">, ${gapText(g)} its share of authors</span>`;
+    return `<span class="mark ${up ? "up" : "down"}" title="${gapText(g)} than its share of authors"><span aria-hidden="true">${up ? "▲" : "▼"}</span></span>${v}<span class="vh">, ${gapText(g)} than its share of authors</span>`;
   };
   function buildLookups() {
     if (L.order_informative) {

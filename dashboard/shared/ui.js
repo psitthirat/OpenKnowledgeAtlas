@@ -34,19 +34,20 @@
     return m < 11 ? { year: d.getFullYear(), name: `January–${MONTHS[m]} ${d.getFullYear()}`, note: (mark) => `${mark} ${d.getFullYear()} covers January to ${MONTHS[m]} only.` } : { year: null, name: "", note: () => "" };
   }
 
-  // Who leads, one country and one position (key "first" or "last"): the gap in
-  // points between its share of that position and its share of the author list,
-  // on papers written with another country. "Clear" means larger than chance
-  // alone would usually give for that many papers (95%, normal approximation).
+  // Who leads, one country or income group and one position (key "first" or
+  // "last"): the gap in points between its share of that position and its share
+  // of the author list, on joint papers. The margin comes with the data: how far
+  // the share could move by chance alone, given each paper's own author list.
   function leadGap(c, key) {
-    const p = c.author_share, n = c[`joint_${key}_known`], gap = c[`joint_${key}`] / n - p;
-    return { points: 100 * gap, clear: Math.abs(gap) > 1.96 * Math.sqrt((p * (1 - p)) / n) };
+    const gap = c[`joint_${key}`] / c[`joint_${key}_known`] - c.author_share, margin = c[`margin_${key}`];
+    const points = 100 * gap, clear = Math.abs(gap) > margin;
+    // Whole points, unless rounding would make a clear gap look equal to its margin.
+    const d = clear && Math.round(Math.abs(points)) === Math.round(100 * margin) ? 1 : 0;
+    return { points, clear, margin: 100 * margin, d };
   }
-  const gapText = ({ points, clear }) => {
-    if (!clear) return "no clear difference";
-    const n = Math.round(Math.abs(points));
-    return `${n} ${n === 1 ? "point" : "points"} ${points < 0 ? "below" : "above"}`;
-  };
+  const nPoints = (v, d) => { const t = Math.abs(v).toFixed(d); return `${t} ${t === "1" ? "point" : "points"}`; };
+  const gapText = ({ points, clear, d }) => (clear ? `${nPoints(points, d)} ${points < 0 ? "fewer" : "more"}` : "no clear difference");
+  const marginText = ({ margin, d }) => `Chance alone: up to ${nPoints(margin, d)} either way`;
 
   const themeFns = [], resizeFns = [];
   const isNarrow = () => window.matchMedia("(max-width: 760px)").matches;
@@ -386,7 +387,7 @@
 
   window.OKA = {
     INCOME_ORDER, INCOME_VAR, tok, incomeColor, shortIncome, isNum, fmtInt, fmtCompact, fmtDec, fmtShare, esc, isNarrow,
-    ttTitle, ttRow, bindTip, frame, textWidth, spread, crosshair, lines, legend, registerTable, refreshTable, lookup, ready, partYear, MONTHS, leadGap, gapText,
+    ttTitle, ttRow, bindTip, frame, textWidth, spread, crosshair, lines, legend, registerTable, refreshTable, lookup, ready, partYear, MONTHS, leadGap, gapText, marginText, nPoints,
     onTheme: (fn) => themeFns.push(fn), onResize: (fn) => resizeFns.push(fn),
   };
 })();

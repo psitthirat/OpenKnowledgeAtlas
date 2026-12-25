@@ -7,7 +7,7 @@
   const {
     INCOME_ORDER, tok, incomeColor, shortIncome, isNum, fmtInt, fmtCompact, fmtDec, fmtShare, isNarrow,
     ttTitle, ttRow, bindTip, frame, textWidth, spread, crosshair, lines, legend, registerTable, refreshTable,
-    partYear, MONTHS, leadGap, gapText,
+    partYear, MONTHS, leadGap, gapText, marginText, nPoints,
   } = window.OKA;
 
   const COUNTRY = new Map(DATA.country_stats.map((c) => [c.ISO_A2_EH, c]));
@@ -302,7 +302,13 @@
   const BIG_GAP = 10; // points above or below the share of authors
   const canLead = !!(LEAD && LEAD.order_informative);
   const leadPct = (c, k) => fmtShare(c[`joint_${k}`], c[`joint_${k}_known`]);
-  const KEY_NAME = { first: "First author", last: "Last author" };
+  const KEY_NAME = { first: "First authors", last: "Last authors" };
+  const gapLine = (c, key) => {
+    const g = leadGap(c, key);
+    return g.clear
+      ? `${g.points < 0 ? "Fewer" : "More"} ${key} authors than its share of authors, by ${nPoints(g.points, g.d).replace("point", "percentage point")}`
+      : `${KEY_NAME[key]}: no clear difference from its share of authors`;
+  };
   const enoughJoint = (c) => c.joint >= MIN_JOINT;
 
   function renderLead() {
@@ -327,14 +333,14 @@
           ? ttRow("Share of their authors", fmtShare(c.author_share, 1)) + ttRow("First author from here", leadPct(c, "first")) + ttRow("Last author from here", leadPct(c, "last"))
           : ttRow("First and last author", "too few papers"))
         + ttRow("Income group", c.income_group || "—")
-        + (enoughJoint(c) ? `<div class="tt-line">${KEY_NAME[key]}: ${gapText(leadGap(c, key))}${leadGap(c, key).clear ? " its share of authors" : " from its share of authors"}</div>` : "");
+        + (enoughJoint(c) ? `<div class="tt-line">${gapLine(c, key)}<br>${marginText(leadGap(c, key))}</div>` : "");
     }, (iso) => (by.get(iso) || {}).income_group);
 
     document.getElementById("map-legend").innerHTML = `
-      <p class="ml-title">${key === "first" ? "First" : "Last"} authors from the country, against its share of all authors on the same papers</p>
+      <p class="ml-title">Fewer or more ${key} authors than the country’s share of authors on the same papers</p>
       <div class="ml-steps">${[0, 1, 3, 4].map((i) => `<i style="background:${C.div[i]}"></i>`).join("")}</div>
       <div class="ml-ticks">${[[25, `−${BIG_GAP}`], [50, "0"], [75, `+${BIG_GAP}`]].map(([at, t]) => `<span class="mid" style="left:${at}%">${t}</span>`).join("")}</div>
-      <div class="ml-ends"><span>Below</span><span>points</span><span>Above</span></div>
+      <div class="ml-ends"><span>Fewer</span><span>percentage points</span><span>More</span></div>
       <div class="ml-row"><i class="sq" style="background:${C.div[2]}"></i>No clear difference</div>
       <div class="ml-row"><i class="sq hatch"></i>Fewer than ${MIN_JOINT} such papers</div>
       <div class="ml-row"><i class="sq" style="background:${C.land}"></i>No papers</div>`;
@@ -362,7 +368,7 @@
     if (state.mapMode === "lead") {
       return {
         caption: `Who leads on papers written with another country, countries with ${MIN_JOINT} or more`, text: [0, 1],
-        head: ["Country", "Income group", "Joint papers", "Share of authors", "First", "Last", `${KEY_NAME[state.leadKey]}, against share of authors`],
+        head: ["Country", "Income group", "Joint papers", "Share of authors", "First", "Last", `${KEY_NAME[state.leadKey]} against share of authors, percentage points`],
         rows: LEAD.countries.filter((c) => enoughJoint(c) && on(c.income_group)).sort((a, b) => b.joint - a.joint).map((c) => [
           c.economy, c.income_group || "—", fmtInt(c.joint), fmtShare(c.author_share, 1), leadPct(c, "first"), leadPct(c, "last"), gapText(leadGap(c, state.leadKey))]),
       };
@@ -735,6 +741,8 @@
       while (s.length > 1 && !fits()) { s = s.slice(0, -1); this.textContent = s.trimEnd() + "…"; }
       if (this.textContent !== full) d3.select(this).append("title").text(full);
     }).classed("was", (d) => !!d.d.was);
+    const none = g.append("text").attr("class", "bump-none").attr("text-anchor", "middle").attr("y", innerH * .4);
+    none.selectAll("tspan").data(["No listed country is in the", "selected income groups"]).join("tspan").attr("x", innerW / 2).attr("dy", (d, i) => (i ? "1.35em" : 0)).text((d) => d);
     const badge = f.s.append("text").attr("class", "bump-badge").attr("x", margin.left + innerW).attr("y", 12);
 
     const highlight = (country) => {
@@ -743,6 +751,7 @@
       groups.forEach((d) => d.el.attr("opacity", shown(d) ? 1 : .1).style("pointer-events", isOn(d.income) || shown(d) ? null : "none"));
       g.selectAll(".bump-line").attr("stroke-width", (d) => (country && d.country === country ? 3.5 : 2));
       labels.attr("opacity", ({ d }) => (shown(d) ? 1 : .2));
+      none.attr("display", country || groups.some((d) => isOn(d.income)) ? "none" : null);
       badge.text(!country ? "" : here ? here.economy : "Not in this chart");
     };
     highlighters.set(svgId, highlight);

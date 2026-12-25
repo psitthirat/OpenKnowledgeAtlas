@@ -104,17 +104,23 @@ def main(field):
         share["l_known"] = share["work_id"].isin(set(l["work_id"]))
         out = share.groupby(key).agg(joint=("work_id", "nunique"), author_share=("share", "mean"),
                                      joint_first_known=("f_known", "sum"), joint_last_known=("l_known", "sum"))
+        # How far from author_share the position share would stray, 95 times in 100, if each
+        # paper drew its first (last) author at random from its own author list.
+        share["v"] = share["share"] * (1 - share["share"])
+        for pos, flag in (("first", "f_known"), ("last", "l_known")):
+            g = share[share[flag]].groupby(key)
+            out[f"margin_{pos}"] = (1.96 * g["v"].sum() ** 0.5 / g.size()).round(4)
         out["joint_first"] = f.groupby(key)["work_id"].nunique()
         out["joint_last"] = l.groupby(key)["work_id"].nunique()
         out = out.fillna(0)
         out["author_share"] = out["author_share"].round(4)
-        ints = [c for c in out if c != "author_share"]
+        ints = [c for c in out if c.startswith("joint")]
         out[ints] = out[ints].astype(int)
         return out
 
     joint_income = joint("group").reindex(INCOME_ORDER).dropna().rename_axis("group").reset_index()
     countries = countries.merge(joint("iso").reset_index(), on="iso", how="left").fillna(
-        {c: 0 for c in ["joint", "author_share", "joint_first_known", "joint_last_known", "joint_first", "joint_last"]})
+        {c: 0 for c in ["joint", "author_share", "margin_first", "margin_last", "joint_first_known", "joint_last_known", "joint_first", "joint_last"]})
     for c in ["joint", "joint_first_known", "joint_last_known", "joint_first", "joint_last"]:
         countries[c] = countries[c].astype(int)
 
@@ -130,6 +136,7 @@ def main(field):
         l = last[last["work_id"].isin(ids) & last["known"]]
         return {
             "works": len(ids),
+            "author_share_high": round(float(m.groupby("work_id")["hi"].mean().mean()), 4),  # averaged paper by paper
             "authors": len(m), "authors_high": int(m["hi"].sum()),
             "first": len(f), "first_high": int(f["hi"].sum()),
             "last": len(l), "last_high": int(l["hi"].sum()),
