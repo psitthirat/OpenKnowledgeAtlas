@@ -87,6 +87,37 @@ def main(field):
     countries["economy"] = countries["iso"].map(inc["Economy"])
     countries["income_group"] = countries["iso"].map(inc["Income group"])
 
+    # The shares above count papers written entirely inside one country or group as "led
+    # there", so places that mostly publish on their own score high whoever leads when
+    # they work with others. The joint tables keep only papers that cross a border:
+    # first and last places held, against the place's average share of the author list.
+    def joint(key):
+        k = a[a["known"]]
+        span = k.groupby("work_id")[key].nunique()
+        ids = set(span[span > 1].index)
+        k = k[k["work_id"].isin(ids)]
+        share = k.groupby(["work_id", key]).size() / k.groupby("work_id").size()
+        share = share.reset_index(name="share")
+        f = first[first["work_id"].isin(ids) & first["known"]]
+        l = last[last["work_id"].isin(ids) & last["known"]]
+        share["f_known"] = share["work_id"].isin(set(f["work_id"]))
+        share["l_known"] = share["work_id"].isin(set(l["work_id"]))
+        out = share.groupby(key).agg(joint=("work_id", "nunique"), author_share=("share", "mean"),
+                                     joint_first_known=("f_known", "sum"), joint_last_known=("l_known", "sum"))
+        out["joint_first"] = f.groupby(key)["work_id"].nunique()
+        out["joint_last"] = l.groupby(key)["work_id"].nunique()
+        out = out.fillna(0)
+        out["author_share"] = out["author_share"].round(4)
+        ints = [c for c in out if c != "author_share"]
+        out[ints] = out[ints].astype(int)
+        return out
+
+    joint_income = joint("group").reindex(INCOME_ORDER).dropna().rename_axis("group").reset_index()
+    countries = countries.merge(joint("iso").reset_index(), on="iso", how="left").fillna(
+        {c: 0 for c in ["joint", "author_share", "joint_first_known", "joint_last_known", "joint_first", "joint_last"]})
+    for c in ["joint", "joint_first_known", "joint_last_known", "joint_first", "joint_last"]:
+        countries[c] = countries[c].astype(int)
+
     flags = a.groupby("work_id").agg(hi=("hi", "any"), known=("known", "any"), year=("year", "first"))
     flags["other"] = a.assign(o=a["known"] & ~a["hi"]).groupby("work_id")["o"].any()
     mixed = flags[flags["hi"] & flags["other"]]
@@ -111,6 +142,7 @@ def main(field):
         "works": int(works["work_id"].nunique()),
         "works_with_corresponding": int(a[a["is_corresponding"].astype(str).eq("True")]["work_id"].nunique()),
         "by_income": by_income.sort_values("o").drop(columns="o").to_dict("records"),
+        "by_income_joint": joint_income.to_dict("records"),
         "by_income_year": count_by(["year", "group"]).to_dict("records"),
         "mixed": positions(mixed.index),
         "mixed_with_low_or_lower_middle": positions(set(mixed.index) & poorer),

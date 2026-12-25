@@ -27,6 +27,13 @@
   const fmtShare = (part, whole, d = 1) => (whole ? ((100 * part) / whole).toFixed(d) + "%" : "—");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+  // The last year is incomplete when the records stop before December.
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function partYear(dateMax) {
+    const d = new Date(dateMax + "T00:00:00"), m = d.getMonth();
+    return m < 11 ? { year: d.getFullYear(), name: `January–${MONTHS[m]} ${d.getFullYear()}`, note: (mark) => `${mark} ${d.getFullYear()} covers January to ${MONTHS[m]} only.` } : { year: null, name: "", note: () => "" };
+  }
+
   const themeFns = [], resizeFns = [];
   const isNarrow = () => window.matchMedia("(max-width: 760px)").matches;
 
@@ -104,7 +111,7 @@
       .on("pointermove", (evt) => { if (evt.pointerType === "mouse") show(nearest(evt), evt); })
       .on("pointerleave", (evt) => { if (evt.pointerType === "mouse") clear(); })
       .on("click.tip", (evt) => show(nearest(evt), evt))
-      .on("focus", function () { if (this.matches(":focus-visible")) show(at); })
+      .on("focus", () => { if (!document.documentElement.dataset.input) show(at); })
       .on("blur", clear)
       .on("keydown", (evt) => {
         const step = { ArrowLeft: -1, ArrowRight: 1 }[evt.key];
@@ -165,8 +172,8 @@
     const ends = [];
     drawn.forEach((sp) => {
       const rows = o.rows.filter((r) => isNum(r[sp.key]));
+      // Straight from point to point: nothing was measured between two years.
       const path = d3.line().x((d) => x(d[xKey])).y((d) => y(d[sp.key]));
-      if (rows.length > 2 && !o.straight) path.curve(d3.curveMonotoneX);
       const solid = o.dashedFrom ? rows.filter((r) => r[xKey] <= o.dashedFrom) : rows;
       const tail = o.dashedFrom ? rows.filter((r) => r[xKey] >= o.dashedFrom) : [];
       const stroke = (rs) => g.append("path").attr("fill", "none").attr("stroke", sp.color).attr("stroke-width", 2)
@@ -219,21 +226,33 @@
     box.setAttribute("aria-label", `Table: ${title ? title.textContent.trim() : key}`);
     box.id = `tbl-${key}`; btn.setAttribute("aria-controls", box.id);
     (host.querySelector("[data-table-button]") || host.querySelector(".fig-head") || host).appendChild(btn);
-    const target = document.querySelector(`[data-table-body="${key}"]`) || host;
+    const away = document.querySelector(`[data-table-body="${key}"]`), target = away || host;
     target.appendChild(box);
-    btn.addEventListener("click", () => {
-      box.hidden = !box.hidden;
-      btn.setAttribute("aria-expanded", String(!box.hidden));
-      btn.textContent = box.hidden ? "Show table" : "Hide table";
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show = (open) => {
+      box.hidden = !open;
+      if (away) away.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Hide table" : "Show table";
       refreshTable(key);
-    });
+      // The table can open below the fold: bring it into view, no further than needed.
+      if (open) target.scrollIntoView({ block: away && box.getBoundingClientRect().top > window.innerHeight * .75 ? "start" : "nearest", behavior: calm ? "auto" : "smooth" });
+    };
+    btn.addEventListener("click", () => show(box.hidden));
+    if (away) {
+      // This table opens away from its button, so it carries its own way back.
+      const back = document.createElement("button");
+      back.type = "button"; back.className = "tbl-btn tbl-back"; back.textContent = "Hide table";
+      back.addEventListener("click", () => { show(false); btn.focus({ preventScroll: true }); btn.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); });
+      target.insertBefore(back, box);
+    }
   }
   function refreshTable(key) {
     const box = document.getElementById(`tbl-${key}`);
     if (!box || box.hidden) return;
     const t = builders.get(key)();
     const txt = new Set(t.text || [0]);
-    box.innerHTML = `<table><caption>${esc(t.caption)}</caption><thead><tr>${t.head.map((h, i) => `<th scope="col"${txt.has(i) ? ' class="txt"' : ""}>${esc(h)}</th>`).join("")}</tr></thead>
+    box.innerHTML = `<table><caption><span>${esc(t.caption)}</span></caption><thead><tr>${t.head.map((h, i) => `<th scope="col"${txt.has(i) ? ' class="txt"' : ""}>${esc(h)}</th>`).join("")}</tr></thead>
       <tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td${txt.has(i) ? ' class="txt"' : ""}>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join("")}</tr>`).join("")}</tbody></table>`;
   }
 
@@ -343,11 +362,17 @@
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   }
+  // Charts can take focus, for the arrow keys. A click or tap should not draw
+  // the keyboard focus frame around them, so remember what was used last.
+  const root = document.documentElement;
+  document.addEventListener("pointerdown", () => { root.dataset.input = "pointer"; }, true);
+  document.addEventListener("keydown", (evt) => { if (!evt.metaKey && !evt.ctrlKey && !evt.altKey) delete root.dataset.input; }, true);
+
   ready(() => { wireTheme(); wireMenu(); wireSections(); });
 
   window.OKA = {
-    INCOME_ORDER, tok, incomeColor, shortIncome, isNum, fmtInt, fmtCompact, fmtDec, fmtShare, esc, isNarrow,
-    ttTitle, ttRow, bindTip, frame, textWidth, spread, crosshair, lines, legend, registerTable, refreshTable, lookup, ready,
+    INCOME_ORDER, INCOME_VAR, tok, incomeColor, shortIncome, isNum, fmtInt, fmtCompact, fmtDec, fmtShare, esc, isNarrow,
+    ttTitle, ttRow, bindTip, frame, textWidth, spread, crosshair, lines, legend, registerTable, refreshTable, lookup, ready, partYear, MONTHS,
     onTheme: (fn) => themeFns.push(fn), onResize: (fn) => resizeFns.push(fn),
   };
 })();

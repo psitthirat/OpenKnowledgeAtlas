@@ -40,7 +40,7 @@
 </script>
 <link rel="preload" href="../shared/fonts/DMSerifDisplay-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../shared/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../shared/style.css?v=40">
+<link rel="stylesheet" href="../shared/style.css?v=41">
 </head>
 <body class="has-toc">
   <a class="skip" href="#main">Skip to content</a>
@@ -95,11 +95,12 @@
         </div>
         <div class="ctl" id="network-variant-group" hidden>
           <label class="ctl-label" for="network-variant-select">Network snapshot</label>
-          <select id="network-variant-select">
+          <select id="network-variant-select" data-variant-select>
             <option value="network_full">Full period (2015&ndash;2026)</option>
             <option value="network_early_period">Early period (2015&ndash;2019)</option>
             <option value="network_lic_first_author">Low-income first-author only</option>
           </select>
+          <p class="ctl-note" data-variant-note hidden></p>
         </div>
         <div class="ctl" id="lead-group" role="group" aria-labelledby="lbl-lead" hidden>
           <span class="ctl-label" id="lbl-lead">Author based in the country</span>
@@ -107,6 +108,7 @@
             <button type="button" data-lead="first" aria-pressed="true">First author</button>
             <button type="button" data-lead="last" aria-pressed="false">Last author</button>
           </div>
+          <p class="ctl-note" style="margin-top:8px">Counts only papers written with another country.</p>
         </div>
         <div class="ctl" id="year-range-group" role="group" aria-labelledby="lbl-year">
           <span class="ctl-label" id="lbl-year">Year range</span>
@@ -123,7 +125,7 @@
         </div>
         <div class="ctl" role="group" aria-labelledby="lbl-income">
           <span class="ctl-label" id="lbl-income">Income group</span>
-          <div class="chip-set" id="income-chip-set"></div>
+          <div class="chip-set" id="income-chip-set" data-income-chips></div>
         </div>
         <div data-table-button style="margin-top:auto"></div>
       </div>
@@ -135,7 +137,7 @@
           <button type="button" id="zoom-reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5A8 8 0 1 1 4 13"/><path d="M4 4.5v5h5"/></svg></button>
         </div>
         <div id="map-legend"></div>
-        <p id="zoom-hint">Drag to pan &middot; Ctrl/&#8984; + scroll or pinch to zoom</p>
+        <p id="zoom-hint"><span class="for-mouse">Drag to pan &middot; Ctrl/&#8984; + scroll or pinch to zoom</span><span class="for-touch">Pinch to zoom, then drag</span></p>
       </div>
     </section>
     <div class="panel map-table" data-table-body="map"></div>
@@ -144,8 +146,9 @@
       <div class="sec-head">
         <h2>Publication &amp; author trends by income group</h2>
         <p>Unique publications and unique contributing authors per year, split by the World Bank
-          income classification of the author's institution country. Toggle income groups at the map to isolate a series.</p>
+          income classification of the author's institution country. Toggle income groups below to isolate a series.</p>
       </div>
+      <div class="tools" role="group" aria-label="Income group"><div class="chip-set" data-income-chips></div></div>
       <div class="grid-2">
         <figure class="panel fig" data-table="trend-pubs">
           <figcaption class="fig-head"><h3>Publications per year</h3></figcaption>
@@ -205,7 +208,7 @@
           whether the non-high-income bloc is any less concentrated than the one it is usually contrasted with, and
           whether concentration has fallen as participation widened.</p>
       </div>
-      <div class="split">
+      <div class="split is-even">
         <div>
           <div class="sub-head">
             <h3>Collaboration outside the high-income bloc</h3>
@@ -271,9 +274,20 @@
           <svg id="chart-ts-homophily" class="chart"></svg><div class="legend" id="ts-legend-homophily"></div>
         </figure>
       </div>
-      <div class="sub-head">
+      <p class="fig-note">&ldquo;Countries represented&rdquo; at the top of the page counts countries with at least one paper. The network counts countries and
+        territories that share a paper with another one, so the two numbers differ.</p>
+      <div class="sub-head has-tool">
         <h3>Centrality &amp; participation distributions</h3>
-        <p>Distribution across all countries in the network chosen at the map
+        <div class="tool">
+          <label class="ctl-label" for="network-variant-dist">Network snapshot</label>
+          <select id="network-variant-dist" data-variant-select>
+            <option value="network_full">Full period (2015&ndash;2026)</option>
+            <option value="network_early_period">Early period (2015&ndash;2019)</option>
+            <option value="network_lic_first_author">Low-income first-author only</option>
+          </select>
+          <p class="ctl-note" data-variant-note hidden></p>
+        </div>
+        <p>Distribution across all countries in the chosen network
           (<span id="network-stats-variant-label">full period, 2015&ndash;2026</span>). A right-skewed shape (most
           countries near zero, a long tail of highly central ones) is the network signature of centralization.
           Bars count countries.</p>
@@ -286,11 +300,11 @@
         <h2>Who is rising and falling in the network</h2>
         <p>Rank of each country by centrality measure, every year from
           <strong id="bump-first-label">2015</strong> to <strong id="bump-last-label">2026</strong> in the cumulative
-          network. Labels on the right are the current top 10; labels on the left were top 10 in
+          network. Labels on the right are the current top 10, and the countries that were top 10 in
           <strong id="bump-first-label-2">2015</strong> but have since fallen out of it. Click a line to keep it highlighted.</p>
       </div>
       <div class="bump-tools">
-        <div class="legend" id="bump-legend"></div>
+        <div class="chip-set" role="group" aria-label="Income group" data-income-chips="ranks"></div>
         <label>Highlight <select id="bump-country"><option value="">No country</option></select></label>
       </div>
       <div class="grid-3" id="bump-charts"></div>
@@ -336,14 +350,14 @@
   </footer>
 
   <script src="../shared/vendor/d3.v7.min.js"></script>
-  <script src="../shared/tooltip.js?v=40"></script>
-  <script src="../shared/ui.js?v=40"></script>
+  <script src="../shared/tooltip.js?v=41"></script>
+  <script src="../shared/ui.js?v=41"></script>
   <script src="../shared/world.js?v=27"></script>
   <script src="data.js?v=27"></script>
-  <script src="extra.js?v=1"></script>
-  <script src="../shared/authorship.js?v=40"></script>
-  <script src="../shared/app.js?v=40"></script>
-  <script src="../shared/share.js?v=40"></script>
+  <script src="extra.js?v=2"></script>
+  <script src="../shared/authorship.js?v=41"></script>
+  <script src="../shared/app.js?v=41"></script>
+  <script src="../shared/share.js?v=41"></script>
 
   <!-- Privacy-friendly page-view tracking: https://www.goatcounter.com -->
   <script data-goatcounter="https://psitthirat.goatcounter.com/count"

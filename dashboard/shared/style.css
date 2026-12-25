@@ -7,6 +7,10 @@
                        (dark: CVD 14.6, normal 17.9; light: CVD 11.2, normal 16.8; contrast >= 3:1).
                        Their lightness runs outside the categorical band because the set is ordered.
      income vs ramp    smallest distance over normal, protan and deutan vision: 10.9 dark, 9.1 light (target 8)
+     map, who leads    diverging around a neutral midpoint; each arm passes the ordinal checks. Smallest distance over
+                       normal, protan and deutan vision: ends 14.2 dark and 12.2 light,
+                       inner steps 10.5 and 12.5, neighbours 9.5 and 12.3
+     land, no papers   contrast to the panel 1.57 dark, 1.51 light; at least 8.2 from the lowest ramp step
      two blocs         High only = the high-income colour, Developing only = the lower-middle one: pass;
                        Mixed is a neutral midpoint
      series 1 / 2      pass in both themes
@@ -51,10 +55,11 @@
   --grid: rgba(255, 255, 255, .09);
   --axis: rgba(255, 255, 255, .28);
 
-  --land: #1b2534;
+  --land: #2e3b4f;
   --border: #0f1621;
   --graticule: rgba(255, 255, 255, .055);
   --seq-1: #1f5f5e; --seq-2: #28807b; --seq-3: #3fa59b; --seq-4: #79c9bc; --seq-5: #c3ebe0;
+  --div-1: #f5ab77; --div-2: #b98562; --div-3: #6d7685; --div-4: #559fac; --div-5: #66cfe1;
 
   --income-high: #6b63cc;
   --income-upper-mid: #c08af4;
@@ -91,10 +96,11 @@
   --grid: rgba(15, 22, 32, .09);
   --axis: rgba(15, 22, 32, .35);
 
-  --land: #e4e8ed;
+  --land: #cbd3dd;
   --border: #ffffff;
   --graticule: rgba(15, 22, 32, .06);
   --seq-1: #84c0b8; --seq-2: #58a79f; --seq-3: #328e87; --seq-4: #14695f; --seq-5: #063f3c;
+  --div-1: #683c00; --div-2: #a1764b; --div-3: #a3acb8; --div-4: #498aa2; --div-5: #1d4e60;
 
   --income-high: #43308f;
   --income-upper-mid: #963cc0;
@@ -289,6 +295,7 @@ select {
 #map-legend .ml-ticks { position: relative; height: 1.5em; margin-top: 2px; font-variant-numeric: tabular-nums; }
 #map-legend .ml-ticks span { position: absolute; }
 #map-legend .ml-ticks .mid { transform: translateX(-50%); }
+#map-legend .ml-ends { display: flex; justify-content: space-between; gap: 6px; color: var(--muted); font-size: .76rem; margin-bottom: 6px; }
 #map-legend .ml-size { margin: 10px 0 0; }
 #map-legend .ml-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
 #map-legend .ml-row .sq { width: 14px; height: 11px; border-radius: 3px; flex: none; }
@@ -302,7 +309,14 @@ select {
 .sub-head h3 { font-size: clamp(1.2rem, 1.1rem + .5vw, 1.45rem); }
 #panel-lead > .sub-head:first-child { margin-top: 6px; }
 .sub-head p { font-size: var(--fs-small); }
+.sub-head.has-tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 0 32px; align-items: start; }
+.sub-head.has-tool .tool { grid-column: 2; grid-row: 1 / span 2; }
+.sub-head.has-tool .tool .ctl-note { margin-top: 8px; font-size: .82rem; }
+.tools { margin-bottom: 14px; }
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(24px, 3vw, 48px); }
+/* two cards side by side: their headings share a row, so the cards start and end level */
+.split.is-even { gap: 0 16px; grid-template-rows: auto 1fr; }
+.split.is-even > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
 .split > .section .sec-head { grid-template-columns: minmax(0, 1fr); }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -335,21 +349,31 @@ svg.chart { display: block; width: 100%; overflow: visible; font-family: var(--s
 .chart .baseline { stroke: var(--axis); stroke-width: 1; shape-rendering: crispEdges; }
 .chart .focus-line { stroke: var(--text-2); stroke-width: 1; }
 .chart .hit { fill: transparent; }
+.chart .hit:focus { outline: none; }
 .chart .hit:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[data-input="pointer"] .chart .hit:focus-visible { outline: none; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .84rem; color: var(--text-2); margin-top: 10px; }
 .legend.top { margin: 0 0 10px; }
 .legend-item { display: inline-flex; align-items: center; gap: 7px; }
 .legend-item .line { width: 16px; height: 3px; border-radius: 2px; }
 .legend-item .sq { width: 12px; height: 12px; border-radius: 3px; }
+.legend-item .tick { width: 3px; height: 14px; border-radius: 1px; margin-inline: 4px; }
+.legend-item .dia { width: 10px; height: 10px; border-radius: 1.5px; transform: rotate(45deg); }
+.legend.income-key { margin: 0 0 10px; }
 .legend-item .ring { width: 11px; height: 11px; border-radius: 50%; border: 2.5px solid; }
 
 /* tables behind "Show table", and the country look-up lists */
 .tbl { margin-top: 12px; max-height: 340px; overflow: auto; border-top: 1px solid var(--line); }
-.tbl table, .lookup table { border-collapse: collapse; width: 100%; font-size: .84rem; font-variant-numeric: tabular-nums; }
+.tbl table, .lookup table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .84rem; font-variant-numeric: tabular-nums; }
 .tbl caption { text-align: left; color: var(--muted); font-size: .8rem; padding: 8px 0; }
+.tbl caption span { position: sticky; left: 0; display: inline-block; max-width: calc(100vw - 2 * var(--gutter) - 36px); }
 .tbl th, .tbl td, .lookup th, .lookup td { padding: 6px 10px 6px 0; text-align: right; border-bottom: 1px solid var(--hair); vertical-align: top; }
 .tbl th:first-child, .tbl td:first-child, .lookup th:first-child, .lookup td:first-child, .tbl .txt, .lookup .txt { text-align: left; }
 .tbl thead th, .lookup thead th { position: sticky; top: 0; background: var(--surface); color: var(--muted); font-weight: 500; z-index: 1; box-shadow: inset 0 -1px 0 var(--line); border-bottom: 0; }
+/* the first column stays put when a table is scrolled sideways */
+.tbl tbody th, .tbl thead th:first-child { position: sticky; left: 0; background: var(--surface); }
+.tbl thead th:first-child { z-index: 2; }
+.tbl tbody th { max-width: 42vw; }
 .tbl tbody th, .lookup tbody th { color: var(--text); font-weight: 500; }
 .lookup .scroll { max-height: 430px; overflow: auto; }
 .lookup thead th { padding: 0 10px 0 0; vertical-align: bottom; }
@@ -376,7 +400,6 @@ svg.chart { display: block; width: 100%; overflow: visible; font-family: var(--s
 .blocs td small { display: block; font: 400 .8rem/1.4 var(--sans); color: var(--muted); }
 
 .bump-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
-.bump-tools .legend { margin: 0; }
 .bump-tools label { display: flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--muted); white-space: nowrap; }
 .bump-tools select { width: 220px; }
 .bump-line { stroke-linejoin: round; stroke-linecap: round; }
@@ -430,23 +453,34 @@ a.field-card:hover { background: var(--surface-2); border-color: var(--line); }
 .share-row .copied .i-copy { display: none; }
 .share-row .copied .i-done { display: block; }
 
+.for-touch { display: none; }
+@media (hover: none), (pointer: coarse) { .for-mouse { display: none; } .for-touch { display: inline; } }
+
 /* ----------------------------------------------------------- wide screens */
 @media (min-width: 1100px) {
   .hero.has-kpis { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(420px, 1fr); gap: 56px; align-items: end; }
   .hero.has-kpis .kpis { margin: 0 0 4px; }
 }
-@media (max-width: 1180px) {
-  .topbar { flex-wrap: wrap; gap: 0 14px; }
+@media (max-width: 1240px) {
+  .topbar { flex-wrap: wrap; gap: 8px 14px; padding-top: 8px; }
+  .is-hub .topbar { padding-bottom: 8px; }
   .theme-toggle { margin-left: auto; order: 2; }
   .toc { order: 3; flex: 1 0 100%; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); border-top: 1px solid var(--hair); }
   .toc a { padding: 10px 0 9px; }
   html:has(.has-toc) { --subbar: 42px; }
+}
+/* Three rank charts side by side need this much room; below it each one gets the full width. */
+@media (max-width: 1279px) { #bump-charts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1180px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
   .split, .grid-3, .grid-7-5, .sec-head { grid-template-columns: minmax(0, 1fr); }
   .sec-head { gap: 8px; }
+  .sub-head.has-tool { grid-template-columns: minmax(0, 1fr); }
+  .sub-head.has-tool .tool { grid-column: 1; grid-row: auto; margin-top: 14px; max-width: 340px; }
+  .split.is-even { grid-template-rows: none; }
   .hub-hero .polar { opacity: .2; right: -46vw; top: 38%; width: 100vw; }
   #site-footer .container { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
@@ -526,6 +560,9 @@ a.field-card:hover { background: var(--surface-2); border-color: var(--line); }
 @media (max-width: 960px) { .fill-in .fig-note { margin: 4px 0 12px; } }
 .mini { margin: 0 0 2px; font-size: .8rem; color: var(--text-2); }
 .chart + .mini { margin-top: 8px; }
-.map-table { margin-top: 12px; padding: 0 18px; }
-.map-table:not(:has(.tbl:not([hidden]))) { display: none; }
+.map-table { margin-top: 12px; padding: 8px 18px 0; position: relative; scroll-margin-top: calc(var(--topbar) + var(--subbar) + 8px); }
+.map-table:not(.is-open) { display: none; }
 .map-table .tbl { margin-top: 0; border-top: 0; }
+.map-table .tbl caption { min-height: 38px; }
+.map-table .tbl caption span { max-width: calc(100vw - 2 * var(--gutter) - 150px); }
+.map-table .tbl-back { position: absolute; right: 18px; top: 10px; z-index: 3; background: var(--surface); }

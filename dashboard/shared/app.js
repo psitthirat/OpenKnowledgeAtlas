@@ -7,6 +7,7 @@
   const {
     INCOME_ORDER, tok, incomeColor, shortIncome, isNum, fmtInt, fmtCompact, fmtDec, fmtShare, isNarrow,
     ttTitle, ttRow, bindTip, frame, textWidth, spread, crosshair, lines, legend, registerTable, refreshTable,
+    partYear, MONTHS,
   } = window.OKA;
 
   const COUNTRY = new Map(DATA.country_stats.map((c) => [c.ISO_A2_EH, c]));
@@ -18,6 +19,7 @@
     C = {
       income: Object.fromEntries(INCOME_ORDER.map((g) => [g, incomeColor(g)])),
       seq: [1, 2, 3, 4, 5].map((i) => tok(`--seq-${i}`)),
+      div: [1, 2, 3, 4, 5].map((i) => tok(`--div-${i}`)),
       s1: tok("--series-1"), s2: tok("--series-2"),
       high: tok("--bloc-high"), dev: tok("--bloc-dev"), mixed: tok("--bloc-mixed"),
       muted: tok("--muted"), land: tok("--land"), surface: tok("--surface"), grid: tok("--grid"),
@@ -37,16 +39,13 @@
     activeIncome: new Set(INCOME_ORDER),
     pinned: null, // country highlighted in the rank charts
   };
+  const isOn = (group) => !group || state.activeIncome.has(group);
 
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const fmtMonthYear = (iso) => {
     const d = new Date(iso + "T00:00:00");
     return `${MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`;
   };
-  // The last year is incomplete when the records stop before December.
-  const lastMonth = new Date(DATA.summary.date_max + "T00:00:00").getMonth();
-  const PART_YEAR = lastMonth < 11 ? DATA.summary.year_max : null;
-  const partNote = (mark) => (PART_YEAR ? `${mark} ${PART_YEAR} covers January to ${MONTHS[lastMonth]} only.` : "");
+  const { year: PART_YEAR, note: partNote } = partYear(DATA.summary.date_max);
   const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
 
   // ---------------------------------------------------------------------
@@ -293,40 +292,47 @@
   }
 
   // ---------------------------------------------------------------------
-  // Layer 3: who leads (share of a country's papers with a first or last
-  // author based there). Only where author order means something.
+  // Layer 3: who leads. On papers written with another country: how often the
+  // first or last author is from there, against the country's share of the
+  // author list. Papers written inside one country are left out, because they
+  // are led from there by definition. Only where author order means something.
   // ---------------------------------------------------------------------
-  const MIN_PAPERS = 20;
-  const LEAD_STEPS = [.4, .55, .7, .85];
-  const leadBase = (c) => (state.leadKey === "first" ? c.any : c.any_multi);
+  const MIN_JOINT = 20;
+  const GAP_STEPS = [-10, -3, 3, 10]; // points above or below the share of authors
   const canLead = !!(LEAD && LEAD.order_informative);
+  const leadShare = (c, k) => c[`joint_${k}`] / c[`joint_${k}_known`];
+  const leadPct = (c, k) => fmtShare(c[`joint_${k}`], c[`joint_${k}_known`]);
+  const leadGap = (c, k) => 100 * (leadShare(c, k) - c.author_share);
+  const fmtGap = (v) => `${v < 0 ? "−" : "+"}${Math.abs(v).toFixed(1)}`;
+  const enoughJoint = (c) => c.joint >= MIN_JOINT;
 
   function renderLead() {
-    const by = new Map(LEAD.countries.map((c) => [c.iso, c]));
+    const by = new Map(LEAD.countries.map((c) => [c.iso, c])), key = state.leadKey;
     const get = (d) => by.get(d.properties.ISO_A2_EH);
-    const enough = (c) => leadBase(c) >= MIN_PAPERS;
-    const step = d3.scaleThreshold().domain(LEAD_STEPS).range(C.seq);
+    const step = d3.scaleThreshold().domain(GAP_STEPS).range(C.div);
 
     const pat = defs.selectAll("pattern").data([0]).join("pattern").attr("id", "hatch").attr("patternUnits", "userSpaceOnUse")
       .attr("width", 5).attr("height", 5).attr("patternTransform", "rotate(45)");
     pat.html(`<rect width="5" height="5" fill="${C.land}"/><rect width="1.2" height="5" fill="${C.muted}" opacity=".7"/>`);
 
-    paintCountries((d) => (enough(get(d)) ? step(get(d)[state.leadKey] / leadBase(get(d))) : "url(#hatch)"), (d) => !!get(d), (d) => {
+    paintCountries((d) => (enoughJoint(get(d)) ? step(leadGap(get(d), key)) : "url(#hatch)"), (d) => !!get(d), (d) => {
       const c = get(d);
       if (!c) return null;
-      const few = "too few papers";
+      const lead = (k) => `${leadPct(c, k)} (${fmtGap(leadGap(c, k))})`;
       return ttTitle(c.economy)
-        + ttRow("Papers with an author there", fmtInt(c.any))
-        + ttRow("First author based there", c.any >= MIN_PAPERS ? fmtShare(c.first, c.any) : few)
-        + ttRow("Last author based there", c.any_multi >= MIN_PAPERS ? fmtShare(c.last, c.any_multi) : few)
+        + ttRow("Papers with another country", fmtInt(c.joint))
+        + (enoughJoint(c)
+          ? ttRow("Share of their authors", fmtShare(c.author_share, 1)) + ttRow("First author from here", lead("first")) + ttRow("Last author from here", lead("last"))
+          : ttRow("First and last author", "too few papers"))
         + ttRow("Income group", c.income_group || "—");
     }, (iso) => (by.get(iso) || {}).income_group);
 
     document.getElementById("map-legend").innerHTML = `
-      <p class="ml-title">Papers whose ${state.leadKey} author is based there, ${DATA.summary.year_min}–${DATA.summary.year_max}</p>
-      <div class="ml-steps">${C.seq.map((c) => `<i style="background:${c}"></i>`).join("")}</div>
-      <div class="ml-ticks">${LEAD_STEPS.map((v, i) => `<span class="mid" style="left:${(i + 1) * 20}%">${Math.round(v * 100)}%</span>`).join("")}</div>
-      <div class="ml-row"><i class="sq hatch"></i>Fewer than ${MIN_PAPERS} papers</div>
+      <p class="ml-title">${key === "first" ? "First" : "Last"} authors from the country, against its share of all authors on the same papers</p>
+      <div class="ml-steps">${C.div.map((c) => `<i style="background:${c}"></i>`).join("")}</div>
+      <div class="ml-ticks">${GAP_STEPS.map((v, i) => `<span class="mid" style="left:${(i + 1) * 20}%">${v < 0 ? "−" : "+"}${Math.abs(v)}</span>`).join("")}</div>
+      <div class="ml-ends"><span>Leads less</span><span>points</span><span>Leads more</span></div>
+      <div class="ml-row"><i class="sq hatch"></i>Fewer than ${MIN_JOINT} such papers</div>
       <div class="ml-row"><i class="sq" style="background:${C.land}"></i>No papers</div>`;
   }
 
@@ -338,7 +344,7 @@
   }
 
   function mapTable() {
-    const on = (g) => !g || state.activeIncome.has(g);
+    const on = isOn;
     if (state.mapMode === "network") {
       const net = DATA[state.networkVariant], top = topCollaborators(net);
       return {
@@ -351,10 +357,10 @@
     }
     if (state.mapMode === "lead") {
       return {
-        caption: `Who leads, countries with ${MIN_PAPERS} papers or more`, text: [0, 1],
-        head: ["Country", "Income group", "Papers with an author there", "First author based there", "Last author based there"],
-        rows: LEAD.countries.filter((c) => c.any >= MIN_PAPERS && on(c.income_group)).map((c) => [
-          c.economy, c.income_group || "—", fmtInt(c.any), fmtShare(c.first, c.any), c.any_multi >= MIN_PAPERS ? fmtShare(c.last, c.any_multi) : "—"]),
+        caption: `Who leads on papers written with another country, countries with ${MIN_JOINT} or more`, text: [0, 1],
+        head: ["Country", "Income group", "Joint papers", "Share of authors", "First", "Last"],
+        rows: LEAD.countries.filter((c) => enoughJoint(c) && on(c.income_group)).sort((a, b) => b.joint - a.joint).map((c) => [
+          c.economy, c.income_group || "—", fmtInt(c.joint), fmtShare(c.author_share, 1), leadPct(c, "first"), leadPct(c, "last")]),
       };
     }
     const totals = aggregateCountryPubs(state.yearMin, state.yearMax);
@@ -481,7 +487,14 @@
     network_early_period: "early period, 2015–2019",
     network_lic_first_author: "low-income first-author only",
   };
-  function updateNetworkVariantLabel() { setText("network-stats-variant-label", VARIANT_LABELS[state.networkVariant]); }
+  function updateNetworkVariantLabel() {
+    setText("network-stats-variant-label", VARIANT_LABELS[state.networkVariant]);
+    const alpha = LEAD && !LEAD.order_informative && state.networkVariant === "network_lic_first_author";
+    document.querySelectorAll("[data-variant-note]").forEach((el) => {
+      el.hidden = !alpha;
+      el.textContent = alpha ? "Authors in this field are mostly listed alphabetically, so being first here often reflects a surname, not a leading role." : "";
+    });
+  }
 
   function yearTable(key, caption, rows, series, fmt) {
     registerTable(key, () => ({ caption, head: ["Year", ...series.map((s) => s.label)], rows: rows.map((r) => [r.year, ...series.map((s) => (isNum(r[s.key]) ? (s.fmt || fmt)(r[s.key]) : "—"))]) }));
@@ -660,18 +673,30 @@
     if (sel) sel.value = country || "";
   }
 
+  // Income groups that have a line in at least one rank chart.
+  const bumpGroups = () => { const has = new Set(BUMP_METRICS.flatMap((m) => DATA.bump_charts_multi[m.key].series.map((d) => d.income_group))); return INCOME_ORDER.filter((g) => has.has(g)); };
+
   function drawBumpTrajectoryChart(svgId, metric) {
     const bc = DATA.bump_charts_multi;
     const series = bc[metric.key];
     const narrow = isNarrow();
-    const f = frame(svgId, { height: narrow ? 380 : 430, label: `${metric.title}, rank by year`, margin: { top: 26, right: narrow ? 104 : 118, bottom: 24, left: narrow ? 84 : 104 } });
+    const clampRank = (r) => Math.min(r, BUMP_RANK_CAP);
+    const lastSet = new Set(series.last_top10);
+    const wasTop = new Set(series.first_top10.filter((c) => !lastSet.has(c)));
+    const groups = Array.from(d3.group(series.series, (d) => d.country), ([country, raw]) => {
+      const rows = raw.slice().sort((a, b) => a.year - b.year), end = rows[rows.length - 1];
+      return { country, rows, end, economy: end.economy, income: end.income_group, color: C.income[end.income_group] || C.muted,
+        label: lastSet.has(country) || wasTop.has(country) ? `${end.rank}. ${end.economy}` : null, was: wasTop.has(country) ? `, was ${rows[0].rank}` : "" };
+    });
+    // All names sit on the right, so the lines get the rest of the width.
+    const need = textWidth(groups.filter((d) => d.label).map((d) => d.label + d.was), 11.5) + 24;
+    const f = frame(svgId, { height: narrow ? 390 : 430, label: `${metric.title}, rank by year`, margin: { top: 26, right: Math.min(Math.ceil(need), narrow ? 142 : document.getElementById(svgId).clientWidth > 600 ? 260 : 170), bottom: 24, left: 8 } });
     const { g, innerW, innerH, margin } = f;
     const years = d3.range(bc.first_year, bc.last_year + 1);
-    const x = d3.scaleLinear().domain([bc.first_year, bc.last_year]).range([6, innerW - 6]);
+    const x = d3.scaleLinear().domain([bc.first_year, bc.last_year]).range([10, innerW - 6]);
     // Piecewise: the top 10 gets most of the height, ranks 11-25 share the
     // rest, because the story is who is in the top 10.
-    const y = d3.scaleLinear().domain([1, TOP_N_BUMP, BUMP_RANK_CAP]).range([0, innerH * .68, innerH - 6]);
-    const clampRank = (r) => Math.min(r, BUMP_RANK_CAP);
+    const y = d3.scaleLinear().domain([1, TOP_N_BUMP, TOP_N_BUMP + 1, BUMP_RANK_CAP]).range([0, innerH * .63, innerH * .7, innerH - 6]);
 
     g.append("g").selectAll("line").data([1, 5, TOP_N_BUMP, 15, 20, BUMP_RANK_CAP]).join("line").attr("class", "gridline").attr("x2", innerW).attr("y1", y).attr("y2", y);
     const mid = (y(TOP_N_BUMP) + y(TOP_N_BUMP + 1)) / 2;
@@ -683,48 +708,38 @@
     // Under the lines, so a click or hover meant for a line reaches it.
     crosshair(f, {
       x, steps: years, below: true, name: `${metric.title}, rank by year`,
-      html: (yr) => ttTitle(yr) + series.series.filter((d) => d.year === yr).sort((a, b) => a.rank - b.rank).map((d) => ttRow(d.economy, d.rank, C.income[d.income_group] || C.muted)).join(""),
+      html: (yr) => ttTitle(yr) + series.series.filter((d) => d.year === yr && isOn(d.income_group)).sort((a, b) => a.rank - b.rank).map((d) => ttRow(d.economy, d.rank, C.income[d.income_group] || C.muted)).join(""),
     }).on("click.pin", () => pin(null));
 
-    const lineFor = d3.line().x((d) => x(d.year)).y((d) => y(clampRank(d.rank))).curve(d3.curveMonotoneX);
-    const lastSet = new Set(series.last_top10);
-    const firstOnly = new Set(series.first_top10.filter((c) => !lastSet.has(c)));
-    const right = [], left = [], groups = [];
-    d3.group(series.series, (d) => d.country).forEach((raw, country) => {
-      const rows = raw.slice().sort((a, b) => a.year - b.year);
-      const color = C.income[rows[0].income_group] || C.muted;
-      const sg = g.append("g").attr("class", "bump-series").attr("data-country", country);
-      sg.append("path").attr("class", "bump-line").attr("fill", "none").attr("stroke", color).attr("stroke-width", 2).attr("d", lineFor(rows));
-      sg.selectAll(null).data(rows).join("circle").attr("cx", (d) => x(d.year)).attr("cy", (d) => y(clampRank(d.rank))).attr("r", 2.6).attr("fill", color);
+    const lineFor = d3.line().x((d) => x(d.year)).y((d) => y(clampRank(d.rank)));
+    groups.forEach((d) => {
+      d.el = g.append("g").attr("class", "bump-series").datum(d);
+      d.el.append("path").attr("class", "bump-line").attr("fill", "none").attr("stroke", d.color).attr("stroke-width", 2).attr("d", lineFor(d.rows));
+      d.el.selectAll(null).data(d.rows).join("circle").attr("cx", (r) => x(r.year)).attr("cy", (r) => y(clampRank(r.rank))).attr("r", 2.6).attr("fill", d.color);
       // A wide invisible path, so a 2px line is still easy to hit.
-      sg.append("path").attr("class", "bump-hit").attr("fill", "none").attr("stroke", "transparent").attr("stroke-width", 12).attr("d", lineFor(rows));
-      groups.push({ country, economy: rows[0].economy, el: sg });
-      const label = (r) => ({ country, text: `${r.rank}. ${r.economy}`, y: y(clampRank(r.rank)), color });
-      if (lastSet.has(country)) right.push(label(rows[rows.length - 1]));
-      if (firstOnly.has(country)) left.push(label(rows[0]));
+      d.el.append("path").attr("class", "bump-hit").attr("fill", "none").attr("stroke", "transparent").attr("stroke-width", 12).attr("d", lineFor(d.rows));
     });
 
-    const place = (items, side) => {
-      const room = (side === "right" ? margin.right : margin.left) - 20;
-      const t = g.selectAll(null).data(spread(items, 14, innerH)).join("g").attr("class", "bump-label").attr("transform", (d) => `translate(${side === "right" ? innerW + 6 : -6},${d.y})`);
-      t.append("rect").attr("x", side === "right" ? 0 : -7).attr("y", -1.5).attr("width", 7).attr("height", 3).attr("rx", 1.5).attr("fill", (d) => d.color);
-      t.append("text").attr("class", "bump-label").attr("text-anchor", side === "right" ? "start" : "end").attr("x", side === "right" ? 11 : -11).attr("dy", ".35em")
-        .each(function (d) {
-          let s = d.text; this.textContent = s;
-          while (s.length > 1 && this.getComputedTextLength() > room) { s = s.slice(0, -1); this.textContent = s.trimEnd() + "…"; }
-          if (s !== d.text) d3.select(this).append("title").text(d.text);
-        });
-      return t;
-    };
-    const labels = [place(right, "right"), place(left, "left")];
+    const room = margin.right - 18;
+    const items = spread(groups.filter((d) => d.label).sort((a, b) => a.end.rank - b.end.rank).map((d) => ({ d, y: y(clampRank(d.end.rank)) + (d.was ? 4 : 0) })), 14, innerH);
+    const labels = g.selectAll(null).data(items).join("g").attr("class", "bump-label").attr("transform", (d) => `translate(${innerW + 6},${d.y})`);
+    labels.append("rect").attr("y", -1.5).attr("width", 7).attr("height", 3).attr("rx", 1.5).attr("fill", (d) => d.d.color);
+    labels.append("text").attr("class", "bump-label").attr("x", 11).attr("dy", ".35em").each(function ({ d }) {
+      const fits = () => this.getComputedTextLength() <= room, full = d.label + d.was;
+      let s = d.label + d.was; this.textContent = s;
+      if (!fits() && d.was) { s = d.label; this.textContent = s; }
+      while (s.length > 1 && !fits()) { s = s.slice(0, -1); this.textContent = s.trimEnd() + "…"; }
+      if (this.textContent !== full) d3.select(this).append("title").text(full);
+    }).classed("was", (d) => !!d.d.was);
     const badge = f.s.append("text").attr("class", "bump-badge").attr("x", margin.left + innerW).attr("y", 12);
 
     const highlight = (country) => {
-      const here = country && groups.some((d) => d.country === country);
-      g.selectAll(".bump-series").attr("opacity", function () { return !country || this.dataset.country === country ? 1 : .12; });
-      g.selectAll(".bump-line").attr("stroke-width", function () { return country && this.parentNode.dataset.country === country ? 3.5 : 2; });
-      labels.forEach((l) => l.attr("opacity", (d) => (!country || d.country === country ? 1 : .2)));
-      badge.text(!country ? "" : here ? groups.find((d) => d.country === country).economy : "Not in this chart");
+      const here = country && groups.find((d) => d.country === country);
+      const shown = (d) => (country ? d.country === country : isOn(d.income));
+      groups.forEach((d) => d.el.attr("opacity", shown(d) ? 1 : .1).style("pointer-events", isOn(d.income) || shown(d) ? null : "none"));
+      g.selectAll(".bump-line").attr("stroke-width", (d) => (country && d.country === country ? 3.5 : 2));
+      labels.attr("opacity", ({ d }) => (shown(d) ? 1 : .2));
+      badge.text(!country ? "" : here ? here.economy : "Not in this chart");
     };
     highlighters.set(svgId, highlight);
     const toggle = (country) => (evt) => { evt.stopPropagation(); pin(state.pinned === country ? null : country); };
@@ -733,16 +748,14 @@
         .on("mouseleave", () => { if (!state.pinned) highlight(null); })
         .on("click", toggle(country));
     });
-    labels.forEach((l) => l.on("click", (evt, d) => toggle(d.country)(evt)));
+    labels.on("click", (evt, { d }) => toggle(d.country)(evt));
     highlight(state.pinned);
 
     registerTable(`bump-${metric.key}`, () => {
-      const by = d3.group(series.series, (d) => d.country);
-      const at = (rows, yr) => rows.find((r) => r.year === yr);
-      const last = (rows) => (at(rows, bc.last_year) || { rank: 999 }).rank;
+      const at = (d, yr) => d.rows.find((r) => r.year === yr);
       return {
         caption: `${metric.title}, rank by year`, head: ["Country", ...years],
-        rows: Array.from(by.values()).sort((a, b) => last(a) - last(b)).map((rows) => [rows[0].economy, ...years.map((yr) => (at(rows, yr) ? at(rows, yr).rank : "—"))]),
+        rows: groups.filter((d) => isOn(d.income)).sort((a, b) => a.end.rank - b.end.rank).map((d) => [d.economy, ...years.map((yr) => (at(d, yr) ? at(d, yr).rank : "—"))]),
       };
     });
   }
@@ -752,7 +765,6 @@
     setText("bump-first-label", bc.first_year);
     setText("bump-first-label-2", bc.first_year);
     setText("bump-last-label", bc.last_year);
-    legend("bump-legend", INCOME_ORDER.map((g) => ({ label: g, color: C.income[g] })));
     buildCards("bump-charts", BUMP_METRICS, "bump", "chart-bump");
     const sel = document.getElementById("bump-country");
     if (sel.options.length < 2) {
@@ -766,21 +778,26 @@
   // ---------------------------------------------------------------------
   // Map controls
   // ---------------------------------------------------------------------
+  // The same chips stand at the map, the trends and the rank charts: one filter, shown in each place.
   function renderIncomeChips() {
-    d3.select("#income-chip-set").selectAll(".chip").data(INCOME_ORDER).join("button")
-      .attr("class", "chip").attr("type", "button")
-      .attr("aria-pressed", (d) => String(state.activeIncome.has(d)))
-      .html((d) => `<span class="swatch" style="background:${C.income[d]}"></span>${shortIncome(d)}`)
-      .on("click", (evt, d) => {
-        if (state.activeIncome.has(d)) {
-          if (state.activeIncome.size > 1) state.activeIncome.delete(d);
-        } else {
-          state.activeIncome.add(d);
-        }
-        renderIncomeChips();
-        renderMapLayer();
-        renderTrendCharts();
-      });
+    d3.selectAll("[data-income-chips]").each(function () {
+      d3.select(this).selectAll(".chip").data(this.dataset.incomeChips === "ranks" ? bumpGroups() : INCOME_ORDER).join("button")
+        .attr("class", "chip").attr("type", "button")
+        .attr("aria-pressed", (d) => String(isOn(d)))
+        .html((d) => `<span class="swatch" style="background:${C.income[d]}"></span>${shortIncome(d)}`)
+        .on("click", (evt, d) => {
+          if (isOn(d)) {
+            if (state.activeIncome.size > 1) state.activeIncome.delete(d);
+          } else {
+            state.activeIncome.add(d);
+          }
+          renderIncomeChips();
+          renderMapLayer();
+          renderTrendCharts();
+          highlighters.forEach((fn) => fn(state.pinned));
+          BUMP_METRICS.forEach((m) => refreshTable(`bump-${m.key}`));
+        });
+    });
   }
 
   function wireControls() {
@@ -796,7 +813,7 @@
       leadBtn.attr("aria-disabled", "true").attr("aria-describedby", "lead-off-note");
       const note = document.getElementById("lead-off-note");
       note.hidden = false;
-      note.textContent = LEAD ? "“Who leads” is off for this field: authors are listed alphabetically, so their order says nothing about who led." : "“Who leads” has no data for this field.";
+      note.textContent = LEAD ? "“Who leads” is off for this field: authors are usually listed alphabetically, so their order says little about who led." : "“Who leads” has no data for this field.";
     }
     modes.on("click", function () {
       if (this.getAttribute("aria-disabled") === "true") return;
@@ -814,8 +831,11 @@
       renderMapLayer();
     });
 
-    d3.select("#network-variant-select").on("change", function () {
+    // Two selects, at the map and at the distributions, for the one network.
+    const variants = d3.selectAll("[data-variant-select]");
+    variants.on("change", function () {
       state.networkVariant = this.value;
+      variants.property("value", this.value);
       renderMapLayer();
       updateNetworkVariantLabel();
       renderCentralityDistributions();

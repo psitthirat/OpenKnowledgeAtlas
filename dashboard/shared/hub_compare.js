@@ -25,14 +25,17 @@
     { key: "mixed_share", label: "Mixed group", v: "--bloc-mixed" },
     { key: "developing_only_share", label: "Developing-country only", v: "--bloc-dev" },
   ];
+  // hub_comparison.js does not say where its last year stops; the field pages do: June 2026.
+  const PART_YEARS = { 2026: "January–June 2026" };
+  const yearName = (y) => PART_YEARS[y] || y;
   function renderEquity() {
     const host = d3.select("#compare-equity");
     const rows = fields.filter((f) => (f.collaboration_equity_series || []).length).map((f) => ({ f, d: f.collaboration_equity_series[f.collaboration_equity_series.length - 1] }));
     const row = host.selectAll(".equity-row").data(rows).join("div").attr("class", "equity-row");
-    row.html(({ f, d }) => `<span>${f.name}, ${d.year}</span><div class="equity-bar">${SEGS.filter((s) => d[s.key] > 0).map((s) => `<span style="flex:${d[s.key]} 0 0;background:var(${s.v})"></span>`).join("")}</div>`);
-    bindTip(row, ({ f, d }) => ttTitle(`${f.name}, ${d.year}`) + SEGS.map((s) => ttRow(s.label, fmtPct(d[s.key] || 0), tok(s.v))).join(""));
+    row.html(({ f, d }) => `<span>${f.name}, ${yearName(d.year)}</span><div class="equity-bar">${SEGS.filter((s) => d[s.key] > 0).map((s) => `<span style="flex:${d[s.key]} 0 0;background:var(${s.v})"></span>`).join("")}</div>`);
+    bindTip(row, ({ f, d }) => ttTitle(`${f.name}, ${yearName(d.year)}`) + SEGS.map((s) => ttRow(s.label, fmtPct(d[s.key] || 0), tok(s.v))).join(""));
     legend("compare-equity-legend", SEGS.map((s) => ({ label: s.label, color: `var(${s.v})` })), "sq");
-    registerTable("compare-equity", () => ({ caption: "Share of publications, latest year", head: ["Field", "Year", ...SEGS.map((s) => s.label)], rows: rows.map(({ f, d }) => [f.name, d.year, ...SEGS.map((s) => fmtPct(d[s.key] || 0))]) }));
+    registerTable("compare-equity", () => ({ caption: "Share of publications, latest year", head: ["Field", "Year", ...SEGS.map((s) => s.label)], rows: rows.map(({ f, d }) => [f.name, yearName(d.year), ...SEGS.map((s) => fmtPct(d[s.key] || 0))]) }));
   }
 
   // Small-world coefficient: one line per field, over its full year range.
@@ -65,7 +68,7 @@
     const rows = INCOME_ORDER.map((g) => Object.fromEntries([["group", g], ...data.map((f) => { const c = cell(f, g); return [f.slug, c && c.n ? (100 * c.local) / c.n : null]; })]));
     const last = rows[rows.length - 1];
     lines("chart-compare-place", {
-      rows, xKey: "group", yDomain: [0, 100], yExact: true, height: 320, straight: true, markers: true, fmt: (d) => d.toFixed(1) + "%", axisFmt: (d) => d + "%",
+      rows, xKey: "group", yDomain: [0, 100], yExact: true, height: 320, markers: true, fmt: (d) => d.toFixed(1) + "%", axisFmt: (d) => d + "%",
       name: "Titles naming a country with an author based there", xLabels: (g) => shortIncome(g).split(" ").map((w, i) => (i && window.innerWidth < 370 ? "mid." : w)),
       series: data.map((f) => ({ key: f.slug, label: f.name, color: fieldColor(f.slug), end: `${last[f.slug].toFixed(0)}%  ${(window.innerWidth < 350 && TINY[f.slug]) || shortName(f)}` })),
       tip: (r) => ttTitle(`${r.group} countries named`) + data.map((f) => { const c = cell(f, r.group); return ttRow(f.name, `${fmtShare(c.local, c.n)} of ${fmtInt(c.n)}`, fieldColor(f.slug)); }).join(""),
