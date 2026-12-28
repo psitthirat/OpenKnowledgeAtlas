@@ -3,25 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenKnowledgeAtlas — Global Research Network Dashboards</title>
-<meta name="description" content="Interactive analyses of global co-authorship network patterns and equity implications, one dashboard per research field.">
+<title>OpenKnowledgeAtlas: Who decides what counts as knowledge?</title>
+<meta name="description" content="A map of 61.8 million research articles, 2015 to 2025: whose work each list of journals keeps, and whose it leaves out.">
+<link rel="canonical" href="https://psitthirat.github.io/OpenKnowledgeAtlas/">
+<link rel="alternate" hreflang="en" href="https://psitthirat.github.io/OpenKnowledgeAtlas/">
+<link rel="alternate" hreflang="th" href="https://psitthirat.github.io/OpenKnowledgeAtlas/th/">
+<link rel="alternate" hreflang="x-default" href="https://psitthirat.github.io/OpenKnowledgeAtlas/">
 
 <!-- Open Graph / Facebook, LinkedIn -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://psitthirat.github.io/OpenKnowledgeAtlas/">
-<meta property="og:title" content="OpenKnowledgeAtlas — Global Research Network Dashboards">
-<meta property="og:description" content="Interactive analyses of global co-authorship network patterns and equity implications, one dashboard per research field.">
-<meta property="og:image" content="https://psitthirat.github.io/OpenKnowledgeAtlas/shared/og-image.jpg">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="OpenKnowledgeAtlas: Who decides what counts as knowledge?">
+<meta property="og:description" content="A map of 61.8 million research articles, 2015 to 2025: whose work each list of journals keeps, and whose it leaves out.">
+<meta property="og:image" content="https://psitthirat.github.io/OpenKnowledgeAtlas/world/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Twitter/X Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://psitthirat.github.io/OpenKnowledgeAtlas/">
-<meta name="twitter:title" content="OpenKnowledgeAtlas — Global Research Network Dashboards">
-<meta name="twitter:description" content="Interactive analyses of global co-authorship network patterns and equity implications, one dashboard per research field.">
-<meta name="twitter:image" content="https://psitthirat.github.io/OpenKnowledgeAtlas/shared/og-image.jpg">
-
 <script>
   (function () {
     try {
@@ -35,157 +33,145 @@
 </script>
 <link rel="preload" href="shared/fonts/DMSerifDisplay-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="shared/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="shared/style.css?v=46">
+<link rel="stylesheet" href="shared/style.css?v=47">
+<link rel="stylesheet" href="world/world.css?v=26">
 </head>
-<body class="is-hub">
+<body class="is-hub is-world">
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="brand" href="./" aria-label="OpenKnowledgeAtlas, home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="8" opacity=".75"/><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9" opacity=".4"/><circle cx="16" cy="16" r="3.2" fill="currentColor" stroke="none"/></svg><span class="brand-name">OpenKnowledgeAtlas</span></a>
     <details class="field-menu">
-      <summary><span>Fields</span></summary>
-      <ul aria-label="Fields">
+      <summary><span>Studies</span></summary>
+      <ul aria-label="Studies of leading journals">
         <li><a href="meded/">Health Professions Education</a></li>
         <li><a href="econ/">Economics &amp; Business</a></li>
         <li><a href="palli/">Hospice &amp; Palliative Care</a></li>
         <li><a href="devecon/">Development Economics</a></li>
         <li><a href="hpsr/">Health Policy &amp; Systems</a></li>
+        <li class="all"><a href="fields/">All five, side by side</a></li>
       </ul>
     </details>
+    <span class="proto">First edition, December 2026</span>
+    <a class="lang" href="th/" hreflang="th" lang="th">ไทย</a>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/></svg></button>
   </header>
   <div id="tooltip" role="tooltip"></div>
 
-  <div class="hub-hero">
-    <svg class="polar" viewBox="-200 -200 400 400" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle r="30"/><circle r="62"/><circle r="96"/><circle r="132"/><circle r="170"/><circle r="198"/><path d="M30.0 0.0L198.0 0.0M-30.0 -0.0L-198.0 -0.0"/><path d="M29.0 7.8L191.3 51.2M-29.0 -7.8L-191.3 -51.2"/><path d="M26.0 15.0L171.5 99.0M-26.0 -15.0L-171.5 -99.0"/><path d="M21.2 21.2L140.0 140.0M-21.2 -21.2L-140.0 -140.0"/><path d="M15.0 26.0L99.0 171.5M-15.0 -26.0L-99.0 -171.5"/><path d="M7.8 29.0L51.2 191.3M-7.8 -29.0L-51.2 -191.3"/><path d="M0.0 30.0L0.0 198.0M-0.0 -30.0L-0.0 -198.0"/><path d="M-7.8 29.0L-51.2 191.3M7.8 -29.0L51.2 -191.3"/><path d="M-15.0 26.0L-99.0 171.5M15.0 -26.0L99.0 -171.5"/><path d="M-21.2 21.2L-140.0 140.0M21.2 -21.2L140.0 -140.0"/><path d="M-26.0 15.0L-171.5 99.0M26.0 -15.0L171.5 -99.0"/><path d="M-29.0 7.8L-191.3 51.2M29.0 -7.8L191.3 -51.2"/><circle r="9" fill="currentColor" stroke="none"/></svg>
-    <div class="container">
-      <p class="kicker">Global Epistemic Decolonization</p>
-      <h1>OpenKnowledgeAtlas</h1>
-      <p class="lede">Social network analysis of academic co-authorship, tracing who collaborates with whom across the
-        global research system &mdash; and who is structurally left out. Each field below is analysed
-        independently with the same method: bibliometric records from OpenAlex, institutional-country
-        geocoding, and network/equity analysis against World Bank income classifications.</p>
-    </div>
-  </div>
-
   <main id="main" class="container" tabindex="-1">
+    <div class="w-hero">
+      <div>
+        <p class="on-phone"><span class="proto">First edition, December 2026</span> <a class="lang" href="th/" hreflang="th" lang="th">ไทย</a></p>
+        <p class="kicker">Global Epistemic Decolonization</p>
+        <h1>Who decides what counts as knowledge?</h1>
+        <p class="lede">Rankings and national agencies often start from a list of journals. The core list of the Leiden Ranking of universities, made in the Netherlands, keeps <b id="t-core">6%</b> of Indonesia's articles. Indonesia's own list keeps <b id="t-sinta">59%</b>. See whose work each list counts, among <b id="t-total">61.8 million</b> articles in OpenAlex, 2015 to 2025.</p>
+      </div>
+      <form class="w-search" id="search-form" role="search">
+        <label for="search">Find a country or a subject</label>
+        <div class="w-search-row"><input id="search" type="search" list="search-list" autocomplete="off" placeholder="Thailand, Law, Nursing"><button type="submit">Open</button></div>
+        <datalist id="search-list"></datalist>
+        <p class="w-search-msg" id="search-msg" role="status"></p>
+        <ul class="w-hits" id="search-hits"></ul>
+      </form>
+    </div>
 
-    <section id="panel-world" aria-labelledby="h-world">
-      <div class="sec-head"><h2 id="h-world">All fields at once</h2></div>
-      <a class="field-card" href="world/" style="--fc:var(--accent);min-height:0">
-        <span class="field-card-eyebrow">New, December 2026</span>
-        <h3>Who decides what counts as knowledge?</h3>
-        <p>A map of 61.8 million articles in 250 subjects, 2015&ndash;2025. Switch between six journal lists and see whose work each one counts. In English and Thai.</p>
-        <span class="go">Open the map</span>
-      </a>
+    <section class="w-map" aria-labelledby="h-map">
+      <h2 class="vh" id="h-map">What each list keeps, by country</h2>
+      <fieldset class="judges panel" id="judges"><legend>Choose a journal list</legend><p id="judge-what" class="on-phone"></p></fieldset>
+      <figure class="panel w-stage">
+        <p class="w-says" id="says" role="status"></p>
+        <svg id="circles" role="group" aria-label="One circle per country, sized by its number of articles"></svg>
+        <figcaption>
+          <div class="legend" id="legend"></div>
+          <p class="fig-note">Each circle is a country or territory; its size is the number of articles. An article with authors in several places counts once for each. Every list is its 2026 edition, applied to all eleven years. Select a circle to open its page.</p>
+        </figcaption>
+      </figure>
+    </section>
+    <details class="w-table" id="country-table"><summary>All countries as a table</summary><div class="w-scroll"></div></details>
+
+    <p class="w-jump"><a href="#missing">What is missing from this map?</a></p>
+
+    <section class="section" aria-labelledby="h-deep">
+      <div class="sec-head"><h2 id="h-deep">Deep dives: inside the leading journals</h2>
+        <p>Five earlier studies follow who writes with whom, who leads, and who writes about whom. They cover leading journals only, so they show who has already been let in.</p></div>
+      <ul class="w-deep">
+        <li><a href="meded/" style="--fc:var(--field-meded)"><span class="dd-name">Health Professions Education</span><span class="dd-n">5 journals</span></a></li>
+        <li><a href="econ/" style="--fc:var(--field-econ)"><span class="dd-name">Economics &amp; Business</span><span class="dd-n">20 journals</span></a></li>
+        <li><a href="palli/" style="--fc:var(--field-palli)"><span class="dd-name">Hospice &amp; Palliative Care</span><span class="dd-n">20 journals</span></a></li>
+        <li><a href="devecon/" style="--fc:var(--field-devecon)"><span class="dd-name">Development Economics</span><span class="dd-n">20 journals</span></a></li>
+        <li><a href="hpsr/" style="--fc:var(--field-hpsr)"><span class="dd-name">Health Policy &amp; Systems</span><span class="dd-n">20 journals</span></a></li>
+      </ul>
+      <p class="w-jump"><a href="fields/">Compare the five fields side by side</a></p>
     </section>
 
-    <section class="section" id="panel-fields" aria-labelledby="h-fields">
-      <div class="sec-head"><h2 id="h-fields">Fields</h2></div>
-      <div class="field-grid">
-        <a class="field-card" href="meded/" style="--fc:var(--field-meded)">
-          <span class="field-card-eyebrow">Since 2024</span>
-          <h3>Health Professions Education</h3>
-          <p>Co-authorship patterns across five leading HPE journals, 2015&ndash;2026.</p>
-          <span class="go">View this field</span>
-        </a>
-        <a class="field-card" href="econ/" style="--fc:var(--field-econ)">
-          <span class="field-card-eyebrow">Since 2026</span>
-          <h3>Economics &amp; Business</h3>
-          <p>Co-authorship patterns across twenty leading economics, finance, and business journals, 2015&ndash;2026.</p>
-          <span class="go">View this field</span>
-        </a>
-        <a class="field-card" href="palli/" style="--fc:var(--field-palli)">
-          <span class="field-card-eyebrow">Since 2026</span>
-          <h3>Hospice &amp; Palliative Care</h3>
-          <p>Co-authorship patterns across the top 20 hospice and palliative care journals (Google Scholar Metrics), 2015&ndash;2026.</p>
-          <span class="go">View this field</span>
-        </a>
-        <a class="field-card" href="devecon/" style="--fc:var(--field-devecon)">
-          <span class="field-card-eyebrow">Since 2026</span>
-          <h3>Development Economics</h3>
-          <p>Co-authorship patterns across the top 20 development economics journals (Google Scholar Metrics), 2015&ndash;2026.</p>
-          <span class="go">View this field</span>
-        </a>
-        <a class="field-card" href="hpsr/" style="--fc:var(--field-hpsr)">
-          <span class="field-card-eyebrow">Since 2026</span>
-          <h3>Health Policy &amp; Systems</h3>
-          <p>Co-authorship patterns across the top 20 health policy journals (Google Scholar Metrics), 2015&ndash;2026.</p>
-          <span class="go">View this field</span>
-        </a>
+    <section class="section" aria-labelledby="h-lists">
+      <div class="sec-head"><h2 id="h-lists">The same eleven years, counted seven ways</h2>
+        <p id="lists-say"></p></div>
+      <div class="panel w-lists" id="lists"></div>
+    </section>
+
+    <section class="section" id="missing" aria-labelledby="h-missing">
+      <div class="sec-head"><h2 id="h-missing">What this map can't show</h2>
+        <p>This is a map of articles in one index, not of the world's knowledge. Books, theses, reports and conference papers are not counted. Three kinds of absence look different here. The first can be counted. The second shows only as a gap in the record. The third is not ours to count.</p></div>
+      <div class="w-missing">
+        <article class="panel w-miss is-hatched"><h3><i class="mk" aria-hidden="true"></i>In the index, with no country</h3>
+          <p id="miss-1"></p>
+          <div id="lang-chart"></div></article>
+        <article class="panel w-miss is-dashed"><h3><i class="mk" aria-hidden="true"></i>Published, but not in the index</h3>
+          <p id="miss-2"></p>
+          <div id="year-chart"></div>
+          <p>A 2025 preprint studied CNKI, the largest bibliographic database in China. It found that the index <a href="https://arxiv.org/abs/2507.19302" target="_blank" rel="noopener">holds almost no CNKI articles published from 2016 on</a>, and suggests that CNKI's limits on overseas access may be the reason. Another study checked 47,625 active journals that run on Open Journal Systems, a free publishing system: <a href="https://doi.org/10.1162/qss.a.17" target="_blank" rel="noopener">71% had at least one article in the index</a>, so 29% had none. Both looked at earlier versions of the index.</p></article>
+        <article class="panel w-miss is-closed"><h3>Not ours to map</h3>
+          <p>Knowledge that is spoken, practised or held by a community on its own terms. This map does not collect it or count it. Articles that others have written about it are counted, like any other article.</p></article>
       </div>
     </section>
 
-    <section class="section" id="panel-compare">
-      <div class="sec-head">
-        <h2>Across fields</h2>
-        <p>The same structural-equity lens, applied to every field side by side &mdash; how
-          collaboration is shared between high-income and developing-country authors, how tightly each network
-          clusters over time, who sits at its core, and whether papers about a country include an author based there.</p>
+    <section class="section" id="subjects" aria-labelledby="h-subjects">
+      <div class="sec-head"><h2 id="h-subjects">All 250 subjects</h2>
+        <p>Each bar is every article in the subject. When a list is chosen, the bar shrinks to what that list keeps. These are automatic counts, not yet checked by experts.</p></div>
+      <div class="w-tools">
+        <label class="w-field"><span>Count with</span><select id="sub-list"></select></label>
+        <label class="w-field"><span>Order</span><select id="sub-sort"><option value="field">By field</option><option value="no">Most without a country</option><option value="kept">Least kept by the chosen list</option></select></label>
+        <label class="w-field"><span>Filter by name</span><input id="sub-filter" type="search" autocomplete="off"></label>
       </div>
-      <div class="grid-2">
-        <figure class="panel fig" id="fig-compare-place" data-table="compare-place">
-          <figcaption class="fig-head"><h3>When a title names a country, is an author based there?</h3></figcaption>
-          <p class="fig-text">Share of titles with at least one author based in the country named, by that country's income group.</p>
-          <svg id="chart-compare-place" class="chart"></svg>
-          <p class="fig-note" id="compare-place-note"></p>
-        </figure>
-        <figure class="panel fig" data-table="compare-smallworld">
-          <figcaption class="fig-head"><h3>Small-world coefficient over <span class="nb">time <button type="button" class="info-icon" data-metric="small-world" aria-label="What is the small-world coefficient?">i</button></span></h3></figcaption>
-          <p class="fig-text">Above 1, a network is tightly clustered locally and still reachable in a few steps.</p>
-          <svg id="chart-compare-smallworld" class="chart"></svg>
-        </figure>
-        <figure class="panel fig" data-table="compare-equity">
-          <figcaption class="fig-head"><h3>Collaboration equity, latest <span class="nb">year <button type="button" class="info-icon" data-metric="collab-equity" aria-label="What is collaboration equity?">i</button></span></h3></figcaption>
-          <div class="equity-rows" id="compare-equity"></div>
-          <div class="legend" id="compare-equity-legend"></div>
-        </figure>
-        <figure class="panel fig">
-          <figcaption class="fig-head"><h3>Most central countries, by degree <span class="nb">centrality <button type="button" class="info-icon" data-metric="degree" aria-label="What is degree centrality?">i</button></span></h3></figcaption>
-          <div class="leaders-columns" id="compare-leaders"></div>
-          <div class="legend" id="compare-leaders-legend"></div>
-        </figure>
-      </div>
+      <div class="legend" id="legend-2"></div>
+      <p class="fig-note" id="index-key" role="status"></p>
+      <button type="button" class="w-all" id="sub-all" hidden>Show all 250 subjects</button>
+      <div id="index"></div>
+      <p class="fig-note" id="index-empty" hidden>No subject has that name.</p>
     </section>
 
+    <section class="section" aria-labelledby="h-how">
+      <div class="sec-head"><h2 id="h-how">How this was counted</h2>
+        <div class="w-how">
+          <p id="how-source"></p>
+          <p><b>Subjects.</b> OpenAlex sorts work into 252 subfields taken from Scopus, a commercial index. A language model assigns each article. Two subfields hold no articles. The categories are part of the problem too. "Classics" means Greece and Rome, health policy has no subject of its own, and no subject is set aside for Indigenous knowledge.</p>
+          <p><b>Countries.</b> A country comes from the author's workplace, not from who the author is. The list of countries and territories is OpenAlex's, which leaves out Western Sahara and lists Kosovo, Hong Kong, Macao and Taiwan on their own. Income groups are the World Bank's for the year to June 2027. It doesn't class some territories on their own, such as Martinique and Réunion, so they are grey. High-income doesn't mean the Global North: Russia, Chile and Saudi Arabia are in that group. China is apart because its pattern differs: the Leiden list keeps 92% of its articles, but 43% of those from the other low- and middle-income countries together.</p>
+          <p><b>Shares.</b> "Keeps 47% of Thailand's articles" means 47% of the articles recorded with an author in Thailand. Articles with no country are left out. The Leiden list keeps 12% of those, against 48% of all articles, so its true share of most countries' articles is probably lower than shown. Japan is the clearest case: the index records 1.5 million articles with an author there, and holds another 1.3 million in Japanese with no country. A national list can go the other way. TCI keeps about 45,000 articles with no country, and three in four of them are in Thai.</p>
+          <p><b>Why these lists.</b> One is used in a world ranking of universities, one covers open access, two cover regions, and two are national lists from Southeast Asia, where this map is made. OpenAlex carries others, among them lists from South Korea, Türkiye, South Africa, Colombia, Russia and Norway. Another choice would draw a different map.</p>
+          <p><b>What the names mean.</b> DOAJ is the Directory of Open Access Journals. SciELO is the Scientific Electronic Library Online. JPPS is Journal Publishing Practices and Standards. SINTA is Indonesia's Science and Technology Index. TCI is the Thai-Journal Citation Index.</p>
+          <p><b>Leiden's rule.</b> A core journal needs an international scope and enough references to other core journals. The ranking then treats an article as core <a href="https://open.leidenranking.com/information/indicators" target="_blank" rel="noopener">only if it is written in English</a>. This page counts every article in the core journals, in any language. The ranking also offers results that include other publications.</p>
+          <p id="how-lists"></p>
+        </div></div>
+    </section>
+
+    <section class="section" aria-labelledby="h-who">
+      <div class="sec-head"><h2 id="h-who">Who looks after this map</h2>
+        <div class="w-how">
+          <p><b>For now.</b> P. Sitthirat, a health policy researcher in Thailand, made this map with an AI assistant. One person can't judge 250 subjects or speak for 240 countries and territories. No expert has checked the Thai subject names.</p>
+          <p><b>Ask for a change.</b> Tell us about a wrong number, a name your community doesn't use, or a list that belongs here. Write <a href="https://github.com/psitthirat/OpenKnowledgeAtlas/issues" target="_blank" rel="noopener">in public on GitHub</a> or <a href="mailto:peerasitsitthirat@gmail.com?subject=OpenKnowledgeAtlas">in private by email</a>.</p>
+          <p><b>Check a subject.</b> No expert has checked any of the 250 subjects. If you work in one, tell us what looks wrong.</p>
+          <p><b>What is kept here.</b> Counts only. This page holds no article and no author's name.</p>
+          <p><b>Still open.</b> Who can overrule the maintainer, how soon a request gets an answer, how people who check a subject are credited or paid, and what happens when a community asks for its counts to be taken down.</p>
+        </div></div>
+    </section>
   </main>
 
-  <footer id="site-footer">
-    <div class="container">
-      <div class="footer-col">
-        <p class="footer-title">OpenKnowledgeAtlas</p>
-        <p>A multi-field study of decolonization in academic knowledge networks</p>
-        <p>P. Sitthirat, et al.</p>
-      </div>
-      <div class="footer-col">
-        <p class="footer-label">Source</p>
-        <p><a href="https://github.com/psitthirat/OpenKnowledgeAtlas" target="_blank" rel="noopener">github.com/psitthirat/OpenKnowledgeAtlas</a></p>
-        <p class="footer-label">Contact</p>
-        <p><a href="mailto:peerasitsitthirat@gmail.com">peerasitsitthirat@gmail.com</a></p>
-      </div>
-      <div class="footer-col">
-        <p class="footer-label">Share</p>
-        <div class="share-row" id="share-row">
-          <button type="button" id="share-copy" title="Copy link" aria-label="Copy link"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4.2 4.2 0 0 0 6 0l3.2-3.2a4.2 4.2 0 0 0-6-6L12 6M14 10a4.2 4.2 0 0 0-6 0l-3.2 3.2a4.2 4.2 0 0 0 6 6L12 18"/></svg><svg class="i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
-          <a id="share-x" href="#" target="_blank" rel="noopener" title="Share on X" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 4.5 14 15M18.5 4.5l-13 15"/></svg></a>
-          <a id="share-linkedin" href="#" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 10v8.5M10.8 18.5V10M10.8 13.6c.7-2.3 2.5-3.6 4.300-3.6 2.2 0 3.4 1.5 3.4 3.9v4.6"/><circle cx="6" cy="5.6" r=".8" fill="currentColor"/></svg></a>
-          <a id="share-email" href="#" title="Share by email" aria-label="Share by email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a>
-        </div>
-        <p class="footer-label">Views</p>
-        <p id="view-counter"><span id="view-count">&mdash;</span></p>
-      </div>
-    </div>
-  </footer>
+  <dialog id="drawer" aria-labelledby="d-title"><div class="d-bar"><a class="lang" href="th/" hreflang="th" lang="th">ไทย</a><button type="button" class="d-close" aria-label="Close">×</button></div><div id="d-body"></div></dialog>
 
   <script src="shared/vendor/d3.v7.min.js"></script>
   <script src="shared/tooltip.js?v=43"></script>
   <script src="shared/ui.js?v=43"></script>
-  <script src="shared/hub_comparison.js?v=4"></script>
-  <script src="shared/hub_authorship.js?v=4"></script>
-  <script src="shared/hub_compare.js?v=46"></script>
-  <script src="shared/share.js?v=43"></script>
-
-  <!-- Privacy-friendly page-view tracking: https://www.goatcounter.com -->
-  <script data-goatcounter="https://psitthirat.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+  <script src="world/text.js?v=26"></script>
+  <script src="world/world.js?v=26"></script>
 </body>
 </html>

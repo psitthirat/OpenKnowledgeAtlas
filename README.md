@@ -26,10 +26,10 @@ education.
 
 ## Live Dashboards
 Interactive dashboards (choropleth map + co-authorship network explorer) are published via
-GitHub Pages, one per field plus a hub page:
+GitHub Pages. The home page is the map of all subjects; each field has its own page:
 
-- **https://psitthirat.github.io/OpenKnowledgeAtlas/** — hub, links to every field
-- **https://psitthirat.github.io/OpenKnowledgeAtlas/world/** — All 250 subjects at once: whose work each journal list keeps ([in Thai](https://psitthirat.github.io/OpenKnowledgeAtlas/world/th/))
+- **https://psitthirat.github.io/OpenKnowledgeAtlas/** — All 250 subjects at once: whose work each journal list keeps ([in Thai](https://psitthirat.github.io/OpenKnowledgeAtlas/th/)). The old address `/world/` forwards here.
+- **https://psitthirat.github.io/OpenKnowledgeAtlas/fields/** — the five fields side by side, links to every field
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/meded/** — Health Professions Education
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/econ/** — Economics & Business
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/palli/** — Hospice & Palliative Care
@@ -82,10 +82,11 @@ scripts/
   export_hub_authorship.py         # Folds every field's extra.js into dashboard/shared/hub_authorship.js for the hub page
 
 dashboard/
-  index.html            # Hub page, links to each field + the cross-field comparison section
+  index.html, th/index.html  # Home page: the all-subjects map, English and Thai
   shared/                # style.css, app.js, world.js, vendor/, tooltip.js, share.js -- identical across every field, not duplicated
                             # hub_comparison.js + hub_compare.js are hub-page-only (cross-field comparison data + renderer)
-  world/                 # The all-subjects map: index.html (English), th/index.html (Thai), text.js (all sentences), world.js, data/
+  world/                 # What the map runs on: text.js (all sentences), world.js, world.css, data/. Its index pages only forward old links
+  fields/                # Hub page: links to each field + the cross-field comparison section
   meded/, econ/, palli/, devecon/, hpsr/   # One index.html + data.js + extra.js per field
 
 legacy/                # Pre-OpenAlex, Scopus-era pipeline and the original Thailand subanalysis -- kept for reference, not maintained (see legacy/README.md)
@@ -163,7 +164,7 @@ re-running it doesn't regenerate a bloated list of things you've already labeled
    in `dashboard/<field>/`.
 5. Copy `dashboard/devecon/index.html` to `dashboard/<field>/`, edit the hero copy and meta tags in
    `index.html` (paths already point at `../shared/`, no need to touch those).
-6. Add a card for the new field on `dashboard/index.html`'s hub page, a link in every page's field
+6. Add a card for the new field on `dashboard/fields/index.html` (the hub page) and on both home pages, a link in every page's field
    menu, and a `FIELD_NAMES` entry in `scripts/export_hub_comparison.py`.
 7. Run `python3 -m scripts.export_hub_comparison` and `python3 -m scripts.export_hub_authorship`
    to fold the new field into the hub

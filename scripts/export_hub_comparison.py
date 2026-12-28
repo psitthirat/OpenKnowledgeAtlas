@@ -23,7 +23,7 @@ DASHBOARD_DIR = os.path.join(REPO_ROOT, "dashboard")
 SHARED_DIR = os.path.join(DASHBOARD_DIR, "shared")
 
 # Display name for each field slug -- kept here rather than derived, same as
-# the field cards on dashboard/index.html (see README's "Adding a new field"
+# the field cards on dashboard/fields/index.html (see README's "Adding a new field"
 # step 6): a field's name is authored once, not computed. Color is NOT baked
 # in here -- hub_compare.js assigns it by field position from the page's own
 # CSS theme tokens, so it stays correct across light/dark mode.

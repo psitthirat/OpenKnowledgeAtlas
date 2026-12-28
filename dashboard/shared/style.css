@@ -176,6 +176,7 @@ button { cursor: pointer; }
 .field-menu li a:hover { background: var(--track); color: var(--text); }
 .field-menu li a[aria-current] { color: var(--text); font-weight: 600; }
 .field-menu li a[aria-current]::before { background: var(--accent); border-color: var(--accent); }
+.field-menu li.all { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--hair); }
 .toc { display: flex; gap: clamp(12px, 1.4vw, 22px); margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .toc::-webkit-scrollbar { display: none; }
 .toc a {
