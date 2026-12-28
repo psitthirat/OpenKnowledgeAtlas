@@ -20,7 +20,7 @@
 <link rel="preload" href="../shared/fonts/DMSerifDisplay-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../shared/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../shared/style.css?v=46">
-<link rel="stylesheet" href="world.css?v=10">
+<link rel="stylesheet" href="world.css?v=15">
 </head>
 <body class="is-hub is-world">
   <a class="skip" href="#main">Skip to content</a>
@@ -37,6 +37,7 @@
       </ul>
     </details>
     <span class="proto">Prototype, not published</span>
+    <a class="lang" href="th/" hreflang="th" lang="th">ไทย</a>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/></svg></button>
   </header>
   <div id="tooltip" role="tooltip"></div>
@@ -44,7 +45,7 @@
   <main id="main" class="container" tabindex="-1">
     <div class="w-hero">
       <div>
-        <p class="proto on-phone">Prototype, not published</p>
+        <p class="on-phone"><span class="proto">Prototype, not published</span> <a class="lang" href="th/" hreflang="th" lang="th">ไทย</a></p>
         <h1>Who decides what counts as knowledge?</h1>
         <p class="lede">Often, a list of journals. The Leiden university ranking's core list keeps <b id="t-core">6%</b> of Indonesia's articles. Indonesia's own list keeps <b id="t-sinta">59%</b>. See what each list keeps of <b id="t-total">61.8 million</b> articles in OpenAlex, 2015 to 2025.</p>
       </div>
@@ -92,13 +93,15 @@
 
     <section class="section" aria-labelledby="h-missing">
       <div class="sec-head"><h2 id="h-missing">What this map can't show</h2>
-        <p>This is a map of one index, not of the world's knowledge. Three kinds of absence look different here. Only the first can be counted, so the other two have no number.</p></div>
+        <p>This is a map of one index, not of the world's knowledge. Three kinds of absence look different here. The first can be counted. The second shows only as a gap in the record. The third is not ours to count.</p></div>
       <div class="w-missing">
         <article class="panel w-miss is-hatched"><h3><i class="mk" aria-hidden="true"></i>In the index, with no country</h3>
           <p id="miss-1"></p>
           <div id="lang-chart"></div></article>
         <article class="panel w-miss is-dashed"><h3><i class="mk" aria-hidden="true"></i>Published, but not in the index</h3>
-          <p>Journals that a regional or national register lists and OpenAlex lacks. This has not been measured yet, so the space stays empty.</p></article>
+          <p id="miss-2"></p>
+          <div id="year-chart"></div>
+          <p>Others have measured the gap in part. A 2025 study found that China's national database, CNKI, had <a href="https://arxiv.org/abs/2507.19302" target="_blank" rel="noopener">almost vanished from the index by 2016</a>. Another checked 47,625 active journals that use a free publishing system, and <a href="https://doi.org/10.1162/qss.a.17" target="_blank" rel="noopener">29% had no article in it</a>.</p></article>
         <article class="panel w-miss is-closed"><h3><i class="mk" aria-hidden="true"></i>Not ours to map</h3>
           <p>Knowledge that is spoken, practised or held by a community on its own terms. This map does not collect it or count it.</p></article>
       </div>
@@ -121,10 +124,21 @@
         <div class="w-how">
           <p id="how-source"></p>
           <p><b>Subjects.</b> OpenAlex sorts work into 252 subfields taken from Scopus, a commercial index. A language model assigns each article. Two subfields hold no articles. The categories are part of the problem this map describes.</p>
-          <p><b>Countries.</b> A country comes from the author's workplace, not from who the author is. Names and territories follow OpenAlex, which lists Hong Kong, Macao and Taiwan apart from China. Income groups are the World Bank's for the year to June 2025; a few small territories have none and are grey. China is apart from other middle-income countries because its output would hide theirs.</p>
-          <p><b>Shares.</b> "Keeps 47% of Thailand's articles" means 47% of the articles recorded with an author in Thailand. Articles with no country can't be included, and lists keep few of them, so the true share is probably lower.</p>
+          <p><b>Countries.</b> A country comes from the author's workplace, not from who the author is. Names and territories follow OpenAlex, which lists Hong Kong, Macao and Taiwan apart from China. Income groups are the World Bank's for the year to June 2027; a few small territories have none and are grey. China is apart from other middle-income countries because its output would hide theirs.</p>
+          <p><b>Shares.</b> "Keeps 47% of Thailand's articles" means 47% of the articles recorded with an author in Thailand. Articles with no country can't be included, and lists keep few of them, so the true share is probably lower. It is probably lower still for China, Japan and South Korea, because the index holds far fewer articles in their languages than it once did.</p>
           <p id="how-lists"></p>
-          <p><b>Still to be decided.</b> Who runs this map, who can overrule it, and how a community asks for a change or a removal.</p>
+        </div></div>
+    </section>
+
+    <section class="section" aria-labelledby="h-who">
+      <div class="sec-head"><h2 id="h-who">Who looks after this map</h2>
+        <div class="w-how">
+          <p><span class="proto">Draft, not yet agreed</span></p>
+          <p><b>For now.</b> P. Sitthirat, a health policy researcher in Thailand, made this map. One person can't judge 250 subjects or speak for 232 countries and territories.</p>
+          <p><b>Ask for a change.</b> Tell us about a wrong number, a name your community doesn't use, or a list that belongs here. Write <a href="https://github.com/psitthirat/OpenKnowledgeAtlas/issues" target="_blank" rel="noopener">in public on GitHub</a> or <a href="../#site-footer">in private by email</a>.</p>
+          <p><b>Check a subject.</b> No expert has checked any of the 250 subjects. If you work in one, tell us what looks wrong.</p>
+          <p><b>What is kept here.</b> Counts only. This page holds no article and no author's name.</p>
+          <p><b>Still open.</b> Who can overrule the maintainer, how soon a request gets an answer, and what happens when a community asks for its counts to be taken down.</p>
         </div></div>
     </section>
   </main>
@@ -134,6 +148,7 @@
   <script src="../shared/vendor/d3.v7.min.js"></script>
   <script src="../shared/tooltip.js?v=43"></script>
   <script src="../shared/ui.js?v=43"></script>
-  <script src="world.js?v=10"></script>
+  <script src="text.js?v=15"></script>
+  <script src="world.js?v=15"></script>
 </body>
 </html>

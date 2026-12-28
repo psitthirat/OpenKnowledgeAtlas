@@ -16,8 +16,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC, OUT = ROOT / "data" / "world", ROOT / "dashboard" / "world" / "data"
 ORDER = ["all", "core", "doaj", "scielo", "jpps", "sinta", "tci"]
 ISO2_PATCH = {"XKX": "XK", "PSE": "PS", "CHI": "JE"}
-# Codes the World Bank file leaves without a class; the reason is on the page.
-GROUP_PATCH = {}
+# country_group.csv holds an older World Bank list. For the year to June 2027 only one country crosses
+# the line drawn here (high income or not): Costa Rica. Checked against the World Bank's page, 28 Dec 2026.
+GROUP_PATCH = {"CR": "hi"}
 NAMES = {"KR": "South Korea", "KP": "North Korea", "RU": "Russia", "LA": "Laos", "GM": "Gambia", "BN": "Brunei", "CD": "DR Congo", "CG": "Congo",
          "CZ": "Czechia", "SZ": "Eswatini", "MK": "North Macedonia", "TR": "Türkiye", "PS": "Palestine", "TL": "Timor-Leste", "CV": "Cabo Verde"}
 
@@ -27,6 +28,7 @@ def main():
     df = pd.read_csv(SRC / "by_country.csv.gz", keep_default_na=False, dtype={"subject": str})
     lang = pd.read_csv(SRC / "by_language.csv.gz", keep_default_na=False, dtype={"subject": str})
     run, subjects, lists = (json.load(open(SRC / f"{n}.json")) for n in ("run", "subjects", "lists"))
+    years = json.load(open(SRC / "by_year.json"))  # from fetch_world_years.py
     tot = run["totals"]
 
     ne = gpd.read_file(ROOT / "data/world-map/ne_10m_admin_0_countries.zip", ignore_geometry=True)
@@ -83,7 +85,7 @@ def main():
 
     meta = {"date": run["date"], "order": ORDER,
             "lists": {k: {"journals": sum(x["sources_count"] or 0 for x in v), "version": max((x["list_version"] or "" for x in v))} for k, v in lists.items()},
-            "total": {l: row("ALL", l) for l in ORDER}, "english": english, "languages": languages}
+            "total": {l: row("ALL", l) for l in ORDER}, "english": english, "languages": languages, "years": {k: years[k] for k in ("first", "last", "articles")}}
     world = {"meta": meta, "countries": countries, "subjects": subs}
     json.dump(world, open(OUT / "world.json", "w"), separators=(",", ":"), ensure_ascii=False)
 
