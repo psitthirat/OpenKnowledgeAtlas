@@ -204,3 +204,5 @@ html:has(#drawer[open]) { overflow: hidden; } #drawer { overscroll-behavior: con
 @media (max-width: 760px) { .w-scroll [data-k]:not(.on) { display: none; } .w-scroll :is(th, td) { white-space: normal; } .w-tools { grid-template-columns: minmax(0, 1fr); } .d-bar { margin-inline: -26px; } }
 @media (max-width: 760px) { .w-stage .w-says { order: -1; } }
 .w-missing { align-items: start; }
+html:lang(th) :is(.lg, .yr) > span:first-child { white-space: nowrap; } @media (min-width: 761px) { html:lang(th) .lg { grid-template-columns: 112px minmax(0, 1fr) 3em; } html:lang(th) .yr { grid-template-columns: 112px minmax(0, 1fr) 4.6em 4.6em; } }
+@media (max-width: 760px) { html:lang(th) .lg { grid-template-columns: 94px minmax(0, 1fr) 2.8em; } html:lang(th) .yr { grid-template-columns: 94px minmax(0, 1fr) 4.4em 4.4em; } }
