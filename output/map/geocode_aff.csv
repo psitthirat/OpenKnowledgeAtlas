@@ -4,7 +4,7 @@ raw_affiliation,institution_country_code
 "Discipline of General Practice, NUI Galway, Galway, UK",GB
 "Lee Kong Chian School of Medicine, Singapore, Singapore",SG
 "South Eastern Private Hospital, Melbourne, Australia",AU
-"Academic Centre for Human Behaviour and Movement, Faculty of Behavioural and Movement Sciences, LEARN!, VU University Amsterdam, De Boelelaan 1105, 1081 HV, Amsterdam, The Netherlands. t.van.lankveld@vu.nl | VUmc School of Medical Sciences Amsterdam, LEARN!, VU University Medical Center, Amsterdam, The Netherlands. t.van.lankveld@vu.nl | Academic Centre for Human Behaviour and Movement, Faculty of Behavioural and Movement Sciences, LEARN!, VU University Amsterdam, De Boelelaan 1105, 1081 HV, Amsterdam, The Netherlands",NL
+"Academic Centre for Human Behaviour and Movement, Faculty of Behavioural and Movement Sciences, LEARN!, VU University Amsterdam, De Boelelaan 1105, 1081 HV, Amsterdam, The Netherlands. | VUmc School of Medical Sciences Amsterdam, LEARN!, VU University Medical Center, Amsterdam, The Netherlands. | Academic Centre for Human Behaviour and Movement, Faculty of Behavioural and Movement Sciences, LEARN!, VU University Amsterdam, De Boelelaan 1105, 1081 HV, Amsterdam, The Netherlands",NL
 "Academic Centre for Human Behaviour and Movement, Faculty of Behavioural and Movement Sciences, LEARN!, VU University Amsterdam, De Boelelaan 1105, 1081 HV, Amsterdam, The Netherlands",NL
 "Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK",GB
 "Plymouth University Peninsula School of Medicine, Plymouth, UK",GB
@@ -12,9 +12,9 @@ raw_affiliation,institution_country_code
 "Group Education, National Healthcare Group, Singapore, Singapore",SG
 "Ornge Transport Medicine, Base Hospital and Clinical Affairs, Mississauga, ON, Canada",CA
 "Department of Family Medicine and Community Health, University of Wisconsin School of Medicine and Public Health, Madison, WI, USA",US
-"Netherlands Centre for Post-Academic Education in Pharmacy, Bilthoven, The Netherlands. s.schouten@paofarmacie.nl | Utrecht Institute of Pharmaceutical Sciences, Utrecht University, Utrecht, The Netherlands. s.schouten@paofarmacie.nl | Netherlands Centre for Post-Academic Education in Pharmacy, Bilthoven, The Netherlands",NL
+"Netherlands Centre for Post-Academic Education in Pharmacy, Bilthoven, The Netherlands. | Utrecht Institute of Pharmaceutical Sciences, Utrecht University, Utrecht, The Netherlands. | Netherlands Centre for Post-Academic Education in Pharmacy, Bilthoven, The Netherlands",NL
 "Belleville General Hospital, 265 Dundas Street East, Belleville, ON, K8N 5A9, Canada",CA
-"Occupational Psychology, Department of Neuroscience, Psychology and Behaviour, University of Leicester, Leicester, LE1 7RH, UK. fcc9@le.ac.uk | Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK. fcc9@le.ac.uk | Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK",GB
+"Occupational Psychology, Department of Neuroscience, Psychology and Behaviour, University of Leicester, Leicester, LE1 7RH, UK. | Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK. | Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK",GB
 "The Medical Library at the Yong Loo Lin School of Medicine, Singapore, Singapore",SG
 "Edinburgh Medical School, Chancellor's Building, Little France Crescent, Edinburgh, EH16 4SB, UK",GB
 "Undergraduate Medical Education, Cumming School of Medicine, Calgary, AB, Canada",CA
@@ -37,7 +37,7 @@ raw_affiliation,institution_country_code
 "Monash College, Melbourne, Australia",AU
 "Universidad Nacional, Bogotá, Colombia",CO
 "Contrail Consulting Services, Toronto, ON, Canada",CA
-"Department Educational Science, Institute of Educational Psychology, Franckeplatz 1, 06099, Halle (Saale), Germany. michel.knigge@gmail.com | Human Sciences Faculty, University of Potsdam, Karl-Liebknecht-Str. 24-25, Building 31, 14476, Potsdam, Germany. michel.knigge@gmail.com | Department Educational Science, Institute of Educational Psychology, Franckeplatz 1, 06099, Halle (Saale), Germany",DE
+"Department Educational Science, Institute of Educational Psychology, Franckeplatz 1, 06099, Halle (Saale), Germany. | Human Sciences Faculty, University of Potsdam, Karl-Liebknecht-Str. 24-25, Building 31, 14476, Potsdam, Germany. | Department Educational Science, Institute of Educational Psychology, Franckeplatz 1, 06099, Halle (Saale), Germany",DE
 ", Ottawa, Canada | Ottawa, Canada",CA
 "The Canadian Society of Respiratory Therapists, Saint John, NB, Canada",CA
 "Independent Researcher, Utrecht, The Netherlands",NL
@@ -51,14 +51,14 @@ raw_affiliation,institution_country_code
 "DEFACTUM, Evald Krogs Gade 16A, 8000, Aarhus C, Denmark",DK
 "Department of General Practice, and Amsterdam Public Health research institute, Amsterdam UMC, Amsterdam, The Netherlands",NL
 "Sophie Davis School of Biomedical Education, New York, NY, USA",US
-"AQA Education's Centre for Education Research and Practice (CERP, AQA Education), Stag Hill House, Guildford, Surrey, GU2 7XJ, UK. nstringer@aqa.org.uk | AQA Education's Centre for Education Research and Practice (CERP, AQA Education), Stag Hill House, Guildford, Surrey, GU2 7XJ, UK",GB
+"AQA Education's Centre for Education Research and Practice (CERP, AQA Education), Stag Hill House, Guildford, Surrey, GU2 7XJ, UK. | AQA Education's Centre for Education Research and Practice (CERP, AQA Education), Stag Hill House, Guildford, Surrey, GU2 7XJ, UK",GB
 "AQA Education's Centre for Education Research and Practice, Surrey, UK",GB
 "Faculty Office, Sci",
 Community Health,AU
 Biomedical Sciences,AU
 "Pediatric surgery, Department of general surgery, Faculty of Medicine, Jordan University, Irbid, Jordan",JO
 "Bionuclear Medicine of Teresina, Rua Desembargador Pires de Castro, 489, 64001-390, Teresina, PI, Brazil",BR
-"Center of Development of Medical Education, Avenida Dr Arnaldo, 455, 1 andar, sala 1210, 01246903, São Paulo, Brazil. patriciatempski@hotmail.com | Center of Development of Medical Education, School of Medicine of Univrsity of São Paulo, Av. Dr. Arnaldo, 455, Sala 2349, 01246-903, São Paulo, SP, Brazil. patriciatempski@hotmail.com | Center of Development of Medical Education, Avenida Dr Arnaldo, 455, 1 andar, sala 1210, 01246903, São Paulo, Brazil",BR
+"Center of Development of Medical Education, Avenida Dr Arnaldo, 455, 1 andar, sala 1210, 01246903, São Paulo, Brazil. | Center of Development of Medical Education, School of Medicine of Univrsity of São Paulo, Av. Dr. Arnaldo, 455, Sala 2349, 01246-903, São Paulo, SP, Brazil. | Center of Development of Medical Education, Avenida Dr Arnaldo, 455, 1 andar, sala 1210, 01246903, São Paulo, Brazil",BR
 "Fimmic Oy, Helsinki, Finland",FI
 "Clinical Playground, LLC, Madison, WI, USA",US
 "SigmaStats(r) Consulting, LLC. Charleston, SC, USA",US
@@ -105,7 +105,7 @@ Biomedical Sciences,AU
 "Department of Internal Medicine VI (Psychosomatic medicine), University Hospital Tübingen, Osianderstr. 5, 72076, Tübingen, Germany",DE
 "Hong Kong College of Emergency Medicine, Hong Kong, China",CN
 "Nephrology Department, NewGiza University School of Medicine, Giza, Egypt",EG
-"Tom Allan Centre, Glasgow, Scotland, UK. anne.goldie@crossreach.org.uk | Tom Allan Centre, Glasgow, Scotland, UK",GB
+"Tom Allan Centre, Glasgow, Scotland, UK. | Tom Allan Centre, Glasgow, Scotland, UK",GB
 "Botnar Research Centre, Windmill Road, Headington, Oxford, OX3 7LD, England",GB
 "CareMore Health, Atlanta, GA, USA",US
 "Pediatric cardiology unit, Children Hospital, CHU Toulouse, 330 Avenue de Grande Bretagne TSA 70034, 31059, Toulouse cedex 9, France",FR
@@ -187,7 +187,7 @@ Biomedical Sciences,AU
 "Department of Psychosomatic Medicine and Psychotherapy, University Hospital Tübingen, Tübingen, Germany | Office of Students' Affairs, University's Faculty of Medicine, Tübingen, Germany",DE
 "Muni Animation, New Delhi, India",IN
 "Center for Health Literacy, Careum Foundation, Zurich, 8032, Switzerland",CH
-"Department of Psychiatry, Clinical Research Center for Substance-Assisted Therapy, Division of Medicine, University of Basel, Basel, Switzerland. forschung@saept.ch | Psychedelic Research and Therapy Development, Adult Psychiatry and Psychotherapy, Psychiatric University Hospital Zurich, Zurich, Switzerland. forschung@saept.ch | Swiss Medical Society for Psychedelic Therapy (SÄPT), Berne, Switzerland. forschung@saept.ch | Psychedelic Research and Therapy Development, Adult Psychiatry and Psychotherapy, Psychiatric University Hospital Zurich, Zurich, Switzerland | Swiss Medical Society for Psychedelic Therapy (SÄPT), Berne, Switzerland",CH
+"Department of Psychiatry, Clinical Research Center for Substance-Assisted Therapy, Division of Medicine, University of Basel, Basel, Switzerland. | Psychedelic Research and Therapy Development, Adult Psychiatry and Psychotherapy, Psychiatric University Hospital Zurich, Zurich, Switzerland. | Swiss Medical Society for Psychedelic Therapy (SÄPT), Berne, Switzerland. | Psychedelic Research and Therapy Development, Adult Psychiatry and Psychotherapy, Psychiatric University Hospital Zurich, Zurich, Switzerland | Swiss Medical Society for Psychedelic Therapy (SÄPT), Berne, Switzerland",CH
 "Swiss Medical Society for Psychedelic Therapy (SÄPT), Berne, Switzerland",CH
 "Academy for Applied Studies Belgrade, The College of Health Sciences, Belgrade, Serbia",RS
 "Dayao Experimental High School of Yunnan Province, Chuxiong, 675400, China",CN
@@ -198,11 +198,9 @@ Biomedical Sciences,AU
 "Health Education Australia Limited (HEAL), Level 7, 118 Queen Street, Victoria, 3000, Australia",AU
 "Medical Schools Council, Woburn House, 20 Tavistock Square, London, WC1H 9HD, UK | Medical Schools Council, Woburn House, London, UK",GB
 "Health & Obstetrics, Barts and the London School of Medicine and Dentistry, QMUL, VP (Health) Offices, 2nd Floor, Dean Rees House, Charterhouse Square, London, EC1M 6BQ, UK | Health & Obstetrics, Barts and the London School of Medicine and Dentistry, QMUL, London, UK",GB
-"Psychology Department, University of Cambridge, Downing Street, Cambridge, CB2 3EB, UK. f.patterson@workpsychologygroup.com | Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK. f.patterson@workpsychologygroup.com | Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK",GB
-"Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK. e.rowett@workpsychologygroup.com | Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK",GB
-"Formerly General Practice Education & Training (GPET), Canberra, Australia. findrob.hale@gmail.com | Formerly General Practice Education & Training (GPET), Canberra, Australia",AU
-"Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK. f.cousans@workpsychologygroup.com | Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK",GB
-"Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK. s.martin@workpsychologygroup.com | Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK",GB
+"Psychology Department, University of Cambridge, Downing Street, Cambridge, CB2 3EB, UK. | Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK. | Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK",GB
+"Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK. | Work Psychology Group, 27 Brunel Parkway, Pride Park, Derby, DE24 8HR, UK",GB
+"Formerly General Practice Education & Training (GPET), Canberra, Australia. | Formerly General Practice Education & Training (GPET), Canberra, Australia",AU
 "Collaboration for the Advancement of Medical Education Research and Assessment, Plymouth University Peninsula Schools of Medicine & Dentistry, Plymouth, Devon, UK",GB
 "Research assistant, Mbulu, Tanzania",TZ
 "Support Center for women physicians and researchers, Kaga 2-11-1, Itabashi-ku, Tokyo, 173-8605, Japan",JP
@@ -216,7 +214,7 @@ Biomedical Sciences,AU
 "St Gilesmedical, The Vestry House, 60 St Giles High Street, London, WC2H 8LG, UK",GB
 "Health Federation of Philadelphia, Philadelphia, PA, USA",US
 "British Pregnancy Advisory Service (BPAS), London, UK",GB
-"Service de Soins Palliatifs, University Hospital Lausanne, Lausanne, Switzerland. GianBorasio@chuv.ch | Service de Soins Palliatifs, University Hospital Lausanne, Lausanne, Switzerland",CH
+"Service de Soins Palliatifs, University Hospital Lausanne, Lausanne, Switzerland. | Service de Soins Palliatifs, University Hospital Lausanne, Lausanne, Switzerland",CH
 "Département de médicine générale, Universite de Saint-Etienne, Saint-Etienne, France",FR
 "International Public Health Disaster Risk Management Consultant, Gatineau, Canada",CA
 "WHO Emergency Support Hub, Nairobi, Kenya",KE
@@ -252,7 +250,7 @@ Biomedical Sciences,AU
 "Interuniversity Centre for the Education of General Practitioners, Kapucijnenvoer 33 - Blok H - bus 7001, 3000, Leuven, Belgium",BE
 "Academy of Health Professions Heidelberg, Nursing School, Wieblinger Weg 19, D-69123, Heidelberg, Germany",DE
 "Richmond Pharmacology, London, UK",GB
-"Department of Family Medicine, University of Colorado Anschutz School of Medicine, Denver, CO, USA. cal.wilson@ucdenver.edu | Department of Family Medicine, University of Colorado Anschutz School of Medicine, Denver, CO, USA",US
+"Department of Family Medicine, University of Colorado Anschutz School of Medicine, Denver, CO, USA. | Department of Family Medicine, University of Colorado Anschutz School of Medicine, Denver, CO, USA",US
 "Department of Family Medicine, Hopital St. Nicolas, St Marc, Haiti",HT
 "ARC Health Resources, Congers, NY, USA",US
 "Smart Reporting GmbH, Brienner Straße 13, 80333, Munich, Germany",DE
@@ -264,7 +262,7 @@ Biomedical Sciences,AU
 "National Institute of Hematology and Infectious Diseases, Central Hospital of Southern Pest, Albert Flórián út 5-7, Budapest, H-1097, Hungary",HU
 "Medical Education Consultant, Galway, Ireland",IE
 "Interprofessional Centre of Simulation - CIS, Geneva, Switzerland",CH
-"Department of Healthcare Education, OLVG Hospital, P.O. Box 9243, 1006, AE, Amsterdam, The Netherlands. emmapaternotte@gmail.com | Department of Healthcare Education, OLVG Hospital, P.O. Box 9243, 1006, AE, Amsterdam, The Netherlands",NL
+"Department of Healthcare Education, OLVG Hospital, P.O. Box 9243, 1006, AE, Amsterdam, The Netherlands. | Department of Healthcare Education, OLVG Hospital, P.O. Box 9243, 1006, AE, Amsterdam, The Netherlands",NL
 "Department of Healthcare Education, OLVG Hospital, P.O. Box 9243, 1006, AE, Amsterdam, The Netherlands",NL
 "MRCPUK Central Office, 11 St Andrew's Place, Regent's Park, London, NW1 4LE, UK",GB
 "Escuela de Medicina y Ciencias de la Salud, GI Ciencias de la Rehabilitación, Bogotá, Colombia",CO
@@ -272,7 +270,7 @@ Biomedical Sciences,AU
 "Xianyue Hospital of Xiamen, Xiamen, Fujian, China",CN
 "Faculty of Medicine, Hama University, Hama, Syrian Arab Republic",SY
 "Faculty of Civil Engineering, Hama University, Hama, Syrian Arab Republic",SY
-"Bahrain Defense Force Hospital, Off Waly Alahed Avenue, P. O. Box-28743, Riffa, Kingdom of Bahrain. ahmed.alansari@bdfmedical.org | General Surgery Arabian Gulf University (AGU), Manama, Bahrain. ahmed.alansari@bdfmedical.org | RCSI Bahrain, Arabian Gulf University, P.O. Box 15503, Adliya, Kingdom of Bahrain. ahmed.alansari@bdfmedical.org | Bahrain Defense Force Hospital, Off Waly Alahed Avenue, P. O. Box-28743, Riffa, Kingdom of Bahrain",BH
+"Bahrain Defense Force Hospital, Off Waly Alahed Avenue, P. O. Box-28743, Riffa, Kingdom of Bahrain. | General Surgery Arabian Gulf University (AGU), Manama, Bahrain. | RCSI Bahrain, Arabian Gulf University, P.O. Box 15503, Adliya, Kingdom of Bahrain. | Bahrain Defense Force Hospital, Off Waly Alahed Avenue, P. O. Box-28743, Riffa, Kingdom of Bahrain",BH
 "PRONTO International, State RMNCH+A Unit, C-16 Krishi Nagar, A.G. Colony, Patna, Bihar, 80002, India | PRONTO International, State RMNCH+A Unit, Patna, India",IN
 "One Health Central and Eastern Africa (OHCEA), Kampala, Uganda",UG
 "Orbis International, 520 8th Avenue, Floor 12, New York, NY, 10018, USA",US
@@ -329,7 +327,7 @@ Biomedical Sciences,AU
 "Department of Radiology, Dallah Hospitals, Riyadh, Saudi Arabia",SA
 "Department of Nursing, Saint Paul's Hospital, Taoyuan, Taiwan",TW
 "Health Service Center, Xianghe Community, Wuhan, China",CN
-"Celenus Kliniken Offenburg, Department of Quality Management, Offenburg, Germany. m.Rundel@celenus-kliniken.de | Celenus Kliniken Offenburg, Department of Quality Management, Offenburg, Germany",DE
+"Celenus Kliniken Offenburg, Department of Quality Management, Offenburg, Germany. | Celenus Kliniken Offenburg, Department of Quality Management, Offenburg, Germany",DE
 "California University of Science and Medicine, Colton, CA, USA",US
 "Tertianum Management CH, Dübendorf, Switzerland",CH
 "Institute of Primary Care, University and University Hospital Zurich, Zurich, Switzerland",CH
@@ -459,7 +457,7 @@ Biomedical Sciences,AU
 "Adult Support Hub SIFA Fireside Birmingham United Kingdom, Birmingham, UK",GB
 "Center for Medical Education, Graduate School of Medicine, Nagoya Unversity, Nagoya, Japan",JP
 "Orthopedic practice, Wetzlar, 35578, Germany",DE
-"IMU Centre for Education &, School of Pharmacy, IMU University, 126, Jalan Jalil Perkasa 19, Bukit Jalil, Kuala Lumpur, 57000, Malaysia. huimeng_er@imu.edu.my | IMU Centre for Education &, School of Pharmacy, IMU University, 126, Jalan Jalil Perkasa 19, Bukit Jalil, Kuala Lumpur, 57000, Malaysia",MY
+"IMU Centre for Education &, School of Pharmacy, IMU University, 126, Jalan Jalil Perkasa 19, Bukit Jalil, Kuala Lumpur, 57000, Malaysia. | IMU Centre for Education &, School of Pharmacy, IMU University, 126, Jalan Jalil Perkasa 19, Bukit Jalil, Kuala Lumpur, 57000, Malaysia",MY
 "The Third Primary School in Chenggong District, No. 1246, Ruixiang West Street, Kunming City, China",CN
 "Visual Thinking Strategies and an Independent Writer and Educator, Baltimore, MD, USA",US
 "Liverpool School of Tropical Medicine, P.O. Box 24672, Nairobi, 00100, Kenya",KE
@@ -637,7 +635,7 @@ Biomedical Sciences,AU
 "School of Management, Shandong Second Medical University, 7166 Baotong West Street, Weifang City, Shandong Province, 261053, China",CN
 ", Amman, Jordan",JO
 "Mary Potter Hospice, 48 Mein St, Newtown, Wellington, 6021, New Zealand | Mary Potter Hospice, Newtown, New Zealand",NZ
-"Unit of Primary Health Care, Hospital District of Northern Savo, P.O. Box 1777, FI 70211, Kuopio, Finland. teppo.heikkila@fimnet.fi | Unit of Primary Health Care, Hospital District of Northern Savo, P.O. Box 1777, FI 70211, Kuopio, Finland",FI
+"Unit of Primary Health Care, Hospital District of Northern Savo, P.O. Box 1777, FI 70211, Kuopio, Finland. | Unit of Primary Health Care, Hospital District of Northern Savo, P.O. Box 1777, FI 70211, Kuopio, Finland",FI
 "The Medical Faculty of the University Hamburg, Martinistr. 52, 20246, Hamburg, Germany",DE
 "Department of Pediatrics, University Hospital Lausanne, Lausanne, Switzerland",CH
 "Global Clubfoot Initiative, London, UK",GB
@@ -659,7 +657,7 @@ Biomedical Sciences,AU
 "Optometry Council of Australia and New Zealand, Melbourne, Australia",AU
 "ICL East New York Health Hub, 2581 Atlantic Ave., Brooklyn, NY, 11207, USA",US
 "Department of Obstetrics and Gynecology, Hudiksvall Hospital, Hudiksvall, Sweden",SE
-"School of Rural Health, Faculty of Medicine, Nursing and Health Sciences, Monash University, Victoria, Australia. belinda.garth@evgptraining.com.au | Southern General Practice Training (Eastern Victoria GP Training), 50 Northways Road, Churchill, Victoria, 3842, Australia. belinda.garth@evgptraining.com.au | Southern General Practice Training (Eastern Victoria GP Training), 50 Northways Road, Churchill, Victoria, 3842, Australia",AU
+"School of Rural Health, Faculty of Medicine, Nursing and Health Sciences, Monash University, Victoria, Australia. | Southern General Practice Training (Eastern Victoria GP Training), 50 Northways Road, Churchill, Victoria, 3842, Australia. | Southern General Practice Training (Eastern Victoria GP Training), 50 Northways Road, Churchill, Victoria, 3842, Australia",AU
 "Pharmaexpert Consultancy and Education, Zagreb, Croatia",HR
 "Interuniversity Center for GP Training, 3000, Leuven, Belgium",BE
 "Direction de santé publique de Montréal, Montréal, Canada",CA
@@ -679,7 +677,7 @@ Biomedical Sciences,AU
 "Zanmi Lasante, Port Au Prince, Haiti",HT
 "California University of Science and Medicine, 1501 Violet St, Colton, CA, 92324, USA",US
 "Department of Educational Technology in Medical Sciences, Smart University of Medical Sciences, Tehran, Iran",IR
-"Work Psychology Group, Derby, UK. f.patterson@workpsychologygroup.com | Work Psychology Group, Derby, UK",GB
+"Work Psychology Group, Derby, UK. | Work Psychology Group, Derby, UK",GB
 "University Hospitals Graduate Medical Education, Lakeside 6223, 11100 Euclid Ave, Cleveland, Ohio (OH), 44106, USA",US
 "Technical University Munich, TUM School of Medicine, TUM Medical Education Center, Ismaninger Straße 22, München, 81675, Germany",DE
 "Institute for Studies of the Medical Profession, P.O. Box 1153, Oslo, NO-0107, Norway",NO
@@ -844,7 +842,7 @@ Biomedical Sciences,AU
 "Unidad Nacional de Oncología Pediátrica, Guatemala City, Guatemala",GT
 "LFR International, Los Angeles, CA, USA, Makeni, Sierra Leone",SL
 "Rehabilitation Centre for Children, Winnipeg, MB, Canada",CA
-"RCSI SIM Centre for Simulation Education and Research, RCSI University of Medicine and Health Sciences, 26 York Street, Dublin 2, D02 P796, Ireland. adamfroche@rcsi.com | RCSI SIM Centre for Simulation Education and Research, RCSI University of Medicine and Health Sciences, 26 York Street, Dublin 2, D02 P796, Ireland",IE
+"RCSI SIM Centre for Simulation Education and Research, RCSI University of Medicine and Health Sciences, 26 York Street, Dublin 2, D02 P796, Ireland. | RCSI SIM Centre for Simulation Education and Research, RCSI University of Medicine and Health Sciences, 26 York Street, Dublin 2, D02 P796, Ireland",IE
 "Department of Neurosurgery, Hospital Cordero, San Fernando, Argentina",AR
 "Data Science Centre, RCSI University of Medicine and Health Sciences, Dublin, Ireland",IE
 "RCSI SIM Centre for Simulation Education and Research, RCSI University of Medicine and Health Sciences, 26 York Street, Dublin 2, D02 P796, Ireland",IE
@@ -861,7 +859,7 @@ Nursing and Midwifery Council,
 "Muribushi Okinawa Center for Teaching Hospitals, Urasoe, Okinawa, Japan",JP
 "Karuna Trust, Bangalore, India",IN
 "Department of Medical Education, Smart University of Medical Sciences, Tehran, Iran",IR
-"Medical Schools Council, London, UK. courtney.krstic@medschools.ac.uk | Medical Schools Council, London, UK",GB
+"Medical Schools Council, London, UK. | Medical Schools Council, London, UK",GB
 "Medical Schools Council, London, UK",GB
 "Programs Department, The Dorcas Cancer Foundation, Lagos, Nigeria",NG
 "International School, Guangzhou Huali College, Zengcheng, Guangzhou, 511325, China",CN
@@ -1178,9 +1176,9 @@ Ethical approval: This study was approved by the Institutional Review Board for 
 "Ethical approval: The research ethics committee of the School of Medicine of the University of São Paulo, as well as the institutional review boards at each participating school, approved the study | Other disclosures: None reported | Previous presentations: This study was presented in part at the Meeting of the Association of Medical Education in Europe (AMEE), in Milan, Italy, August 2014",
 "Other disclosures: None reported | Ethical approval: The research ethics committee of the School of Medicine of the University of São Paulo, as well as the institutional review boards at each participating school, approved the study | Previous presentations: This study was presented in part at the Meeting of the Association of Medical Education in Europe (AMEE), in Milan, Italy, August 2014",
 "is associate professor of biomedical ethics, public health sciences, and psychiatry and neurobehavioral sciences, and director of the iTHRIV Scholars curriculum, University of Virginia, Charlottesville, Virginia; ORCID:",US
-"Adjunct assistant professor, College of Human Medicine, Michigan State University, Grand Rapids, Michigan ; email: vanderid@msu.edu ; Twitter: @MvdRidder | email | Adjunct assistant professor, College of Human Medicine, Michigan State University, Grand Rapids, Michigan; email:; Twitter: @MvdRidder; ORCID:",US
+"Adjunct assistant professor, College of Human Medicine, Michigan State University, Grand Rapids, Michigan| email | Adjunct assistant professor, College of Human Medicine, Michigan State University, Grand Rapids, Michigan; ORCID:",US
 "is associate professor, Department of Educational Development and Research, and deputy director, Institute for Education, School of Health Professions Education, Faculty of Health, Medicine and Life Sciences, Maastricht University, the Netherlands",NL
-"is professor of medicine and clinical and translational sciences, and director, Innovative Design for Education and Assessment (IDEA) Lab, Department of Medicine, University of Pittsburgh, Pittsburgh, Pennsylvania M.K. Norman ; mkn17@pitt.edu | M.K. Normanis professor of medicine and clinical and translational sciences, and director, Innovative Design for Education and Assessment (IDEA) Lab, Department of Medicine, University of Pittsburgh, Pittsburgh, Pennsylvania",US
+"is professor of medicine and clinical and translational sciences, and director, Innovative Design for Education and Assessment (IDEA) Lab, Department of Medicine, University of Pittsburgh, Pittsburgh, Pennsylvania M.K. Norman; M.K. Normanis professor of medicine and clinical and translational sciences, and director, Innovative Design for Education and Assessment (IDEA) Lab, Department of Medicine, University of Pittsburgh, Pittsburgh, Pennsylvania",US
 "R.M. Speck is adjunct assistant professor, Department of Anesthesiology and Critical Care, Perelman School of Medicine at the University of Pennsylvania, Philadelphia, Pennsylvania, and senior research associate, Evidera, Seattle, Washington. R.W. Weisberg is professor and director of graduate studies, Department of Psychology, Temple University, Philadelphia, Pennsylvania. L.A. Fleisher is chair and Robert Dunning Dripps Professor, Department of Anesthesiology and Critical Care, Perelman School of Medicine at the University of Pennsylvania, Philadelphia, Pennsylvania | Ethical approval: The study was approved by the University of Pennsylvania institutional review board, and documentation of written informed consent was waived | Other disclosures: None reported | Supplemental digital content for this article is available at https://links.lww.com/ACADMED/A263",US
 "Ethical approval: The study was approved by the University of Pennsylvania institutional review board, and documentation of written informed consent was waived | Other disclosures: None reported | Supplemental digital content for this article is available at https://links.lww.com/ACADMED/A263",
 Ethical approval: Reported as not applicable | Other disclosures: E.S. Holmboe receives royalties from Mosby-Elsevier for a textbook on assessment. The authors report no conflicts of interest | Supplemental digital content for this article is available at https://links.lww.com/ACADMED/A308,
@@ -1190,7 +1188,7 @@ Ethical approval: This project and all of its component analyses received an exe
 "Ethical approval: Reported as not applicable | Other disclosures: D. Eisenberg is codirector of the Healthy Kitchens, Healthy Lives continuing medical education conference, copresented by the Harvard School of Public Health, the Samueli Institute, and the Culinary Institute of America. He is also a scientific consultant to LKK Health Products Group Ltd., China. He provides scientific advice with regard to the design of studies testing the mechanism and efficacy of traditional Chinese herbal products | Previous presentations: This article is adapted from a keynote presentation by D. Eisenberg, AMEE Conference, Prague, Czech Republic, August 27, 2013",
 "A. Walzak is clinical instructor, Department of Medicine, University of British Columbia, Victoria, British Columbia, Canada. M. Bacchus is associate professor, Department of Medicine, University of Calgary, Calgary, Alberta, Canada. J.P. Schaefer is clinical professor, Department of Medicine, University of Calgary, Calgary, Alberta, Canada. K. Zarnke is associate professor, Department of Medicine, University of Calgary, Calgary, Alberta, Canada. J. Glow is internal medicine residency program administrator, University of Calgary, Calgary, Alberta, Canada. C. Brass is internal medicine residency program assistant, University of Calgary, Calgary, Alberta, Canada. K. McLaughlin is associate professor, Department of Medicine, University of Calgary, Calgary, Alberta, Canada. I.W.Y. Ma is associate professor, Department of Medicine, University of Calgary, Calgary, Alberta, Canada | Previous presentations: This study was presented in abstract form at the International Conference on Residency Education, Calgary, Alberta, Canada, September 2013 | Ethical approval: This study was approved by the Conjoint Health Research Ethics Board of the University of Calgary | Supplemental digital content for this article is available at https://links.lww.com/ACADMED/A272 | Other disclosures: None reported",CA
 "Ethical approval: This study was approved by the Conjoint Health Research Ethics Board of the University of Calgary | Other disclosures: None reported | Previous presentations: This study was presented in abstract form at the International Conference on Residency Education, Calgary, Alberta, Canada, September 2013 | Supplemental digital content for this article is available at https://links.lww.com/ACADMED/A272",
-"Ethical approval: Reported as not applicable | Other disclosures: None reported | should be addressed to Christopher James Thomas, Aberystwyth University, Penglais, Aberystwyth, Wales, SY23 3DA, UK; telephone: (+44) 1970-621987; e-mail: [email protected] | Department of Biological, Environmental and Rural Sciences",
+"Ethical approval: Reported as not applicable | Other disclosures: None reported | should be addressed to Christopher James Thomas, Aberystwyth University, Penglais, Aberystwyth, Wales, SY23 3DA, UK; e-mail: [email protected] | Department of Biological, Environmental and Rural Sciences",
 Ethical approval: This project was approved by the University of Western Ontario health sciences ethics review board | Other disclosures: None reported,
 Ethical approval: Ethical approval for this project was provided by the University of Toronto research ethics board. The protocol reference number is #27241 | Other disclosures: None reported,
 "Ethical approval: The research presented in this report, exempt from the requirements of internal or institutional review board review, is in accordance with 45 CFR 46.101(b)(4); that is, it involves the collection or study of existing data and records, and we have recorded our information in such a manner that human participants cannot be identified, either directly or through identifiers linked to them | Other disclosures: None reported | Previous presentations: Results from this analysis were presented at the 2013 Annual Meeting of the Association for Studies in Higher Education; St. Louis, Missouri; November 2013 | that is, it involves the collection or study of existing data and records, and we have recorded our information in such a manner that human participants cannot be identified, either directly or through identifiers linked to them | Ethical approval: The research presented in this report, exempt from the requirements of internal or institutional review board review, is in accordance with 45 CFR 46.101(b)(4) | Previous presentations: Results from this analysis were presented at the 2013 Annual Meeting of the Association for Studies in Higher Education | St. Louis, Missouri | November 2013",
@@ -1226,15 +1224,15 @@ Ethical approval: Reported as not applicable | Other disclosures: The content is
 Health | Maryland | Medicine,LR
 "is director of evaluation, Schools of Health and Clinical and Translational Science Center, University of California, Davis, School of Medicine, Sacramento, California",US
 "Ethical approval: McGill University institutional review board, January 24, 2013 (IRB study no. A01-E11-138) | Other disclosures: None reported | Supplemental digital content for this article is available at https://links.lww.com/ACADMED/A307",
-"Medical student, School of Medicine, University of California, San Francisco, San Francisco, California; email:; Twitter: @dereckwpaul; ORCID: | email",US
-"telephone: (317) 278-3089 | Ethical approval: Reported as not applicable | Other disclosures: None reported | should be addressed to Dr. Walvoord, 340 W. 10th St., Suite 6200, Indianapolis, IN 46202 | e-mail: [email protected]",
-"should be addressed to Dr. Walvoord, 340 W. 10th St., Suite 6200, Indianapolis, IN 46202 | telephone: (317) 278-3089 | e-mail: [email protected] | Other disclosures: None reported | Ethical approval: Reported as not applicable",
-"Ethical approval: Reported as not applicable | Other disclosures: None reported | e-mail: [email protected] | should be addressed to Dr. Walvoord, 340 W. 10th St., Suite 6200, Indianapolis, IN 46202 | telephone: (317) 278-3089",
-"Other disclosures: None reported | telephone: (317) 278-3089 | e-mail: [email protected] | should be addressed to Dr. Walvoord, 340 W. 10th St., Suite 6200, Indianapolis, IN 46202 | Ethical approval: Reported as not applicable",
+"Medical student, School of Medicine, University of California, San Francisco, San Francisco, California; ORCID: | email",US
+"Ethical approval: Reported as not applicable | Other disclosures: None reported | should be addressed to Dr. Walvoord, 340 W. 10th St., Suite 6200, Indianapolis, IN 46202 | e-mail: [email protected]",
+"should be addressed to Dr. Walvoord, 340 W. 10th St., Suite 6200, Indianapolis, IN 46202| e-mail: [email protected] | Other disclosures: None reported | Ethical approval: Reported as not applicable",
+"Ethical approval: Reported as not applicable | Other disclosures: None reported | e-mail: [email protected] | should be addressed to Dr. Walvoord, 340 W. 10th St., Suite 6200, Indianapolis, IN 46202",
+"Other disclosures: None reported| e-mail: [email protected] | should be addressed to Dr. Walvoord, 340 W. 10th St., Suite 6200, Indianapolis, IN 46202 | Ethical approval: Reported as not applicable",
 "J.A. Girotti is assistant professor, Department of Medical Education, and associate dean, Admissions and Special Curricular Programs, University of Illinois College of Medicine at Chicago, Chicago, Illinois. G.L. Loy is professor, Department of Obstetrics and Gynecology, Rush Medical College, Chicago, Illinois. J.L. Michel is adjunct assistant professor of medical education and associate director, Urban Medicine Program, University of Illinois College of Medicine at Chicago, Chicago, Illinois. V.A. Henderson is a doctoral student, Division of Community Health Sciences, School of Public Health, University of Illinois, Chicago, Illinois",US
 "Other disclosures: None reported | Ethical approval: Reported as not applicable | Disclaimer: The opinions and statements in this presentation are the responsibility of the authors, and such opinions and statements do not necessarily represent the policies of the U.S. Air Force, U.S. Army, U.S. Navy, Department of Defense, Department of Health and Human Services, or the United States and its agencies, nor the Organization of Resident Representatives, the Association of American Medical Colleges, or its constituents",
 "Ethical approval: The McGill University Faculty of Medicine research ethics board has granted ethical approval to conduct this study | Other disclosures: None reported | Previous presentations: The authors presented this research at the Canadian Conference on Medical Education in Ottawa, Ontario, Canada, April 26–29, 2014; and at the annual meeting of the Association for Medical Education in Europe, in Milan, Italy, August 30–September 3, 2014 | Previous presentations: The authors presented this research at the Canadian Conference on Medical Education in Ottawa, Ontario, Canada, April 26–29, 2014 | at the annual meeting of the Association for Medical Education in Europe, in Milan, Italy, August 30–September 3, 2014",
-"Ethical approval: Reported as not applicable | Other disclosures: None reported | To read other New Conversations pieces and to contribute, browse the New Conversations collection on the journal’s Web site (http://journals.lww.com/academicmedicine/pages/collectiondetails.aspx?TopicalCollectionId=43), follow the discussion on AM Rounds (academicmedicineblog.org) and Twitter (@AcadMedJournal using #AcMedConversations), and submit manuscripts using the article type “New Conversations” (see Dr. Sklar’s January 2015 editorial for submission instructions and for more information about this feature) | To read other New Conversations pieces and to contribute, browse the New Conversations collection on the journal's Web site (http://journals.lww.com/academicmedicine/pages/collectiondetails.aspx?TopicalCollectionId=43), follow the discussion on AM Rounds (academicmedicineblog.org) and Twitter (@AcadMedJournal using #AcMedConversations), and submit manuscripts using the article type ""New Conversations"" (see Dr. Sklar's January 2015 editorial for submission instructions and for more information about this feature)",
+"Ethical approval: Reported as not applicable | Other disclosures: None reported | To read other New Conversations pieces and to contribute, browse the New Conversations collection on the journal’s Web site (http://journals.lww.com/academicmedicine/pages/collectiondetails.aspx?TopicalCollectionId=43), follow the discussion on AM Rounds (academicmedicineblog.org) and Twitter ( using #AcMedConversations), and submit manuscripts using the article type “New Conversations” (see Dr. Sklar’s January 2015 editorial for submission instructions and for more information about this feature) | To read other New Conversations pieces and to contribute, browse the New Conversations collection on the journal's Web site (http://journals.lww.com/academicmedicine/pages/collectiondetails.aspx?TopicalCollectionId=43), follow the discussion on AM Rounds (academicmedicineblog.org) and Twitter ( using #AcMedConversations), and submit manuscripts using the article type ""New Conversations"" (see Dr. Sklar's January 2015 editorial for submission instructions and for more information about this feature)",
 "is associate dean for medical school administration, The University of Chicago Pritzker School of Medicine, Chicago, Illinois | Ethical approval: Reported as not applicable | Other disclosures: None reported",US
 "is executive vice president for institutional advancement, University of Texas Southwestern Medical Center, Dallas, Texas | Ethical approval: Reported as not applicable | Other disclosures: None reported",US
 "is special advisor to the president, Josiah Macy Jr. Foundation, New York, New York | Ethical approval: Reported as not applicable | Other disclosures: None reported",US
@@ -1279,17 +1277,17 @@ Ethical approval: The institutional review board of the University of Illinois C
 "Ethical approval: Reported as not applicable | Other disclosures: None reported | Previous presentations: Presented at the Pediatric Academic Societies Annual Meeting 2012, Boston, Massachusetts, April 28–May 1 | Supplemental digital content for this article is available at https://links.lww.com/ACADMED/A288",
 Colorado,US
 "Dr. Watterson is a resident in psychiatry, Cumming School of Medicine, University of Calgary, Calgary, Alberta, Canada. Dr. Matthews is a resident in psychiatry, Faculty of Medicine, University of Toronto, Toronto, Ontario, Canada. Dr. Bach is a resident in internal medicine, Faculty of Medicine, University of British Columbia, Vancouver, British Columbia, Canada. Mr. Kherani is a senior medical student, Faculty of Medicine, University of Alberta, Edmonton, Alberta, Canada. Dr. Halpine is a resident in physical medicine and rehabilitation, Faculty of Medicine, Dalhousie University, Halifax, Nova Scotia, Canada. Dr. Meili is a family physician and assistant professor, Departments of Community Health and Epidemiology and Academic Family Medicine, College of Medicine, University of Saskatchewan, Saskatoon, Saskatchewan, Canada",CA
-"Pediatric resident physician, University of Toronto, Toronto, Ontario, Canada ; email: justin.lam@sickkids.ca ; Twitter: @jthlam | email | Pediatric resident physician, University of Toronto, Toronto, Ontario, Canada; email:; Twitter: @jthlam; ORCID:",CA
+"Pediatric resident physician, University of Toronto, Toronto, Ontario, Canada| email | Pediatric resident physician, University of Toronto, Toronto, Ontario, Canada; ORCID:",CA
 Netherlands,NL
 "associate professor of obstetrics and gynecology, University of North Carolina School of Medicine, and associate editor,MedEdPORTAL",
-"T.B. Amenis a first-year orthopaedic surgery resident, Hospital for Special Surgery, New York, New York; email:; Twitter: @TroyBAmen1",US
-"L.T. Nolenis a third-year medical student, Harvard Medical School, Boston, Massachusetts; Twitter: @LashNolen",US
+"T.B. Amenis a first-year orthopaedic surgery resident, Hospital for Special Surgery, New York, New York",US
+"L.T. Nolenis a third-year medical student, Harvard Medical School, Boston, Massachusetts",US
 Italy,IT
 "director of research and evaluation, Educational Simulation, educational researcher, Educational Innovation Institute, and assistant professor of medicine, Medical College of Georgia",US
 "president, Building the Next Generation of Academic Physicians (BNGAP)",
 "R. Hessabi, UCLA Ronald Regan",
-"Breast oncology fellow, Department of Surgery, University of Michigan, Ann Arbor, Michigan;; Twitter: @shadyx2520 | Twitter: @shadyx2520",US
-"A.C. Bapatis a palliative care physician, founder, EpioneMD, and cofounder, Hippocratic Adventures, Carlisle, Massachusetts; email:; Twitter: @AshwiniCBapat | is a palliative care physician, founder, EpioneMD, and cofounder, Hippocratic Adventures, Carlisle, Massachusetts; email:; Twitter: @AshwiniCBapat | An Academic Medicine Podcast episode featuring this article is available wherever you get your podcasts | Twitter: @AshwiniCBapat",US
+"Breast oncology fellow, Department of Surgery, University of Michigan, Ann Arbor, Michigan",US
+"A.C. Bapatis a palliative care physician, founder, EpioneMD, and cofounder, Hippocratic Adventures, Carlisle, Massachusetts| is a palliative care physician, founder, EpioneMD, and cofounder, Hippocratic Adventures, Carlisle, Massachusetts| An Academic Medicine Podcast episode featuring this article is available wherever you get your podcasts",US
 "R. Ciaburri, Yale New Haven Children’s Hospital",
 "Ethical approval: This study was approved by the Mercer University institutional review board on February 10, 2010, and renewed annually (IRB# H1001021) | Other disclosures: None reported | Previous presentations: A previous version of this study was presented at the annual meeting of the Association for Medical Education and Research in Substance Abuse (AMERSA); November 3, 2012; Bethesda, Maryland | November 3, 2012 | Bethesda, Maryland | Previous presentations: A previous version of this study was presented at the annual meeting of the Association for Medical Education and Research in Substance Abuse (AMERSA)",
 "Ethical approval: This study was approved by the Mercer University institutional review board on February 10, 2010, and renewed annually (IRB# H1001021) | Other disclosures: None reported | Previous presentations: A previous version of this study was presented at the annual meeting of the Association for Medical Education and Research in Substance Abuse (AMERSA); November 3, 2012; Bethesda, Maryland | November 3, 2012 | Previous presentations: A previous version of this study was presented at the annual meeting of the Association for Medical Education and Research in Substance Abuse (AMERSA) | Bethesda, Maryland",
@@ -1303,7 +1301,7 @@ Italy,IT
 "An AM Rounds blog post on this article is available at academicmedicineblog.org | Ethical approval: This study was approved by the health sciences research ethics board at Western University (REB #102769) | Other disclosures: None reported | Previous presentations: Oral presentation: “Is not sleeping ok? A grounded theory study of residents’ decision-making regarding how to spend their off-duty time,” International Conference on Residency Education, Toronto, Ontario, Canada, October 24, 2014 | Supplemental digital content for this article is available at https://links.lww.com/ACADMED/A306 | P.W. Teunissen is associate professor of medical education, Maastricht University, Maastricht, the Netherlands, and gynecologist, VU University Medical Center, Amsterdam, the Netherlands | T.S. Taylor is a resident, Department of Obstetrics and Gynaecology, and research fellow, Centre for Education Research and Innovation, Schulich School of Medicine & Dentistry, Western University, London, Ontario, Canada | e-mail: [email protected] | Funding/Support: L. Lingard’s funding as a scientist in the Program of Experimental Medicine from the Department of Medicine, Schulich School of Medicine & Dentistry, Western University, provided support for this research | J. Nisker is professor, Department of Obstetrics and Gynaecology, Schulich School of Medicine & Dentistry, and scientist, Children’s Health Research Institute, Western University, London, Ontario, Canada | L. Lingard is professor of medicine, senior scientist, and director, Centre for Education Research and Innovation, Schulich School of Medicine & Dentistry, and professor, Faculty of Education, Western University, London, Ontario, Canada | T. Dornan is professor of medical and interprofessional education, Centre for Medical Education, Queen’s University, Belfast, Northern Ireland, and emeritus professor, Maastricht University, Maastricht, the Netherlands",
 "An AM Rounds blog post on this article is available at academicmedicineblog.org | Ethical approval: This study was approved by the health sciences research ethics board at Western University (REB #102769) | Other disclosures: None reported | Previous presentations: Oral presentation: “Is not sleeping ok? A grounded theory study of residents’ decision-making regarding how to spend their off-duty time,” International Conference on Residency Education, Toronto, Ontario, Canada, October 24, 2014 | Supplemental digital content for this article is available at https://links.lww.com/ACADMED/A306 | Funding/Support: L. Lingard’s funding as a scientist in the Program of Experimental Medicine from the Department of Medicine, Schulich School of Medicine & Dentistry, Western University, provided support for this research | P.W. Teunissen is associate professor of medical education, Maastricht University, Maastricht, the Netherlands, and gynecologist, VU University Medical Center, Amsterdam, the Netherlands | J. Nisker is professor, Department of Obstetrics and Gynaecology, Schulich School of Medicine & Dentistry, and scientist, Children’s Health Research Institute, Western University, London, Ontario, Canada | L. Lingard is professor of medicine, senior scientist, and director, Centre for Education Research and Innovation, Schulich School of Medicine & Dentistry, and professor, Faculty of Education, Western University, London, Ontario, Canada | T.S. Taylor is a resident, Department of Obstetrics and Gynaecology, and research fellow, Centre for Education Research and Innovation, Schulich School of Medicine & Dentistry, Western University, London, Ontario, Canada | e-mail: [email protected] | T. Dornan is professor of medical and interprofessional education, Centre for Medical Education, Queen’s University, Belfast, Northern Ireland, and emeritus professor, Maastricht University, Maastricht, the Netherlands",
 "Ethical approval: The University of Toronto research ethics board approved this study | Other disclosures: None reported | Previous presentations: This study was presented as a research paper at the Association for Medical Education in Europe annual conference (August 2014, Milan, Italy) and as a poster at the 15th Annual Master of Health Professions Education Summer Conference (July 2014, Chicago, Illinois)",
-"Ethical approval: Reported as not applicable | Other disclosures: None reported | To read other New Conversations pieces and to contribute, browse the New Conversations collection on the journal’s Web site (http://journals.lww.com/academicmedicine/pages/collectiondetails.aspx?TopicalCollectionId=43), follow the discussion on AM Rounds (academicmedicineblog.org) and Twitter (@AcadMedJournal using #AcMedConversations), and submit manuscripts using the article type “New Conversations” (see Dr. Sklar’s January 2015 editorial for submission instructions and for more information about this feature)",
+"Ethical approval: Reported as not applicable | Other disclosures: None reported | To read other New Conversations pieces and to contribute, browse the New Conversations collection on the journal’s Web site (http://journals.lww.com/academicmedicine/pages/collectiondetails.aspx?TopicalCollectionId=43), follow the discussion on AM Rounds (academicmedicineblog.org) and Twitter ( using #AcMedConversations), and submit manuscripts using the article type “New Conversations” (see Dr. Sklar’s January 2015 editorial for submission instructions and for more information about this feature)",
 "P. George is associate professor of family medicine and associate professor of medical science, Warren Alpert Medical School of Brown University, Providence, Rhode Island. Y. Soo Park is assistant professor of medical education, University of Illinois College of Medicine, Chicago, Illinois. J. Ip is clinical associate professor of family medicine and associate dean of medicine, Warren Alpert Medical School of Brown University, Providence, Rhode Island. P.A. Gruppuso is professor of pediatrics, Warren Alpert Medical School of Brown University, Providence, Rhode Island. E.Y. Adashi is professor of medical science and former dean of medicine, Warren Alpert Medical School of Brown University, Providence, Rhode Island | Ethical approval: The study was determined to be exempt by the institutional review board of Brown University | Other disclosures: None reported",US
 Ethical approval: The study was determined to be exempt by the institutional review board of Brown University | Other disclosures: None reported,
 "Ethical approval: Reported as not applicable | Other disclosures: None reported | Previous presentations: This content was presented as a poster at the Association of American Medical Colleges Southern Group on Educational Affairs Meeting, Miami, Florida, March 14, 2014",
@@ -1315,123 +1313,122 @@ Ethical approval: The study was determined to be exempt by the institutional rev
 "Ethical approval: Reported as not applicable | Other disclosures: Several of the authors serve on the Medical College of Wisconsin Consortium on Public and Community Health that has authority over the public and community health component (35%) of the AHW Endowment | J.R. Raymond Sr is professor of medicine, president, and chief executive officer, Medical College of Wisconsin, Milwaukee, Wisconsin, and a member of the AHW Endowment Medical College of Wisconsin Consortium on Public and Community Health | Funding/Support: Funding for work noted in this article was provided by the Medical College of Wisconsin’s Advancing a Healthier Wisconsin Endowment | P.A. Lucey is chair, AHW Endowment Medical College of Wisconsin Consortium on Public and Community Health, Medical College of Wisconsin, Milwaukee, Wisconsin | C.A. Maurana is professor of population health, vice president for academic outreach, and director, Advancing a Healthier Wisconsin (AHW) Endowment, Medical College of Wisconsin, Milwaukee, Wisconsin, and a member of the AHW Endowment Medical College of Wisconsin Consortium on Public and Community Health | e-mail: [email protected] | G.A. Bolton Jr was senior vice president and chief operating officer, Medical College of Wisconsin, Milwaukee, Wisconsin, and a member of the AHW Endowment Medical College of Wisconsin Consortium on Public and Community Health, at the time of the writing. The author is currently vice president for financial affairs and administration, University of Alabama at Birmingham, Birmingham, Alabama | J.E. Kerschner is professor of otolaryngology and communication sciences, executive vice president, and dean, School of Medicine, Medical College of Wisconsin, Milwaukee, Wisconsin, and a member of the AHW Endowment Medical College of Wisconsin Consortium on Public and Community Health | S.M. Ahmed is professor of family and community medicine, senior associate dean for community engagement, director, Healthier Wisconsin Partnership Program, and director of the community engagement key function, Clinical and Translational Science Institute, Medical College of Wisconsin, Milwaukee, Wisconsin",
 "Ethical approval: Reported as not applicable | Other disclosures: Several of the authors serve on the Medical College of Wisconsin Consortium on Public and Community Health that has authority over the public and community health component (35%) of the AHW Endowment | P.A. Lucey is chair, AHW Endowment Medical College of Wisconsin Consortium on Public and Community Health, Medical College of Wisconsin, Milwaukee, Wisconsin | J.R. Raymond Sr is professor of medicine, president, and chief executive officer, Medical College of Wisconsin, Milwaukee, Wisconsin, and a member of the AHW Endowment Medical College of Wisconsin Consortium on Public and Community Health | J.E. Kerschner is professor of otolaryngology and communication sciences, executive vice president, and dean, School of Medicine, Medical College of Wisconsin, Milwaukee, Wisconsin, and a member of the AHW Endowment Medical College of Wisconsin Consortium on Public and Community Health | C.A. Maurana is professor of population health, vice president for academic outreach, and director, Advancing a Healthier Wisconsin (AHW) Endowment, Medical College of Wisconsin, Milwaukee, Wisconsin, and a member of the AHW Endowment Medical College of Wisconsin Consortium on Public and Community Health | e-mail: [email protected] | Funding/Support: Funding for work noted in this article was provided by the Medical College of Wisconsin’s Advancing a Healthier Wisconsin Endowment | S.M. Ahmed is professor of family and community medicine, senior associate dean for community engagement, director, Healthier Wisconsin Partnership Program, and director of the community engagement key function, Clinical and Translational Science Institute, Medical College of Wisconsin, Milwaukee, Wisconsin | G.A. Bolton Jr was senior vice president and chief operating officer, Medical College of Wisconsin, Milwaukee, Wisconsin, and a member of the AHW Endowment Medical College of Wisconsin Consortium on Public and Community Health, at the time of the writing. The author is currently vice president for financial affairs and administration, University of Alabama at Birmingham, Birmingham, Alabama",
 "K. Dore, Altus Assessments",
-"Pediatric neurology intern, Stanford University School of Medicine, Stanford, California;; Twitter: @Grant_L_Lin; ORCID: | California",US
-"Senior medical student, Robert Larner, M.D. College of Medicine, Burlington, Vermont ; email: noorin.damji@med.uvm.edu ; Twitter: @N_Damji | Senior medical student, Robert Larner, M.D. College of Medicine, Burlington, Vermont; email:; Twitter: @N_Damji | email",US
+"Pediatric neurology intern, Stanford University School of Medicine, Stanford, California; ORCID: | California",US
+"Senior medical student, Robert Larner, M.D. College of Medicine, Burlington, Vermont| Senior medical student, Robert Larner, M.D. College of Medicine, Burlington, Vermont| email",US
 "intensivist, Swedish Medical Center",
-"Third-year resident, Department of Emergency Medicine, University of California Davis Health, Sacramento, California ; email: james.ford@ucsf.edu ; Twitter: @JamesFordMD;; james.ford@ucsf.edu | email | JamesFordMD | Twitter: @JamesFordMD | Third-year resident, Department of Emergency Medicine, University of California Davis Health, Sacramento, California; email:; Twitter: @JamesFordMD; ORCID:",US
+"Third-year resident, Department of Emergency Medicine, University of California Davis Health, Sacramento, California; email | JamesFordMD| Third-year resident, Department of Emergency Medicine, University of California Davis Health, Sacramento, California; ORCID:",US
 "Senior staff editor, Academic Medicine",
-"DPhil candidate and urology resident, University of Oxford, Oxford, United Kingdom; email: Matthew.byrne@nds.ox.ac.uk ; X (formerly Twitter): @mhvbyrne | DPhil candidate and urology resident, University of Oxford, Oxford United Kingdom; email: Matthew.byrne@nds.ox.ac.uk; X (formerly Twitter): @mhvbyrne; ORCID: https://orcid.org/0000-0002-2414-352X",GB
+"DPhil candidate and urology resident, University of Oxford, Oxford, United Kingdom; X (formerly Twitter): | DPhil candidate and urology resident, University of Oxford, Oxford United Kingdom; X (formerly Twitter): ; ORCID: https://orcid.org/0000-0002-2414-352X",GB
 "L.E. Peterson is research director, American Board of Family Medicine, and assistant professor, Department of Family and Community Medicine, University of Kentucky College of Medicine, Lexington, Kentucky. B. Blackburn was a research assistant, American Board of Family Medicine, Lexington, Kentucky, at the time this study was done. R.L. Phillips Jr. is vice president for research and policy, American Board of Family Medicine, Washington, DC. A.G. Mainous III is chair of health services research, management, and policy, University of Florida College of Medicine, Gainesville, Florida",US
 "H. Brislen is clinical assistant professor of internal medicine, University of New Mexico, and New Mexico VA Health Care System, Albuquerque, New Mexico. A. Dunn is staff physician, New Mexico VA Health Care System, Albuquerque, New Mexico. A. Parada is assistant professor of internal medicine, University of New Mexico, Albuquerque, New Mexico. P. Rendon is assistant professor of internal medicine, University of New Mexico, Albuquerque, New Mexico",US
 "Ethical approval: This study was approved by the institutional review board of the University of Alberta, Edmonton, Alberta, Canada | Other disclosures: None reported | Previous presentations: The abstract of an earlier version of this article was presented at the Canadian Conference on Medical Education in Vancouver, British Columbia, Canada, April 25–28, 2015",
-"Second-year medical student, University of Pennsylvania Perelman School of Medicine, Philadelphia, Pennsylvania;; Twitter: @rishirajgoel; ORCID:",US
+"Second-year medical student, University of Pennsylvania Perelman School of Medicine, Philadelphia, Pennsylvania; ORCID:",US
 "J.P. Gold is chancellor, University of Nebraska Medical Center, vice president, University of Nebraska System, and chair, Board of Directors of Nebraska Medicine, Omaha, Nebraska. J.P. Stimpson is associate professor, Department of Health Services Research and Administration, College of Public Health, director, University of Nebraska Medical Center (UNMC) Center for Health Policy, and senior policy analyst, Government Affairs, Office of the Vice-Chancellor for External Affairs, UNMC, Omaha, Nebraska. K.J. Caverzagie is associate professor, Department of Internal Medicine, and associate dean for educational strategy, College of Medicine, University of Nebraska Medical Center, and vice president for education of Nebraska Medicine, Omaha, Nebraska | Ethical approval: Reported as not applicable | Previous presentations: This work was previously presented at the 2014 Spring Meeting of the Association of American Medical Colleges Council on Deans/Council on Teaching Hospitals, New Orleans, Louisiana, March 2014 | Other disclosures: None reported",US
 "Ethical approval: Reported as not applicable | Other disclosures: None reported | Previous presentations: This work was previously presented at the 2014 Spring Meeting of the Association of American Medical Colleges Council on Deans/Council on Teaching Hospitals, New Orleans, Louisiana, March 2014",
 Ethical approval: This study was approved by the behavioral research ethics board at the University of British Columbia (H10-01716) | Other disclosures: Ms. Ross is an employee of the National Board of Medical Examiners,
 "Ethical approval: This study was reviewed and deemed exempt by the University of California, San Francisco Institutional Review Board | Other disclosures: R.M. Chen: Former resident physician in a residency program that received a Primary Care Residency Expansion grant. K. Grumbach: Faculty member in a residency program that received a Primary Care Residency Expansion grant. S. Petterson and A. Bazemore: No conflicts of interest reported | Previous presentations: Portions of this report were presented at the North American Primary Care Research Group Annual Meeting, New York, New York, November 23, 2014",
 "N.A. Shlobin, Feinberg School of Medicine, Northwestern University",
-"Medical student, Temerty Faculty of Medicine, University of Toronto, Toronto, Ontario, Canada; email:; Twitter: @chantalp_MD; ORCID: | email:",CA
+"Medical student, Temerty Faculty of Medicine, University of Toronto, Toronto, Ontario, Canada; ORCID:",CA
 Jersey,JE
-"Resident, Harvard Radiation Oncology Program, Boston, Massachusetts; email:; Twitter: @michaelgordonm3; ORCID: | email:",US
-"N.R. Lenzeis a first-year resident, otolaryngology/head and neck surgery, University of Michigan, Ann Arbor, Michigan; email:; Twitter: @NRLenze",US
+"Resident, Harvard Radiation Oncology Program, Boston, Massachusetts; ORCID:",US
+"N.R. Lenzeis a first-year resident, otolaryngology/head and neck surgery, University of Michigan, Ann Arbor, Michigan",US
 "assistant professor, Department of Family Medicine",
 "assistant professor, Department of Psychiatry",
 "assistant professor, Department of Family Medicine, University of North Carolina School of Medicine",
 "D.M. Rubiois professor of medicine, biostatistics, bioinformatics, and clinical and translational science, assistant vice chancellor for clinical research education and training, Health Sciences, director, Institute for Clinical Research Education, and director, KL2, Team Science, and Workforce Development, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania",US
-"Medical student, Harvard Medical School, Boston, Massachusetts, and founder and director, COVID-19 Health Literacy Project; email:; Twitter: @poojac99",US
-"Resident physician, Department of Medicine, University of Toronto, Toronto, Ontario, Canada; email:; Twitter: @NikitaK_Singh | email:",CA
+"Medical student, Harvard Medical School, Boston, Massachusetts, and founder and director, COVID-19 Health Literacy Project",US
+"Resident physician, Department of Medicine, University of Toronto, Toronto, Ontario, Canada",CA
 "Author affiliations:A.E. Burgess, O. Morrison, P. Kent, Rush Medical College",US
 "Author affiliation:L.A. Heidemann, S. Kempner, E. Jones, E. Kobernik, A. Stricklen, R. Ross, M. Wixson, G.J. Kim, H.K. Morgan, University of Michigan",US
-"A.A. Shahriar is a second-year internal medicine resident, University of Chicago Medical Center, Chicago, Illinois ; email: shahr019@umn.edu ; Twitter: @ArmanAShahriar ; shahr019@umn.edu | A.A. Shahriaris a second-year internal medicine resident, University of Chicago Medical Center, Chicago, Illinois; email:; Twitter: @ArmanAShahriar | email:",US
-"Undergraduate student, Harvard College, Cambridge, Massachusetts ; email: akilamoctober@gmail.com ; X (formerly Twitter): @akila29m | Massachusetts",US
-"Department of Psychiatry and Neurobehavioral Sciences, University of Virginia, Charlottesville, Virginia Assistant Professor, ; ZGV3RW@uvahealth.org | Pennsylvania",US
-"Department of Psychiatry and Neurobehavioral Sciences, University of Virginia, Charlottesville, Virginia Professor, ; JLP4N@uvahealth.org | Pennsylvania",US
+"A.A. Shahriar is a second-year internal medicine resident, University of Chicago Medical Center, Chicago, Illinois; A.A. Shahriaris a second-year internal medicine resident, University of Chicago Medical Center, Chicago, Illinois",US
+"Undergraduate student, Harvard College, Cambridge, Massachusetts; X (formerly Twitter): | Massachusetts",US
+"Department of Psychiatry and Neurobehavioral Sciences, University of Virginia, Charlottesville, Virginia Assistant Professor, Pennsylvania",US
+"Department of Psychiatry and Neurobehavioral Sciences, University of Virginia, Charlottesville, Virginia Professor, Pennsylvania",US
 Washington,US
 Massachusetts,US
-"N.E. Fitzpatrickis innovation project manager, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania | E. Wagner is business development manager, Blue Origin, Kent, Washington.; K. Qua is founder and chief executive officer, Qualifyor, Las Vegas, Nevada.; N.E. Fitzpatrick is innovation project manager, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania.; Other disclosures: None reported.; The authors have informed the journal that they agree both N. Edgar Fitzpatrick and J. Maier completed the intellectual and other work typical of the first author.; Twitter: @Pitt_PInCh.; telephone: (412) 648-9516",US
-"L. Yaskois administrative director of operations, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania | E. Wagner is business development manager, Blue Origin, Kent, Washington.; K. Qua is founder and chief executive officer, Qualifyor, Las Vegas, Nevada.; L. Yasko is administrative director of operations, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania.; Other disclosures: None reported.; The authors have informed the journal that they agree both N. Edgar Fitzpatrick and J. Maier completed the intellectual and other work typical of the first author.; Twitter: @Pitt_PInCh.; telephone: (412) 648-9516",US
-"D. Mathiasis administrative director of finance, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania | D. Mathias is administrative director of finance, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania.; E. Wagner is business development manager, Blue Origin, Kent, Washington.; K. Qua is founder and chief executive officer, Qualifyor, Las Vegas, Nevada.; Other disclosures: None reported.; The authors have informed the journal that they agree both N. Edgar Fitzpatrick and J. Maier completed the intellectual and other work typical of the first author.; Twitter: @Pitt_PInCh.; telephone: (412) 648-9516",US
-"E. Milleris professor of pediatrics and clinical and translational science, University of Pittsburgh, Pittsburgh, Pennsylvania | E. Wagner is business development manager, Blue Origin, Kent, Washington.; K. Qua is founder and chief executive officer, Qualifyor, Las Vegas, Nevada.; Other disclosures: None reported.; S.E. Reis is associate vice chancellor for clinical research, health sciences, and professor of medicine and clinical and translational science, University of Pittsburgh, Pittsburgh, Pennsylvania.; The authors have informed the journal that they agree both N. Edgar Fitzpatrick and J. Maier completed the intellectual and other work typical of the first author.; Twitter: @Pitt_PInCh.; telephone: (412) 648-9516",US
-"S.E. Reisis associate vice chancellor for clinical research, health sciences, and professor of medicine and clinical and translational science, University of Pittsburgh, Pittsburgh, Pennsylvania | E. Wagner is business development manager, Blue Origin, Kent, Washington.; K. Qua is founder and chief executive officer, Qualifyor, Las Vegas, Nevada.; Other disclosures: None reported.; S.E. Reis is associate vice chancellor for clinical research, health sciences, and professor of medicine and clinical and translational science, University of Pittsburgh, Pittsburgh, Pennsylvania.; The authors have informed the journal that they agree both N. Edgar Fitzpatrick and J. Maier completed the intellectual and other work typical of the first author.; Twitter: @Pitt_PInCh.; telephone: (412) 648-9516",US
+"N.E. Fitzpatrickis innovation project manager, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania | E. Wagner is business development manager, Blue Origin, Kent, Washington.; K. Qua is founder and chief executive officer, Qualifyor, Las Vegas, Nevada.; N.E. Fitzpatrick is innovation project manager, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania.; Other disclosures: None reported.; The authors have informed the journal that they agree both N. Edgar Fitzpatrick and J. Maier completed the intellectual and other work typical of the first author..",US
+"L. Yaskois administrative director of operations, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania | E. Wagner is business development manager, Blue Origin, Kent, Washington.; K. Qua is founder and chief executive officer, Qualifyor, Las Vegas, Nevada.; L. Yasko is administrative director of operations, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania.; Other disclosures: None reported.; The authors have informed the journal that they agree both N. Edgar Fitzpatrick and J. Maier completed the intellectual and other work typical of the first author..",US
+"D. Mathiasis administrative director of finance, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania | D. Mathias is administrative director of finance, Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, Pennsylvania.; E. Wagner is business development manager, Blue Origin, Kent, Washington.; K. Qua is founder and chief executive officer, Qualifyor, Las Vegas, Nevada.; Other disclosures: None reported.; The authors have informed the journal that they agree both N. Edgar Fitzpatrick and J. Maier completed the intellectual and other work typical of the first author..",US
+"E. Milleris professor of pediatrics and clinical and translational science, University of Pittsburgh, Pittsburgh, Pennsylvania | E. Wagner is business development manager, Blue Origin, Kent, Washington.; K. Qua is founder and chief executive officer, Qualifyor, Las Vegas, Nevada.; Other disclosures: None reported.; S.E. Reis is associate vice chancellor for clinical research, health sciences, and professor of medicine and clinical and translational science, University of Pittsburgh, Pittsburgh, Pennsylvania.; The authors have informed the journal that they agree both N. Edgar Fitzpatrick and J. Maier completed the intellectual and other work typical of the first author..",US
+"S.E. Reisis associate vice chancellor for clinical research, health sciences, and professor of medicine and clinical and translational science, University of Pittsburgh, Pittsburgh, Pennsylvania | E. Wagner is business development manager, Blue Origin, Kent, Washington.; K. Qua is founder and chief executive officer, Qualifyor, Las Vegas, Nevada.; Other disclosures: None reported.; S.E. Reis is associate vice chancellor for clinical research, health sciences, and professor of medicine and clinical and translational science, University of Pittsburgh, Pittsburgh, Pennsylvania.; The authors have informed the journal that they agree both N. Edgar Fitzpatrick and J. Maier completed the intellectual and other work typical of the first author..",US
 Japan,JP
 "Ethical approval: This study was approved by the University of Toronto health sciences research ethics board | Other disclosures: None reported | Previous presentations: Partial and preliminary findings from this study were presented at the Association for Medical Education in Europe meeting on August 27, 2012, in Lyon, France, and at the Ottawa Conference on April 28, 2014, in Ottawa, Ontario, Canada",
-"Fourth-year resident, University of Toronto Medicine, Royal College Emergency Resident Medicine Program, Toronto, Ontario, Canada;; Twitter: @EMNiran; ORCID:",CA
-"E. Kutscheris a resident physician, Department of Internal Medicine, NYU Langone Health, New York, New York; email:; Twitter: @ekutscher | E. Kutscher | is a resident physician, Department of Internal Medicine, NYU Langone Health, New York, New York; email:; Twitter: @ekutscher",US
-"Third-year medical student, University of Michigan Medical School, Ann Arbor, Michigan; email:; Twitter: @NikkiTrupiano; ORCID: | Third-year medical student, University of Michigan Medical School, Ann Arbor, Michigan; email: niktrup@med.umich.edu ; Twitter: @NikkiTrupiano; ORCID: https://orcid.org/0000-0002-0657-9098 ",US
+"Fourth-year resident, University of Toronto Medicine, Royal College Emergency Resident Medicine Program, Toronto, Ontario, Canada; ORCID:",CA
+"E. Kutscheris a resident physician, Department of Internal Medicine, NYU Langone Health, New York, New York| E. Kutscher | is a resident physician, Department of Internal Medicine, NYU Langone Health, New York, New York",US
+"Third-year medical student, University of Michigan Medical School, Ann Arbor, Michigan; ORCID: | Third-year medical student, University of Michigan Medical School, Ann Arbor, Michigan; ORCID: https://orcid.org/0000-0002-0657-9098",US
 "associate professor of Biomedical Education, California Health Sciences University, College of Osteopathic Medicine",
 "assistant dean, Academic Affairs, Noorda College of Osteopathic Medicine",
 Texas,US
-"Third-year internal medicine resident, Northwestern McGaw Medical Center, Chicago, Illinois;; Twitter: @QuentinYoumans; ORCID:",US
-"Chief resident, Internal Medicine, NYU Langone Health, New York, New York;; Twitter: @ChristianT_MD | Twitter: @ChristianT_MD",US
-"Fourth-year resident, Department of Anesthesiology, Perioperative and Pain Medicine, Stanford University, Stanford, California;; Twitter: @SolvngResBrnout | Twitter: @SolvngResBrnout | First published online March 3, 2020",US
+"Third-year internal medicine resident, Northwestern McGaw Medical Center, Chicago, Illinois; ORCID:",US
+"Chief resident, Internal Medicine, NYU Langone Health, New York, New York",US
+"Fourth-year resident, Department of Anesthesiology, Perioperative and Pain Medicine, Stanford University, Stanford, California| First published online March 3, 2020",US
 外國語文學系,
-"Fourth-year medical student, Faculty of Medicine, University of Toronto, Toronto, Ontario, Canada; email:; Twitter: @stevensmcho; ORCID:",CA
-"Medical student, University of Michigan Medical School, Ann Arbor, Michigan; email:; Twitter: @VictorAgbafe | email:",US
+"Fourth-year medical student, Faculty of Medicine, University of Toronto, Toronto, Ontario, Canada; ORCID:",CA
+"Medical student, University of Michigan Medical School, Ann Arbor, Michigan",US
 "I. Horton, M. Rustici, University of Colorado",US
 associate professor of internal medicine,
-"A.Z. Yangis a second-year medical student, Harvard Medical School, Boston, Massachusetts; email:; Twitter: @alanzyang",US
+"A.Z. Yangis a second-year medical student, Harvard Medical School, Boston, Massachusetts",US
 "professor of pediatrics, Perelman School of Medicine",
 "assistant professor, Department of Obstetrics, Gynecology, and Reproductive Biology",
 "assistant professor, Department of Medicine",
-"Third-year medical student, Mayo Clinic Alix School of Medicine, Jacksonville, Arizona ; email: lee.yeonsoo@mayo.edu ; Twitter: @YSaraLee | Third-year medical student, Mayo Clinic Alix School of Medicine, Jacksonville, Arizona; email:; Twitter: @YSaraLee; ORCID: | email:",US
-"Assistant professor of learning health sciences and family medicine, University of Michigan, and director of the DocsWithDisabilities Initiative, Ann Arbor, Michigan ; meeksli@med.umich.edu ; Twitter: @meekslisa | Assistant professor of learning health sciences and family medicine, University of Michigan, and director of the DocsWithDisabilities Initiative, Ann Arbor, Michigan;; Twitter: @meekslisa; ORCID:",US
-"T.K. Paulis a resident physician, Department of Pediatrics, University of Minnesota, Minneapolis, Minnesota; email:; Twitter: @trishakpaul2 | Twitter: @trishakpaul2 | An Academic Medicine Podcast episode featuring this article is available wherever you get your podcasts",US
-"Fourth-year medical student, University of Chicago Pritzker School of Medicine, Chicago, Illinois; email:; Twitter:@anaseasom; ORCID:",US
+"Third-year medical student, Mayo Clinic Alix School of Medicine, Jacksonville, Arizona| Third-year medical student, Mayo Clinic Alix School of Medicine, Jacksonville, Arizona; ORCID:",US
+"Assistant professor of learning health sciences and family medicine, University of Michigan, and director of the DocsWithDisabilities Initiative, Ann Arbor, Michigan| Assistant professor of learning health sciences and family medicine, University of Michigan, and director of the DocsWithDisabilities Initiative, Ann Arbor, Michigan; ORCID:",US
+"T.K. Paulis a resident physician, Department of Pediatrics, University of Minnesota, Minneapolis, Minnesota| An Academic Medicine Podcast episode featuring this article is available wherever you get your podcasts",US
+"Fourth-year medical student, University of Chicago Pritzker School of Medicine, Chicago, Illinois; ORCID:",US
 fellow,
 Assistant editor for AM Last Pages | Deputy editor for research,
 Deputy editor for research | Assistant editor for AM Last Pages,
 "Associate editor, Academic Medicine",
 "AAMC, Washington, DC, United States",US
-"A. Messinger is a first-year psychiatry resident, Department of Psychiatry, University of Toronto, Toronto, Ontario, Canada ; email: atara.messinger@mail.utoronto.ca ; telephone: (647) 709-9470; Twitter: @AtaraMessinger | A. Messingeris a first-year psychiatry resident, Department of Psychiatry, University of Toronto, Toronto, Ontario, Canada; email:; telephone: (647) 709-9470; Twitter: @AtaraMessinger",CA
+"A. Messinger is a first-year psychiatry resident, Department of Psychiatry, University of Toronto, Toronto, Ontario, Canada| A. Messingeris a first-year psychiatry resident, Department of Psychiatry, University of Toronto, Toronto, Ontario, Canada",CA
 "Consulting editor, Academic Medicine",
-"is a medical student at University of Michigan Medical School, Ann Arbor, Michigan; J.R. Lewy email: lewyja@med.umich.edu ; Twitter: @JxLewy | J.R. Lewy is a medical student at University of Michigan Medical School, Ann Arbor, Michigan; email: lewyja@med.umich.edu ; Twitter: @JxLewy; ORCID: https://orcid.org/0000-0003-0418-9309 ",US
+"is a medical student at University of Michigan Medical School, Ann Arbor, Michigan; J.R. Lewy| J.R. Lewy is a medical student at University of Michigan Medical School, Ann Arbor, Michigan; ORCID: https://orcid.org/0000-0003-0418-9309",US
 Sculpture by Augusto Rivalta,
 e-mail:,
 school,
-"Third-year MD candidate, Harvard Medical School, Boston, Massachusetts; email:; Twitter: @katherinemrich; ORCID: | email",US
-"Fourth-year MD–MBA candidate, Harvard Medical School and Harvard Business School, Boston, Massachusetts; Twitter: @AdamLBeckman; ORCID: | ORCID",US
-"Resident in pediatrics, in psychiatry, and in child and adolescent psychiatry, Brown University, Providence, Rhode Island; email:; Twitter: @colleenvictormd | email:",US
-"Medical student, Harvard Medical School, Boston, Massachusetts; email:; Twitter: @LashNolen; ORCID: | email",US
-"Resident physician, Internal Medicine, New York University Grossman School of Medicine, New York, New York; email:; Twitter: @gabmayer; ORCID: | email:",US
-"G. Ferriis a fourth-year medical student, Boston University School of Medicine, Boston, Massachusetts; email:; Twitter: @grace_ferri",US
-"Fourth-year medical student, University of California, San Francisco School of Medicine, San Francisco, California; email:; Twitter: @AnyaGreenberg10; ORCID: | email:",US
-"Medical student, Temerty Faculty of Medicine, University of Toronto, Toronto, Ontario, Canada; email:; Twitter: @IsraMHussein; ORCID: | email:",CA
-"Resident physician, Family Medicine Residency Program, Duke University, Durham, North Carolina ; email: taw51@duke.edu ; Twitter: @TAustinWitt | email: | Resident physician, Family Medicine Residency Program, Duke University, Durham, North Carolina; email:; Twitter: @TAustinWitt; ORCID:",US
+"Third-year MD candidate, Harvard Medical School, Boston, Massachusetts; ORCID: | email",US
+"Fourth-year MD–MBA candidate, Harvard Medical School and Harvard Business School, Boston, Massachusetts; ORCID: | ORCID",US
+"Resident in pediatrics, in psychiatry, and in child and adolescent psychiatry, Brown University, Providence, Rhode Island",US
+"Medical student, Harvard Medical School, Boston, Massachusetts; ORCID: | email",US
+"Resident physician, Internal Medicine, New York University Grossman School of Medicine, New York, New York; ORCID:",US
+"G. Ferriis a fourth-year medical student, Boston University School of Medicine, Boston, Massachusetts",US
+"Fourth-year medical student, University of California, San Francisco School of Medicine, San Francisco, California; ORCID:",US
+"Resident physician, Family Medicine Residency Program, Duke University, Durham, North Carolina| Resident physician, Family Medicine Residency Program, Duke University, Durham, North Carolina; ORCID:",US
 "P. Pillai, S. Bagwell, J. Orman, M. Beamsley, University of Wisconsin School of Medicine and Public Health | Author affiliations:",
 "E. Brennan-Wydra, K.M. Wilkins, Yale School of Medicine",
-"National Clinician Scholars Program fellow, Philip R. Lee Institute of Health Policy Studies, University of California, San Francisco, San Francisco, California; email:; Twitter: @suenlw; ORCID: | email:",US
+"National Clinician Scholars Program fellow, Philip R. Lee Institute of Health Policy Studies, University of California, San Francisco, San Francisco, California; ORCID:",US
 "J. Weiss, L. Balasuriya, L.D. Cramer, M. Nunez-Smith, I. Genao, R. Gonzalez-Colaso, A.H. Wong, D. Latimore, D. Boatright, M. Sharifi, Yale University School of Medicine",
-"Y. Iwaiis a second-year medical student, University of North Carolina School of Medicine, Chapel Hill, North Carolina; email:; Twitter: @yoshiko_iwai; ORCID: | ""Y. Iwai; is a second-year medical student | is a second-year medical student, University of North Carolina School of Medicine, Chapel Hill, North Carolina; email:; Twitter: @yoshiko_iwai; ORCID:",US
+"Y. Iwaiis a second-year medical student, University of North Carolina School of Medicine, Chapel Hill, North Carolina; ORCID: | ""Y. Iwai; is a second-year medical student | is a second-year medical student, University of North Carolina School of Medicine, Chapel Hill, North Carolina; ORCID:",US
 Ohio,US
-"C. Brodar is a first-year family medicine resident, Inova-Fairfax Family Medicine Residency Program, Fairfax, Virginia ; email: brodar@med.miami.edu ; Twitter: @brodar",US
-"S. Khan is a fourth-year MD/MEng student, University of Toronto Faculty of Medicine, Toronto, Ontario, Canada ; email: shaw.khan@mail.utoronto.ca ; Twitter: @_ShawnKhan | is a fourth-year MD/MEng student, University of Toronto Faculty of Medicine, Toronto, Ontario, Canada; email:; Twitter: @_ShawnKhan; ORCID:",CA
+"C. Brodar is a first-year family medicine resident, Inova-Fairfax Family Medicine Residency Program, Fairfax, Virginia",US
+"S. Khan is a fourth-year MD/MEng student, University of Toronto Faculty of Medicine, Toronto, Ontario, Canada| is a fourth-year MD/MEng student, University of Toronto Faculty of Medicine, Toronto, Ontario, Canada; ORCID:",CA
 Pennsylvania,US
-"P.M. Devlinis a first-year obstetrics and gynecology resident, University of Utah Health, Salt Lake City, Utah. At the time this essay was written, she was a fourth-year medical student, University of Michigan Medical School, Ann Arbor, Michigan; email:; Twitter: @Paulina_Dev; ORCID: | is a first-year obstetrics and gynecology resident, University of Utah Health, Salt Lake City, Utah. At the time this essay was written, she was a fourth-year medical student, University of Michigan Medical School, Ann Arbor, Michigan; email:; Twitter: @Paulina_Dev; ORCID:",US
+"P.M. Devlinis a first-year obstetrics and gynecology resident, University of Utah Health, Salt Lake City, Utah. At the time this essay was written, she was a fourth-year medical student, University of Michigan Medical School, Ann Arbor, Michigan; ORCID: | is a first-year obstetrics and gynecology resident, University of Utah Health, Salt Lake City, Utah. At the time this essay was written, she was a fourth-year medical student, University of Michigan Medical School, Ann Arbor, Michigan; ORCID:",US
 "pediatric cardiology fellow, Advocate Children’s Hospital",
-"Fourth-year medical student, Anne Burnett Marion School of Medicine at TCU, Fort Worth, Texas ; email: s.lyon20@tcu.edu ; Twitter: @sarahthelyon | Fourth-year medical student, Anne Burnett Marion School of Medicine at TCU, Fort Worth, Texas; email:; Twitter: @sarahthelyon; ORCID: | email:",US
+"Fourth-year medical student, Anne Burnett Marion School of Medicine at TCU, Fort Worth, Texas| Fourth-year medical student, Anne Burnett Marion School of Medicine at TCU, Fort Worth, Texas; ORCID:",US
 A. Gupta,
 "Author affiliation:C.L. Coe, T. Koonce, M. Deichmeister, A. Harris, G. Beck Dallaghan, University of North Carolina School of Medicine",
 Author affiliations:,
 anesthesiology resident,
 "executive vice chair for academic affairs, Anesthesiology",
-"Third-year medical student, University of Michigan Medical School, Ann Arbor, Michigan ; email: uiqbal@med.umich.edu ; Twitter: @_UswaIqbal | email: | Third-year medical student, University of Michigan Medical School, Ann Arbor, Michigan; email:; Twitter: @_UswaIqbal; ORCID:",US
+"Third-year medical student, University of Michigan Medical School, Ann Arbor, Michigan| Third-year medical student, University of Michigan Medical School, Ann Arbor, Michigan; ORCID:",US
 J. Pflaum-Carlson,
-"P. Varman was a fourth-year medical student at Creighton University School of Medicine, Omaha, Nebraska, at the time of writing and is now a general surgery intern at Cleveland Clinic, Cleveland, Ohio ; email: pooja.varman@gmail.com ; Twitter: @pooja_varman | P. Varman | was a fourth-year medical student at Creighton University School of Medicine, Omaha, Nebraska, at the time of writing and is now a general surgery intern at Cleveland Clinic, Cleveland, Ohio; email:; Twitter: @pooja_varman; ORCID:",US
-"Surgery resident, Michigan Medicine, University of Michigan, Ann Arbor, Michigan ; email: rhow@med.umich.edu ; X (formerly Twitter): @rhowMD | Michigan",US
-"Medical student, George Washington School of Medicine and Health Sciences, Washington, DC ; email: scarlettbergam@gwu.edu ; X (formerly Twitter): @bergamscarlett; scarlettbergam@gmail.com | Medical student, George Washington School of Medicine and Health Sciences, Washington, DC; email: scarlettbergam@gwu.edu ; X (formerly Twitter): @bergamscarlett; ORCID: https://orcid.org/0000-0001-6550-8508",US
-"Medical student, Harvard Medical School, Boston, Massachusetts ; email: salvatoredaddario@hms.harvard.edu ; X (formerly Twitter): @saldaddario | Massachusetts",US
-"Resident, Center for Surgery and Public Health, Brigham and Women’s Hospital, Boston, Massachusetts ; email: mlabban@mgb.org ; X (formerly Twitter): @mdlabban | Massachusetts",US
-"Medical student, George Washington School of Medicine and Health Sciences, Washington, DC ; email: ariettleson@gwu.edu ; X (formerly Twitter): @AriYWE | Medical student, George Washington School of Medicine and Health Sciences, Washington, DC; email: ariettleson@gwu.edu ; X (formerly Twitter): @AriYWE",US
-"Family medicine resident, Stanford-O’Connor Family Medicine Residency Program, San Jose, California; X (formerly Twitter): @Bright-Zhou ; email: brightz@stanford.edu | California | formerly Twitter): @Bright-Zhou",US
-"General surgery resident, Boston Medical Center, Boston, Massachusetts ; email: Priyanka.chugh@bmc.org ; X (formerly Twitter): @antiwheatgirl | Massachusetts",US
-"S.S. Razak is an MD/MBA candidate, Harvard Medical School and Harvard Business School, Boston, Massachusetts; telephone: (954) 993-2202 ; email: shahaanrazak@hms.harvard.edu ; X (formerly Twitter): @shahaanrazak",US
-"Internal medicine intern, Department of Medicine, University of California San Francisco, San Francisco, California; email: vennela.a.18@gmail.com ; X (formerly Twitter): @VennelaAvula; ORCID: https://orcid.org/0000-0002-1218-3997  | California | formerly Twitter): @VennelaAvula",US
-"Medical student, Rural Physician Leadership Program, University of Kentucky College of Medicine, Morehead, Kentucky; email: bradley.firchow@uky.edu ; X (formerly Twitter): @bradfirchow; ORCID: https://orcid.org/0009-0009-5770-7203 | Kentucky",US
-"Third-year chief resident physician, University of Nebraska Medical Center, Omaha, Nebraska; email: jukadike@unmc.edu ; X (formerly Twitter): @johnukadike; ORCID: https://orcid.org/0000-0003-2032-7580  | Third-year chief resident physician, University of Nebraska Medical Center, Omaha, Nebraska; email: jukadike@unmc.edu; X (formerly Twitter): @johnukadike; ORCID: https://orcid.org/0000-0003-2032-7580",US
-"Medical student, University of Wisconsin Madison School of Medicine and Public Health, Madison, Wisconsin; email: shatadal@wisc.edu ; X (formerly Twitter): @like_hematocrit; ORCID: https://orcid.org/0000-0002-1269-2740  | Wisconsin",US
-"Postdoctoral fellow, Department of Neuroscience, Baylor College of Medicine, Houston, Texas; email: savannah.lusk@bcm.edu ; X (formerly Twitter): @DrSavannahLusk; ORCID: http://orcid.org/0000-0002-3413-3763 | Texas | formerly Twitter): @DrSavannahLusk",US
-"Medical student, Leonard M. Miller School of Medicine, University of Miami, Miami, Florida; email: rmn58@med.miami.edu ; X (formerly Twitter): @rakshamn; ORCID: https://orcid.org/0009-0009-2380-5681 | Florida",US
-"Medical student, University of Illinois College of Medicine, Peoria, Illinois; email: ale50@uic.edu ; X (formerly Twitter): @austndle; ORCID: https://orcid.org/0000-0003-0491-6529 | Illinois",US
+"P. Varman was a fourth-year medical student at Creighton University School of Medicine, Omaha, Nebraska, at the time of writing and is now a general surgery intern at Cleveland Clinic, Cleveland, Ohio| P. Varman | was a fourth-year medical student at Creighton University School of Medicine, Omaha, Nebraska, at the time of writing and is now a general surgery intern at Cleveland Clinic, Cleveland, Ohio; ORCID:",US
+"Surgery resident, Michigan Medicine, University of Michigan, Ann Arbor, Michigan; X (formerly Twitter): | Michigan",US
+"Medical student, George Washington School of Medicine and Health Sciences, Washington, DC; X (formerly Twitter):; Medical student, George Washington School of Medicine and Health Sciences, Washington, DC; X (formerly Twitter): ; ORCID: https://orcid.org/0000-0001-6550-8508",US
+"Medical student, Harvard Medical School, Boston, Massachusetts; X (formerly Twitter): | Massachusetts",US
+"Resident, Center for Surgery and Public Health, Brigham and Women’s Hospital, Boston, Massachusetts; X (formerly Twitter): | Massachusetts",US
+"Medical student, George Washington School of Medicine and Health Sciences, Washington, DC; X (formerly Twitter): | Medical student, George Washington School of Medicine and Health Sciences, Washington, DC; X (formerly Twitter):",US
+"Family medicine resident, Stanford-O’Connor Family Medicine Residency Program, San Jose, California; X (formerly Twitter): -Zhou| California | formerly Twitter): -Zhou",US
+"General surgery resident, Boston Medical Center, Boston, Massachusetts; X (formerly Twitter): | Massachusetts",US
+"S.S. Razak is an MD/MBA candidate, Harvard Medical School and Harvard Business School, Boston, Massachusetts; X (formerly Twitter):",US
+"Internal medicine intern, Department of Medicine, University of California San Francisco, San Francisco, California; X (formerly Twitter): ; ORCID: https://orcid.org/0000-0002-1218-3997 | California | formerly Twitter):",US
+"Medical student, Rural Physician Leadership Program, University of Kentucky College of Medicine, Morehead, Kentucky; X (formerly Twitter): ; ORCID: https://orcid.org/0009-0009-5770-7203 | Kentucky",US
+"Third-year chief resident physician, University of Nebraska Medical Center, Omaha, Nebraska; X (formerly Twitter): ; ORCID: https://orcid.org/0000-0003-2032-7580 | Third-year chief resident physician, University of Nebraska Medical Center, Omaha, Nebraska; X (formerly Twitter): ; ORCID: https://orcid.org/0000-0003-2032-7580",US
+"Medical student, University of Wisconsin Madison School of Medicine and Public Health, Madison, Wisconsin; X (formerly Twitter): ; ORCID: https://orcid.org/0000-0002-1269-2740 | Wisconsin",US
+"Postdoctoral fellow, Department of Neuroscience, Baylor College of Medicine, Houston, Texas; X (formerly Twitter): ; ORCID: http://orcid.org/0000-0002-3413-3763 | Texas | formerly Twitter):",US
+"Medical student, Leonard M. Miller School of Medicine, University of Miami, Miami, Florida; X (formerly Twitter): ; ORCID: https://orcid.org/0009-0009-2380-5681 | Florida",US
+"Medical student, University of Illinois College of Medicine, Peoria, Illinois; X (formerly Twitter): ; ORCID: https://orcid.org/0000-0003-0491-6529 | Illinois",US
 "John Sealy School of Medicine, The University of Texas Medical Branch, Galveston, TX, United States",US
 "Muribushi Okinawa Center for Teaching Hospitals, Urasoe, Okinawa, Japan | Tokyo Foundation for Policy Research, Minato-ku, Tokyo, Japan",JP
 "Assistive Technology & Alternative Format, Office of Student Accessibility Services (OSAS), University of Southern California , Los Angeles, CA,",
@@ -1712,7 +1709,7 @@ Queen Elizabeth Hospital,
 "John Sealy School of Medicine, The University of Texas Medical Branch, Galveston, TX, USA",US
 "College of Medicine and Veterinary Medicine, Bioquarter, Scotland, UK",GB
 "Professor of Medical Education, California University of Science and Medicine, Colton, CA, USA",US
-"Dnipro State Medical University, Dnipro, Ukraine | Volodymyr Berezutskyi. Vernadsky av. 9, Dnipro, Ukraine, +380679653165",UA
+"Dnipro State Medical University, Dnipro, Ukraine | Volodymyr Berezutskyi. Vernadsky av. 9, Dnipro, Ukraine",UA
 "SOON, Utrecht, The Netherlands",NL
 "John Sealy School of Medicine, University of Texas Medical Branch, Galveston, Texas, USA",US
 "Department of Ophthalmology and Visual Sciences, Washington University School of Medicine, St. Louis, MO, USA",US
@@ -2028,7 +2025,7 @@ WPC: Finance,
 "NYU Stern‐PLXINSERT‐, and NBER",US
 "ECB‐PLXINSERT‐, and LSE",GB
 University of Texas at Dallas,US
-"Correspondence: Sean Myers, NBER, 1050 Massachusetts Ave, Cambridge, MA 02138; e-mail: semyers@wharton.upenn.edu ",US
+"Correspondence: Sean Myers, NBER, 1050 Massachusetts Ave, Cambridge, MA 02138",US
 "MIT, Sloan#TAB#",US
 "Adam Copeland; Ali Hortaçsu; Amir Sufi; Amit Seru; Casey Mulligan; Chad Syverson; Clare Célérier; Derek Neal; Frank Wolak; Gregor Matvos; Jesse Shapiro; Juhani Linnainmaa; Mark Egan is at Harvard Business School, I am grateful for the comments received from Eric Budish; Monika Piazzesi; Neale Mahoney; Norman Schürhoff; Robert McDonald; Salvatore Miglietta; Tobias Moskowitz; Tomas Philipson; the members of the University of Chicago Booth School of Business Fama Miller Corporate Finance Reading Group",US
 "Doron Levit is from the Wharton School, University of Pennsylvania. Nadya Malenko is from the Carroll School of Management at Boston College. We are grateful to Bruno Biais (the Editor); the Associate Editor; three anonymous referees; Jeffrey Coles; David Dicks (discussant); Vincent Glode; Itay Goldstein; Todd Gormley; Barney Hartman-Glaser (discussant); Oguzhan Karakas; Andrey Malenko; Egor Matveyev (discussant); Christian Opp; Giorgia Piacentino (discussant); Jun “QJ” Qian; Jonathan Reuter; Raluca Roman (discussant); Nikolai Roussanov; Ali Shourideh; Jerome Taillard; Mathieu Taschereau-Dumouchel; Luke Taylor; Nicolas Serrano-Velarde (discussant); Amir Yaron; Bilge Yilmaz; John Zhu; Jeffrey Zwiebel; participants at the 9th Annual Corporate Finance Conference at the Washington University in St. Louis, the UNC's Roundtable for Junior Faculty in Finance, the 2013 EFA Meeting, the Fourth FARFE conference, the 2013 NFA Meeting, the 2014 AFA Meeting, the 2014 Financial Intermediation Research Society Conference; and seminar participants at Bentley University, Boston College, University of California Los Angeles, University of Mannheim, University of Massachusetts Amherst, and the University of Pennsylvania for helpful comments and discussions. The authors do not have any conflicts of interest, as identified in The Journal of Finance disclosure policy | Ali Shourideh; Amir Yaron; Andrey Malenko; Barney Hartman-Glaser (discussant); Bilge Yilmaz; Christian Opp; David Dicks (discussant); Doron Levit is from the Wharton School, University of Pennsylvania. Nadya Malenko is from the Carroll School of Management at Boston College. We are grateful to Bruno Biais (the Editor); Egor Matveyev (discussant); Giorgia Piacentino (discussant); Itay Goldstein; Jeffrey Coles; Jerome Taillard; John Zhu; Jonathan Reuter; Jun “QJ” Qian; Luke Taylor; Mathieu Taschereau-Dumouchel; Nicolas Serrano-Velarde (discussant); Nikolai Roussanov; Oguzhan Karakas; Raluca Roman (discussant); Todd Gormley; Vincent Glode; and seminar participants at Bentley University, Boston College, University of California Los Angeles, University of Mannheim, University of Massachusetts Amherst, and the University of Pennsylvania for helpful comments and discussions. The authors do not have any conflicts of interest, as identified in The Journal of Finance disclosure policy.; participants at the 9th Annual Corporate Finance Conference at the Washington University in St. Louis, the UNC's Roundtable for Junior Faculty in Finance, the 2013 EFA Meeting, the Fourth FARFE conference, the 2013 NFA Meeting, the 2014 AFA Meeting, the 2014 Financial Intermediation Research Society Conference; the Associate Editor; three anonymous referees",US
@@ -2243,8 +2240,7 @@ USA,US
 "NUS Business School, Singapore",SG
 "Harvard Business School, 25 Harvard Way, Boston, MA 02163, USA",US
 "Stanford Graduate School of Business, USA",US
-"Aarhus Univesity and Danish Finance Institute Fuglesangs Allé 4, DK-8210 Aarhus V, Denmark, +4593507596",DK
-"Aarhus Univesity and Danish Finance Institute Fuglesangs Allé 4, DK-8210 Aarhus V, Denmark, +4520585116",DK
+"Aarhus Univesity and Danish Finance Institute Fuglesangs Allé 4, DK-8210 Aarhus V, Denmark",DK
 "CEPR and IGIER, Italy",IT
 "Department of Finance, Norwegian Business School, Norway",NO
 "Federal Housing Finance Agency, United States",US
@@ -2267,7 +2263,7 @@ USA,US
 "Munich Center for the Economics of Aging, 80799 Munich, Germany;",DE
 "Finance Unit, Harvard Business School, Boston, Massachusetts 02163;",US
 "2Evercore ISI, Washington, DC, USA",US
-"2Business, Government and the International Economy, Harvard Business School, Boston, Massachusetts, USA; email: vpons@hbs.edu",US
+"2Business, Government and the International Economy, Harvard Business School, Boston, Massachusetts, USA",US
 NYU Stern and NBER,US
 Humboldt University Berlin,DE
 Xia Men University,CN
@@ -2480,10 +2476,10 @@ Department of Marketing,
 Marketing and Consumer Behaviour,
 "Stanford Graduate School of Business, 655 Knight Way, Stanford",US
 "Sanwa Bank, Ltd | Stanford Graduate School of Business, 655 Knight Way, Stanford",US
-"assistant professor of management and organizations, the UCLA Anderson School of Management, University of California, 110 Westwood Plaza, Suite A405, Los Angeles, CA, 90095 (10-206-2716)",US
+"assistant professor of management and organizations, the UCLA Anderson School of Management, University of California, 110 Westwood Plaza, Suite A405, Los Angeles, CA, 90095",US
 "Columbia Business School, Uris Hall 508, 3022 Broadway, New York, NY 10027",US
 "Columbia Business School Gantcher Associate Professor of Business at , Kravis Hall 746, 665 W 130th St, New York, NY 10027",US
-"Yang Yang (Yang.Yang@warrington.ufl.edu) is an assistant professor of marketing, Warrington College of Business Administration, University of Florida",US
+"Yang Yang is an assistant professor of marketing, Warrington College of Business Administration, University of Florida",US
 "Robert D. Calkins professor of international business, Columbia Business School, New York City, NY 10027, USA",US
 "Kravis Professor of Business in Marketing at Columbia Business School, New York, NY 10027, USA",US
 "Lingnan University Assistant Professor of Marketing and International Business, , New Territories, Hong Kong",HK
@@ -2496,7 +2492,7 @@ Marketing and Supply Chain Management,
 "University of British Columba Associate professor of psychology at the , 2329 West Mall, Vancouver, BC, Canada",CA
 "George E. Warren Professor of Business at the Department of Marketing, Columbia Business School, 3022 Broadway, New York, NY 10027, USA",US
 "Principal at the OPG, Plymouth, MN 55446, USA",US
-"Concordia University Research Chair in Consumption, Markets Zeynep Arsel ( zeynep.arsel@concordia.ca ) is , and Society",CA
+"Concordia University Research Chair in Consumption, Markets Zeynep Arsel is , and Society",CA
 "Columbia Business School, 3022 Broadway, New York, NY 10027",US
 "LVMH Chaired Professor of Marketing at the ESSEC Business School, 5 Nepal Park, Singapore 139408",SG
 "Stanford Graduate School of Business Associate Professor of Marketing and R. Michael Shanahan Faculty Scholar at the , 655 Knight Way, Stanford, CA 94305",US
@@ -2588,7 +2584,7 @@ UTSC and Rotman School of Management,CA
 International Crops Research Institute for the Semi-Arid Tropics,IN
 Nankai,CN
 NUFE,CN
-Harvard Business School | Harvard Business School kschirmann@hbs.edu,US
+Harvard Business School | Harvard Business School,US
 Tsinghua PBCSF,CN
 UVA McIntire School,US
 UVA Darden School,US
@@ -2601,15 +2597,14 @@ University of Arkansas and Economic Science Institute,US
 Harvard Business School and Centre for Economic Performance,US
 Northwestern University and Cemmap,US
 "Columbia Business School, CESifo, and IZA",US
-Amazon Research | Amazon Research bgiera14@gmail.com,US
-UCSC | UCSC as-pearot@ucsc.edu,US
-Consumer Financial Protection Bureau | Consumer Financial Protection Bureau david.low@cfpb.gov,US
+Amazon Research | Amazon Research,US
+UCSC | UCSC,US
+Consumer Financial Protection Bureau | Consumer Financial Protection Bureau,US
 Gallup,US
 University of Economics,
 "Humboldt University of Berlin | Humboldt University of Berlin ,",DE
 "Humboldt-University Berlin, IAB, IZA",DE
-Harvard Business School | Harvard Business School fdellacqua@hbs.edu,US
-Columbia Business School | Columbia Business School bruce.kogut@columbia.edu,US
+Columbia Business School | Columbia Business School,US
 Interos,US
 UVA Darden and NBER,US
 Bank Negara Malaysia,MY
@@ -2617,40 +2612,34 @@ National Bank of Rwanda,RW
 School of Economics at the Central University of Finance and Economics,CN
 CableLabs,US
 MIT Economics,US
-MIT and NBER rmerton@mit.edu,US
-Independent Researcher fannybrun@protonmail.com,
+MIT and NBER,US
+Independent Researcher,
 "School of Economics, Jinan University",CN
-Center for Health Economics and Policy Studies drewmcnichols@gmail.com,US
-"Department of Economics, Daniels School of Business, Purdue University asoderbe@purdue.edu",US
+Center for Health Economics and Policy Studies,US
+"Department of Economics, Daniels School of Business, Purdue University",US
 University of California at San Diego and NBER,US
 "UCL, IFS, CEMMAP, FAIR-NHH",GB
-"Stanford Center on China's Economy and Institutions, Stanford University | Stanford Center on China's Economy and Institutions, Stanford Institute for Economic Policy Research, Stanford University hongbinli@stanford.edu",CN
-Columbia Business School and NBER | Columbia Business School and NBER jag2367@gsb.columbia.edu,US
-Open Markets Institute callaci@openmarketsinstitute.org,US
+"Stanford Center on China's Economy and Institutions, Stanford University | Stanford Center on China's Economy and Institutions, Stanford Institute for Economic Policy Research, Stanford University",CN
+Columbia Business School and NBER | Columbia Business School and NBER,US
+Open Markets Institute,US
 "University of Maryland, Robert H. Smith School of Business",US
-Harvard Business School | Harvard Business School jtamayo@hbs.edu,US
-University of Maryland and NBER | University of Maryland and NBER galiani@umd.edu,US
-Harvard Business School | Harvard Business School jkrieger@hbs.edu,US
-Harvard Business School | Harvard Business School kmyers@hbs.edu,US
-New Zealand Ministry for Regulation isabelle.sin@regulation.govt.nz,NZ
-JKU Linz and CESifo michael.irlacher@jku.at,AT
-University of Maryland and NBER ottonell@umd.edu,US
-Harvard Law School hshaffer@law.harvard.edu,US
+University of Maryland and NBER | University of Maryland and NBER,US
+New Zealand Ministry for Regulation,NZ
+JKU Linz and CESifo,AT
 "NYU Stern School of Business and NBER | Department of Economics, NYU Stern School of Business and NBER",US
 "NYU Stern School of Business | Department of Economics, NYU Stern School of Business",US
-UDELAR | UDELAR adean@iecon.ccee.edu.uy,UY
+UDELAR | UDELAR,UY
 "Northwestern University | School of Education and Social Policy, Northwestern University",US
 Royal Voluntary Service,GB
 IADB,US
 University of North Carolina and Copenhagen Business School,US
 ASPIRE India,IN
 Northwestern University and Cemmap | Northwestern University,US
-"University of Arkansas, NBER agaduh@walton.uark.edu",US
-"BRAC Institute of Governance and Development. SK Center, TB Gate, Mohakhali, Dhaka Bangladesh 1212 kym.cole@bracu.ac.bd",BD
+"University of Arkansas, NBER",US
+"BRAC Institute of Governance and Development. SK Center, TB Gate, Mohakhali, Dhaka Bangladesh 1212",BD
 "Economics and Monetary Policy, Central Bank of Iceland",IS
-Northwestern University nemanja.antic@kellogg.northwestern.edu,US
-UCLA and NBER fgoncalves@ucla.edu,US
-UCLA Luskin School of Public Affairs and NBER weisburst@ucla.edu,US
+Northwestern University,US
+UCLA Luskin School of Public Affairs and NBER,US
 UCSB and NBER,US
 MIT and IZA,US
 NYU Stern School of Business,US
@@ -3320,7 +3309,7 @@ PerfectRec.com,US
 "Arohanui Hospice, Palmerston North, New Zealand",NZ
 "Cierra Sisters, Seattle, WA, USA",US
 "WeSpeakLoudly, Seattle, WA, USA",US
-", Rua Marselhesa, 249- Vila Mariana, São Paulo, SP, Brazil, 04020060. patysantolia@hotmail.com | Rua Marselhesa, 249- Vila Mariana, São Paulo, SP, Brazil, 04020060",BR
+"Rua Marselhesa, 249- Vila Mariana, São Paulo, SP, Brazil, 04020060. | Rua Marselhesa, 249- Vila Mariana, São Paulo, SP, Brazil, 04020060",BR
 "Gynaecology Division, National Cancer Center Hospital, 5-1-1, Tsukiji, Chuo-ku, Tokyo, 104-0045, Japan",JP
 "Breast and Medical Oncology Division, National Cancer Center Hospital, 5-1-1, Tsukiji, Chuo-ku, Tokyo, 104-0045, Japan",JP
 "Division of Breast Surgery, National Cancer Center Hospital, 5-1-1, Tsukiji, Chuo-ku, Tokyo, 104-0045, Japan",JP
@@ -3508,7 +3497,7 @@ PerfectRec.com,US
 "General Incorporated Association Cancer Parents, Tokyo, Japan",JP
 "Insight & Analytics Department, Medilead Inc, Tokyo, Japan",JP
 "Scientific Department Pharmanutra Spa, Pisa, Italy",IT
-"Fondazione VIDAS, Via U. Ojetti, 66, 20151, Milan, Italy. angela.recchia@vidas.it | Fondazione VIDAS, Via U. Ojetti, 66, 20151, Milan, Italy",IT
+"Fondazione VIDAS, Via U. Ojetti, 66, 20151, Milan, Italy. | Fondazione VIDAS, Via U. Ojetti, 66, 20151, Milan, Italy",IT
 "Associazione VIDAS, Milan, Italy",IT
 "Fondazione VIDAS, Via U. Ojetti, 66, 20151, Milan, Italy",IT
 "Healthdirect, Sydney, Australia",AU
@@ -3766,7 +3755,7 @@ School of Nursing and Midwifery,
 "Upper Canada College, Toronto, ON, Canada",CA
 "Childhood Cancer Survivor Canada, Toronto, ON, Canada",CA
 "Independent Researcher, London, UK",GB
-"Department of Medical Oncology, Adana City Training and Research Hospital, Adana, 01370, Turkey. pnnarrrr@gmail.com",TR
+"Department of Medical Oncology, Adana City Training and Research Hospital, Adana, 01370, Turkey.",TR
 "Department of Hematopoietic Stem Cell Transplantation, National Cancer Center Hospital, Tokyo, Japan",JP
 "The General Hospital of Western Theater Command, Chengdu, 610083, China",CN
 "ICES, Kingston, Canada",CA
@@ -3775,7 +3764,7 @@ School of Nursing and Midwifery,
 "Department of Medical Oncology, Amsterdam University Medical Centre, Amsterdam, The Netherlands",NL
 "Department of Medical Oncology, Erasmus University Medical Centre, Rotterdam, The Netherlands",NL
 "School of Social Development and Health Management, University of Health and Rehabilitation Sciences, Qingdao, China",CN
-"Center for Behavioral Health & Technology, Department of Psychiatry and Neurobehavioral Sciences, University of Virginia School of Medicine, PO Box 801075, Charlottesville, VA, USA. pic2u@virginia.edu",US
+"Center for Behavioral Health & Technology, Department of Psychiatry and Neurobehavioral Sciences, University of Virginia School of Medicine, PO Box 801075, Charlottesville, VA, USA.",US
 "Center for Behavioral Health & Technology, Department of Psychiatry and Neurobehavioral Sciences, University of Virginia School of Medicine, PO Box 801075, Charlottesville, VA, USA",US
 "University of Wisconsin Institute for Clinical and Translational Research, Madison, WI, USA",US
 "Leeds Cancer Centre, Leeds, UK",GB
@@ -4093,7 +4082,7 @@ Internal Medicine,
 "Johns Hopkins Community Physicians (NH, CR), Frederick, MD, USA",US
 "JHCP Mt. Washington Campus - Marbury Building (MBS), Baltimore, MD, USA",US
 "Department of Public Health and Pediatrics (B.A., P.DG., V.D., Y.A.), University of Torino, Torino, Italy",IT
-"Massachusetts General Hospital (P.K.E., A.Z., J.G., C.J., H.N., P.E.R., T.J.S., G.J.A., J.J.), Boston, Massachusetts, USA; Harvard Medical School (P.K.E., A.Z., J.G., H.N., P.E.R., T.J.S., G.J.A., J.J.), Boston, Massachusetts, USA. Electronic address: kepost@mgh.harvard.edu",US
+"Massachusetts General Hospital (P.K.E., A.Z., J.G., C.J., H.N., P.E.R., T.J.S., G.J.A., J.J.), Boston, Massachusetts, USA; Harvard Medical School (P.K.E., A.Z., J.G., H.N., P.E.R., T.J.S., G.J.A., J.J.), Boston, Massachusetts, USA. Electronic address:",US
 "Department of Palliative Care (I.M.), Senri-Chuo Hospital, Osaka, Japan",JP
 "VA Quality Improvement Resource Center for Palliative Care (K.A.L., M.M., K.F.G.), Menlo Park, California, USA",US
 Community Hospice of Northeast Florida Inc. (C.N.),US
@@ -4147,7 +4136,7 @@ School of Medicine at Mount Sinai,US
 "ASST-Rhodense, Palliative Care and Pain Therapy Department (V.S., G.F.), Garbagnate Milanese, Milan, Italy",IT
 "ASST-Rhodense Bachelor School of Nursing (A.A.), Rho, Milan, Italy",IT
 "Te Omanga Hospice, Hutt City, New Zealand",NZ
-"Milford Hospice, Castletroy, Limerick, Ireland. Electronic address: m.oreilly@milfordcarecentre.ie | Milford Hospice, Castletroy, Limerick, Ireland",IE
+"Milford Hospice, Castletroy, Limerick, Ireland. Electronic address: | Milford Hospice, Castletroy, Limerick, Ireland",IE
 "Milford Hospice, Castletroy, Limerick, Ireland",IE
 "European Association for Palliative Care, Milan, Italy",IT
 "St. Mary's Research Centre (E.B., M.M., S.D.L.), Montreal, Canada",CA
@@ -4185,7 +4174,7 @@ School of Medicine at Mount Sinai,US
 "Department of Palliative Care, Tsukuba Central Hospital, Ushiku, Japan",JP
 "Uguisu Home Care Clinic, Hamamatsu, Japan",JP
 "BC Centre for Palliative Care, New Westminster, BC, Canada",CA
-"Department of Clinical Decision Support, Health Base Foundation, Houten, The Netherlands. Electronic address: sander.borgsteede@healthbase.nl | Department of Clinical Decision Support, Health Base Foundation, Houten, The Netherlands",NL
+"Department of Clinical Decision Support, Health Base Foundation, Houten, The Netherlands. Electronic address: | Department of Clinical Decision Support, Health Base Foundation, Houten, The Netherlands",NL
 "Safer Care Victoria (A.S.), Melbourne, Australia",AU
 "Tel Aviv Medical Center, Tel Aviv, Israel",IL
 "DC Veterans Administration Medical Center, Washington, DC, United States",US
@@ -4333,7 +4322,6 @@ Lane Medical Library & Knowledge Management Center,US
 Rocky Mountain Regional VA Medical Center,US
 University of North Carolina,US
 VA Medical Center,US
-Northwestern University,US
 Palo Alto Medical Foundation,US
 "BC Cancer - Abbotsford, Abbotsford, BC, Canada",CA
 "BC Cancer - Vancouver, Vancouver, BC, Canada",CA
@@ -4907,7 +4895,6 @@ General practice and elderly care medicine,
 "Jesuit Social Services, Support After Suicide, Melbourne, VIC, Australia",AU
 "Independent Medical Advisor, UK",GB
 "General Internal Medicine, University of Colorado Anschutz School of Medicine, Aurora, CO, USA",US
-Independent Researcher,
 "Documentary Photographer, Glasgow, UK",GB
 "Whitehall Surgery, Leeds, UK",GB
 "CUDECA Institute for Training and Research in Palliative Care, CUDECA Hospice Foundation, Malaga, Spain",ES
@@ -5191,7 +5178,7 @@ Universidad Privada Norbert Wiener,
 ", Liverpool, UK | Liverpool, UK",GB
 "Betaniastiftelsen (non-profit organisation), SE 116 20, Stockholm, Sweden",SE
 "MedPro Clinic Stavre Primary Health Care Centre, Trollhättan, Sweden",SE
-"Milford Care Centre, Limerick, Ireland. j.callinan@milfordcarecentre.ie | Milford Care Centre, Limerick, Ireland",IE
+"Milford Care Centre, Limerick, Ireland. | Milford Care Centre, Limerick, Ireland",IE
 "Academic Palliative and Supportive Care Studies Group, Department of Health Services Research, Ist floor, Block B, Waterhouse Building, Liverpool, L69 3BX, UK",GB
 "Club Rainbow Singapore, Singapore, Singapore",SG
 "Dover Park Hospice, 10 Jalan Tan Tock Seng, Singapore, 308436, Singapore",SG
@@ -5216,7 +5203,7 @@ Universidad Privada Norbert Wiener,
 "French Institute of Research and High Education (IFRES-INT), Paris, France",FR
 "General Medicine, Medical Clinic, Grenaa, Denmark",DK
 "Bethesda Yakkum Institute for Health Sciences, Yogyakarta, Indonesia",ID
-"HCA Hospice Care, 705 Serangoon Road, #03-01 Block A @ Kwong Wai Shiu Hospital, Singapore, 328127, Singapore",SG
+"HCA Hospice Care, 705 Serangoon Road, #03-01 Block A Wai Shiu Hospital, Singapore, 328127, Singapore",SG
 "Northern Ireland Hospice, Belfast, Northern Ireland | School of Nursing and Midwifery, Queen's University Belfast, Belfast, Northern Ireland",GB
 "Centre for Development of Institutional and Home Care Services, Hamar Municipality, Hedmark, Norway",NO
 "Specialist Outpatient Palliative Care Team ""PalliativPartner Hamburg GbR"", Hamburg, Germany | Specialist Outpatient Palliative Care Team “PalliativPartner Hamburg GbR”, Hamburg, Germany",DE
@@ -5253,7 +5240,7 @@ Universidad Privada Norbert Wiener,
 "Blackhall and Peterlee Practice, Hesleden Road, Blackhall Colliery, County Durham, TS27 4LQ, UK",GB
 "KangJian Community Health Service Center, 88 Jiangan Road, Shanghai, 200433, China",CN
 "Netherlands Street Doctors Group, Rotterdam, Netherlands",NL
-"HCA Hospice, 705 Serangoon Road, #03-01 Block A @ Kwong Wai Shiu Hospital, Singapore, 328127, Singapore",SG
+"HCA Hospice, 705 Serangoon Road, #03-01 Block A Wai Shiu Hospital, Singapore, 328127, Singapore",SG
 "IT and Statistical Services, Multifunctional Pole of Psychology, University of Padova, Padova, Italy",IT
 "Beijing Ainst Medical Technology Co., Ltd, Beijing, China",CN
 "Department of Radiation Oncology, BC Cancer, Vancouver, BC, Canada",CA
@@ -5419,7 +5406,7 @@ iLIVE Consortium  https://www.iliveproject.eu/,
 "Department of Consultation, Kurashiki Clinical Research Institute, Okayama, Japan",JP
 "Mind Lab The Place, Seoul, Republic of Korea",KR
 "Helen and Douglas House Hospice, Oxford, UK",GB
-"HCA Hospice Limited, 705 Serangoon Road, #03-01, Block A @ Kwong Wai Shiu Hospital, 328127, Singapore, Singapore",SG
+"HCA Hospice Limited, 705 Serangoon Road, #03-01, Block A Wai Shiu Hospital, 328127, Singapore, Singapore",SG
 "Air Force Medical Centre, Air Force Base, Takoradi, Ghana",GH
 "Family Medicine Network, Nijmegen, The Netherlands",NL
 "Gezondheidscentrum Krimpen, Krimpen aan den IJssel, The Netherlands",NL
@@ -5468,7 +5455,7 @@ iLIVE Consortium  https://www.iliveproject.eu/,
 "Health Service Center of Laoximen Street, Shanghai 200010, China",CN
 "Palliative and Supportive Care Clinic, Oncology Institute of Southern Switzerland IOSI-EOC, Lugano, Switzerland",CH
 "Can Support, New Delhi, Delhi, India",IN
-"New Health Foundation, Sevilla, Spain. silvia.librada@newhealthfoundation.org | New Health Foundation, Sevilla, Spain",ES
+"New Health Foundation, Sevilla, Spain. | New Health Foundation, Sevilla, Spain",ES
 "New Health Foundation, Sevilla, Spain",ES
 "Geisinger Medical System, Danville, PA, USA",US
 "Department of Pharmacy Practice and Science, University of Maryland School of Pharmacy, Danville, PA, USA",US
@@ -6010,7 +5997,7 @@ GMFA/HERO,
 "North Wales Cancer Network Patient Forum, UK",GB
 "The Dickson Poon School of Law, UK",GB
 "Isabel Hospice, Welwyn Garden City, UK",GB
-"North West Simulation Education Network, Manchester, United Kingdom anita.roberts@liverpool.ac.uk",GB
+"North West Simulation Education Network, Manchester, United Kingdom",GB
 "University Hospital of North Midlands, Douglas MacMillan Hospice",
 "Department of Palliative Medicine, Hospiscare, Exeter, Devon, UK | Department of Palliative Medicine, Hospiscare, Dryden Road, Exeter EX2 5JJ, UK",GB
 HMP Frankland,
@@ -7025,7 +7012,7 @@ John Richards Centre for Rural Ageing Research,
 "IVF Centers, Shaare Zedek and Bikur Cholim Medical Centers, Affiliated with the Hebrew University School of Medicine, Jerusalem, Israel",IL
 "Division of Radiation Oncology, Department of Oncology",
 "Department of Radiation Oncology | Department of Radiation Therapy, Odette Cancer Centre",
-"Department of Kinesiology and Physical Education, Clinical Exercise & Respiratory Physiology Laboratory | fax: +1 514 398 4186",
+"Department of Kinesiology and Physical Education, Clinical Exercise & Respiratory Physiology Laboratory",
 "Department of Medical Oncology, Northern Beaches Hospital, Sydney, New South Wales",AU
 Department of Psychological Medicine,
 "St Columba’s Hospice, Boswall Road, Edinburgh, UK",GB
@@ -7037,11 +7024,11 @@ Postbaccalaureate Program,
 "Habilita, Hospitals & Research Neurorehabilitation Unit and Department of Advanced Technology Rehabilitation & Pain Rehabilitation Units, di Ciserano (BG)",
 "Habilita, Hospitals & Research Neurorehabilitation Unit, Department of Rehabilitation, Zingonia di Ciserano (BG)",
 "Faccanoni Hospital, Habilita Hospitals & Research, Sarnico, Bergamo, Italy",IT
-"St Luke’s Eldercare Private Limited | St Luke's Eldercare Private Limited | to Edward Poon, St Luke's Eldercare Private Limited, 2 Ang Mo Kio Street 23, Singapore 569341, Singapore. Tel.: +65 9675 1876",SG
+"St Luke’s Eldercare Private Limited | St Luke's Eldercare Private Limited | to Edward Poon, St Luke's Eldercare Private Limited, 2 Ang Mo Kio Street 23, Singapore 569341, Singapore.",SG
 St Luke’s Eldercare Private Limited | St Luke's Eldercare Private Limited,
 Discipline of Anatomy and Pathology,
-"Montreal University Hospital Center (CHUM), Montreal, Quebec, Canada | e-mail: [email protected] | fax: +1 514 412 7620",CA
-"Department of Medicine, Division of Medical Oncology & Hematology | to Dr Ines B. Menjak, 2075 Bayview Avenue, T2, Toronto, Ontario, M4N 3M5, Canada. Tel: +1 416 480 5248",CA
+"Montreal University Hospital Center (CHUM), Montreal, Quebec, Canada | e-mail: [email protected]",CA
+"Department of Medicine, Division of Medical Oncology & Hematology | to Dr Ines B. Menjak, 2075 Bayview Avenue, T2, Toronto, Ontario, M4N 3M5, Canada.",CA
 Department of Biomedical Science,
 "Department of Radiation Oncology, BC Cancer, Vancouver, British Columbia, Canada",CA
 "Association of Clinical Pastoral Education, Atlanta, GA, USA",US
@@ -8537,12 +8524,12 @@ The Netherlands,NL
 "International Growth Centre, Accra, Ghana",GH
 "Chief Economist and Head, Strategy and Analysis Team, UNDP Regional Bureau for Africa; e-mail: | Oxford OX4 2DQ, UK and 350 Main Street, Malden, MA 02148, USA",US
 "Macroeconomic Policy, Forecasting and Research Department, Abidjan, Cote d'Ivoire",CI
-"Mouna Zerriaa (corresponding author), Finance Department, IHEC Carthage, Tunis, 2016, Tunisia; Tel: +216 22 767 539; e-mail:",TN
-"Toyin Segun Ogunleye, PhD, Principal Economist, Research Department, Central Bank of Nigeria, Central Business District, Abuja, Nigeria; tel: +234806070372, e-mail:",NG
+"Mouna Zerriaa (corresponding author), Finance Department, IHEC Carthage, Tunis, 2016, Tunisia",TN
+"Toyin Segun Ogunleye, PhD, Principal Economist, Research Department, Central Bank of Nigeria, Central Business District, Abuja, Nigeria",NG
 "Research Department, Central Bank of Nigeria, Abuja, Nigeria",NG
 "The Development Bank of Nigeria, The Clan Place, Maitama, Abuja, Nigeria",NG
 "Road , Oxford OX4 2DQ , UK and 350 Main Street , Malden , MA 02148 , USA",US
-"Bank of Uganda, PO Box 7120, Kampala; tel.: 256 414 230791, fax: 256-414-230791, e-mail:",UG
+"Bank of Uganda, PO Box 7120, Kampala",UG
 "Sustainable Development Research Institute for Economy and Society of Beijing , Beijing , China;",CN
 "Garsington Road , Oxford OX4 2DQ , UK and 350 Main Street , Malden , MA 02148 , USA | Sustainable Development Research Institute for Economy and Society of Beijing , Beijing , China;",US
 "ILO, Central Africa Office, Employment and Development, Yaounde, Cameroon",CM

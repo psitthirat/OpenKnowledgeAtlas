@@ -119,7 +119,7 @@ def clean(field):
     works, a = tables(field)
     # Labels in the shared crosswalk come first; impute_country_codes() applies them below.
     labelled = pd.read_csv(geocode_workflow.CROSSWALKS["affiliation"]["path"], usecols=["raw_affiliation"])["raw_affiliation"]
-    unread = a["institution_country_code"].isna() & a["raw_affiliation"].notna() & ~a["raw_affiliation"].isin(labelled)
+    unread = a["institution_country_code"].isna() & a["raw_affiliation"].notna() & ~a["raw_affiliation"].map(geocode_workflow.strip_contacts).isin(labelled)
     a.loc[unread, "institution_country_code"] = a.loc[unread, "raw_affiliation"].map(read_country)
     out = ROOT / "data/metadata" / field
     out.mkdir(parents=True, exist_ok=True)

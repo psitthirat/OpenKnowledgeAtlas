@@ -31,6 +31,7 @@ CLI (from the repo root):
 
 import argparse
 import os
+import re
 
 import pandas as pd
 
@@ -55,6 +56,36 @@ CROSSWALKS = {
         "extra_cols": [],
     },
 }
+
+
+# Authors sometimes print an e-mail address, a phone number or a Twitter name in the affiliation.
+# The crosswalk is public and only needs the workplace, so those are cut before anything is written,
+# and looked-up text is cut the same way so that it still matches.
+_EMAIL = re.compile(r"[\w.%+'-]+\s?@\s?[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+_HANDLE = re.compile(r"(?<![\w.])@\s?\w{2,}")
+_PHONE = re.compile(
+    r"\b(?:tel(?:ephone)?|phone|fax|mobile|cell)\b[\s.:;]*(?:no\.?\s*)?\(?\+?\s?\d[\d\s().\-–/]{6,}\d"  # after a label
+    r"|(?<![\w/-])\(?\+\s?\d[\d\s().\-–/]{7,}\d"  # +66 2 555 0100
+    r"|(?<![\w/-])(?:1[\s.-])?\(\d{3}\)\s?\d{3}[\s.-]\d{4}(?![\w-])"  # (202) 555-0100
+    r"|\(\d{2,3}-\d{3}-\d{4}\)|(?<![\w/-])\d{3}[.-]\d{3}[.-]\d{4}(?![\w-])", re.I)  # 202-555-0100
+_LABEL = re.compile(
+    r"[\s,;|(]*\b(?:e-?mails?(?:\s+address(?:es)?)?|twitter(?:\s+handles?)?|telephone|phone|tel|fax)\b\s*\.?\s*:+\s*(?=$|[;|,.)])", re.I)
+
+
+def strip_contacts(text):
+    """The affiliation without e-mail addresses, phone numbers and Twitter names. Other text is returned unchanged."""
+    if not isinstance(text, str):
+        return text
+    out = text
+    for pattern in (_EMAIL, _PHONE, _HANDLE):
+        out = pattern.sub("", out)
+    if out == text:
+        return text
+    while _LABEL.search(out):
+        out = _LABEL.sub("", out)
+    out = re.sub(r"\(\s*[;,|]*\s*\)", "", out)
+    out = re.sub(r"\s*([;,|])(?:\s*[;,|])+", r"\1", out)
+    return re.sub(r"\s+", " ", out).strip(" ;,|")
 
 
 def _load_crosswalk(kind):
@@ -97,7 +128,7 @@ def impute_country_codes(authorships_df, max_iterations=100):
             .drop_duplicates(subset=["raw_affiliation"], keep="first")
             .set_index("raw_affiliation")["institution_country_code"]
         )
-        df["institution_country_code"] = df["institution_country_code"].fillna(df["raw_affiliation"].map(aff_map))
+        df["institution_country_code"] = df["institution_country_code"].fillna(df["raw_affiliation"].map(strip_contacts).map(aff_map))
         print(f"  after raw_affiliation mapping: {missing():,} rows missing.")
 
     author = _load_crosswalk("author")
@@ -190,6 +221,9 @@ def export_pending(authorships_df, kind, field):
         mask = authorships_df["institution_country_code"].isna() & authorships_df["author_id"].notna()
 
     candidates = authorships_df.loc[mask, candidate_cols].drop_duplicates()
+    if kind == "affiliation":
+        candidates[key] = candidates[key].map(strip_contacts)
+        candidates = candidates[candidates[key] != ""].drop_duplicates()
     pending = candidates[~candidates[key].isin(known_keys)].copy()
     pending["institution_country_code"] = None
 
@@ -213,6 +247,8 @@ def merge_labels(kind, pending_path):
 
     pending = pd.read_csv(pending_path)
     pending = pending[[c for c in cols if c in pending.columns]]
+    if kind == "affiliation":
+        pending[key] = pending[key].map(strip_contacts)
     labeled = pending.dropna(subset=["institution_country_code"])
     skipped = len(pending) - len(labeled)
 
