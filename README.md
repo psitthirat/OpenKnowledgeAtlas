@@ -35,6 +35,8 @@ It is a static D3.js page that reads precomputed counts, so it needs no server o
 python3 scripts/fetch_world.py          # articles by subject, country, language and journal list
 python3 scripts/fetch_world_years.py    # articles per year and language
 python3 scripts/fetch_world_who.py      # who writes about whom, and which countries write together
+python3 scripts/fetch_world_leads.py    # downloads a random sample of records (about 230,000 articles, 2 GB before compression)
+python3 scripts/count_world_leads.py    # where first and last authors of joint articles work -> data/world/leads.csv
 python3 scripts/export_world.py         # writes dashboard/world/data/
 ```
 
@@ -77,6 +79,7 @@ scripts/
   export_extra_metrics.py          # "Who leads" and "who is written about" for every field -> archive/five-fields/<field>/extra.js
   fetch_world.py, fetch_world_years.py   # Count queries only (no records) for the all-subjects map -> data/world/
   fetch_world_who.py               # Count queries only: titles that name a country, articles across borders, ties between countries
+  fetch_world_leads.py, count_world_leads.py   # First and last authors of joint articles, from a random sample; the sample itself stays local
   export_world.py                  # Turns those counts into dashboard/world/data/
   export_hub_authorship.py         # Folds every field's extra.js into archive/five-fields/shared/hub_authorship.js
 

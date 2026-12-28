@@ -34,7 +34,7 @@
 <link rel="preload" href="shared/fonts/DMSerifDisplay-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="shared/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="shared/style.css?v=47">
-<link rel="stylesheet" href="world/world.css?v=32">
+<link rel="stylesheet" href="world/world.css?v=33">
 </head>
 <body class="is-hub is-world">
   <a class="skip" href="#main">Skip to content</a>
@@ -95,6 +95,15 @@
       </div>
     </section>
 
+    <section class="section" id="leads" aria-labelledby="h-leads">
+      <div class="sec-head"><h2 id="h-leads">Who leads the joint work</h2>
+        <p id="lead-say"></p></div>
+      <div class="w-two">
+        <div class="panel w-about"><h3>By area: authors who work in a low- or middle-income country</h3><div id="lead-areas"></div></div>
+        <div class="panel w-about"><h3>Subjects where the last author is least often there</h3><div id="lead-least"></div><button type="button" class="w-all" id="lead-order">See all subjects in this order</button></div>
+      </div>
+    </section>
+
     <section class="section" id="missing" aria-labelledby="h-missing">
       <div class="sec-head"><h2 id="h-missing">What this map can't show</h2>
         <p>This is a map of articles in one index, not of the world's knowledge. Books, theses, reports and conference papers are not counted. Three kinds of absence look different here. The first can be counted. The second shows only as a gap in the record. The third is not ours to count.</p></div>
@@ -116,7 +125,7 @@
         <p>Each bar is every article in the subject. When a list is chosen, the bar shrinks to what that list keeps. These are automatic counts, not yet checked by experts.</p></div>
       <div class="w-tools">
         <label class="w-field"><span>Count with</span><select id="sub-list"></select></label>
-        <label class="w-field"><span>Order</span><select id="sub-sort"><option value="field">By field</option><option value="no">Most without a country</option><option value="kept">Least kept by the chosen list</option><option value="about">Fewest authors working in the country named</option></select></label>
+        <label class="w-field"><span>Order</span><select id="sub-sort"><option value="field">By field</option><option value="no">Most without a country</option><option value="kept">Least kept by the chosen list</option><option value="about">Fewest authors working in the country named</option><option value="lead">Fewest last authors in low- and middle-income countries</option></select></label>
         <label class="w-field"><span>Filter by name</span><input id="sub-filter" type="search" autocomplete="off"></label>
       </div>
       <div class="legend" id="legend-2"></div>
@@ -135,7 +144,7 @@
           <p><b>Shares.</b> "Keeps 47% of Thailand's articles" means 47% of the articles recorded with an author in Thailand. Articles with no country are left out. The Leiden list keeps 12% of those, against 48% of all articles, so its true share of most countries' articles is probably lower than shown. Japan is the clearest case: the index records 1.5 million articles with an author there, and holds another 1.3 million in Japanese with no country. A national list can go the other way. TCI keeps about 45,000 articles with no country, and three in four of them are in Thai.</p>
           <p><b>Who writes about whom.</b> An article counts here when its title names a country in English, or in a few other languages written in Latin letters. Titles in Thai, Arabic, Chinese or Cyrillic letters are missed, and so are titles that say "Thai" or "Brazilian" without the country's name. "An author there" means that at least one author is recorded as working in that country, which says nothing about where the author is from or who did the fieldwork. Names that often mean something else, such as Jordan, Niger, Chad, Turkey and Georgia, count only in a clear form such as "in Jordan", which misses some titles. Saint-Martin and Saint-Barthélemy are left out for that reason. An article that names two countries is counted for each. Articles with no country on record are left out.</p>
           <p><b>Who works together.</b> An article counts as shared when its authors work in two countries or more. The drawing in each subject takes the 20 countries with most articles there and shows the 40 pairs with most joint articles, so small countries are often missing from it. Large countries have thick lines partly because they write more.</p>
-          <p><b>Who leads.</b> This map doesn't show it. The first and last author of an article can't be counted from outside, only read article by article. <a href="https://github.com/psitthirat/OpenKnowledgeAtlas/tree/main/archive/five-fields" target="_blank" rel="noopener">Five earlier studies of leading journals</a> did that, and their data and code are kept on GitHub.</p>
+          <p id="how-lead"></p>
           <p><b>Why these lists.</b> One is used in a world ranking of universities, one covers open access, two cover regions, and two are national lists from Southeast Asia, where this map is made. OpenAlex carries others, among them lists from South Korea, Türkiye, South Africa, Colombia, Russia and Norway. Another choice would draw a different map.</p>
           <p><b>What the names mean.</b> DOAJ is the Directory of Open Access Journals. SciELO is the Scientific Electronic Library Online. JPPS is Journal Publishing Practices and Standards. SINTA is Indonesia's Science and Technology Index. TCI is the Thai-Journal Citation Index.</p>
           <p><b>Leiden's rule.</b> A core journal needs an international scope and enough references to other core journals. The ranking then treats an article as core <a href="https://open.leidenranking.com/information/indicators" target="_blank" rel="noopener">only if it is written in English</a>. This page counts every article in the core journals, in any language. The ranking also offers results that include other publications.</p>
@@ -187,8 +196,8 @@
   <script src="shared/vendor/d3.v7.min.js"></script>
   <script src="shared/tooltip.js?v=43"></script>
   <script src="shared/ui.js?v=43"></script>
-  <script src="world/text.js?v=32"></script>
-  <script src="world/world.js?v=32"></script>
+  <script src="world/text.js?v=33"></script>
+  <script src="world/world.js?v=33"></script>
   <script src="shared/share.js?v=44"></script>
 
   <!-- Privacy-friendly page-view tracking: https://www.goatcounter.com -->

@@ -16,6 +16,9 @@ import geopandas as gpd, pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC, OUT = ROOT / "data" / "world", ROOT / "dashboard" / "world" / "data"
+# Subjects that list authors by surname at least this often say nothing about who led. The same line as 65% of two-author
+# articles in surname order, used in the earlier five studies.
+SURNAME = .3
 ORDER = ["all", "core", "doaj", "scielo", "jpps", "sinta", "tci"]
 ISO2_PATCH = {"XKX": "XK", "PSE": "PS", "CHI": "JE"}
 # country_group.csv holds an older World Bank list. For the year to June 2027 only one country crosses
@@ -86,6 +89,35 @@ def who(subs, group):
     return about, partners
 
 
+def leads(subs):
+    """Where first and last authors of joint articles work, from count_world_leads.py. Adds to each subject:
+    lead  [first authors with a known country, only in low- and middle-income countries (China apart), in both groups,
+          the same three for last authors, share of all authors who work there, articles used, joint articles],
+          "abc" where authors are listed by surname, or null for fewer than 100 articles.
+    Returns shares for the four areas and for all subjects: [all authors, first, last], each subject weighted by its joint articles.
+    """
+    t = pd.read_csv(SRC / "leads.csv", dtype={"subject": str}).set_index("subject")
+    assert set(t.index) == {s["id"] for s in subs}
+    for s in subs:
+        r = t.loc[s["id"]]
+        s["lead"] = None if r.drawn < 100 else "abc" if r.surname >= SURNAME else [int(r[k]) for k in ("first_n", "first_lm", "first_both", "last_n", "last_lm", "last_both")] + [round(float(r.authors), 3), int(r.drawn), int(r.articles)]
+
+    def together(v):
+        w = [s["lead"][8] for s in v]
+        mean = lambda f: round(sum(a * f(s["lead"]) for a, s in zip(w, v)) / sum(w), 4)
+        return [mean(lambda x: x[6]), mean(lambda x: (x[1] + x[2]) / x[0]), mean(lambda x: (x[4] + x[5]) / x[3])]
+    told = [s for s in subs if isinstance(s["lead"], list)]
+    out = {"ALL": together(told)} | {d: together([s for s in told if s["domain"] == d]) for d in sorted({s["domain"] for s in subs})}
+    # The page says this in words: more first authors and fewer last authors than their share of all authors,
+    # and the smallest gap between the two in the social sciences. Stop when the numbers no longer say so.
+    print("joint articles, share working in low- and middle-income countries [all authors, first, last]:", out)
+    assert all(l + .02 < a < f - .02 for d, (a, f, l) in out.items() if d != "Social Sciences"), out
+    assert min(out, key=lambda d: out[d][1] - out[d][2]) == "Social Sciences", out
+    # ... and that surname order is a habit of mathematics, physics and the theory of computing.
+    assert {s["field"] for s in subs if s["lead"] == "abc"} <= {"Mathematics", "Physics and Astronomy", "Computer Science"}
+    return {"areas": out, "joint": int(t.articles.sum()), "used": int(sum(s["lead"][7] for s in told)), "surname": sum(s["lead"] == "abc" for s in subs), "few": sum(s["lead"] is None for s in subs)}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     df = pd.read_csv(SRC / "by_country.csv.gz", keep_default_na=False, dtype={"subject": str})
@@ -149,6 +181,7 @@ def main():
     countries.sort(key=lambda d: -d["n"][0])
 
     about, partners = who(subs, group)
+    lead = leads(subs)
     for c in countries:  # titles that name the country, and those with an author there
         if c["id"] in about:
             c["ab"] = about[c["id"]]["all"]
@@ -156,7 +189,7 @@ def main():
             assert partners[c["id"]][0] <= c["n"][0], (c["id"], partners[c["id"]][0], c["n"][0])
     meta = {"date": run["date"], "order": ORDER,
             "lists": {k: {"journals": sum(x["sources_count"] or 0 for x in v), "version": max((x["list_version"] or "" for x in v))} for k, v in lists.items()},
-            "total": {l: row("ALL", l) for l in ORDER}, "english": english, "languages": languages, "years": {k: years[k] for k in ("first", "last", "articles")}, "in_journals": years["in_journals"]}
+            "total": {l: row("ALL", l) for l in ORDER}, "english": english, "languages": languages, "years": {k: years[k] for k in ("first", "last", "articles")}, "in_journals": years["in_journals"], "lead": lead}
     world = {"meta": meta, "countries": countries, "subjects": subs}
     json.dump(world, open(OUT / "world.json", "w"), separators=(",", ":"), ensure_ascii=False)
 

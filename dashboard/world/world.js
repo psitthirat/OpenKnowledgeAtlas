@@ -208,21 +208,38 @@
   $("about-least").innerHTML = low.slice(0, 11).map((d) => `<div class="drow"><button type="button" data-c="${d.id}">${esc(d.name)}</button>${one("lm", d.ab[1] / d.ab[0])}<span>${pct(...local(d.ab))}<small>${fmtInt(d.ab[0])}</small></span></div>`).join("")
     + `<p class="fig-note">${T.leastNote(low.filter((d) => d.ab[1] < .5 * d.ab[0]).length, low.length, top5.map((d) => d.name), pct(d3.sum(top5, (d) => d.ab[0]), everyone[0]))}</p>`;
   $("about-least").addEventListener("click", (evt) => { const b = evt.target.closest("[data-c]"); if (b) open(b.dataset.c); });
-  $("about-order").addEventListener("click", () => { sort.value = "about"; subjects(); remember(); $("subjects").scrollIntoView(); });
+  const order = (v) => { sort.value = v; subjects(); remember(); $("subjects").scrollIntoView(); };
+  $("about-order").addEventListener("click", () => order("about"));
+
+  // ---------------------------------------------------------- who leads: articles that high-income countries write with
+  // low- and middle-income ones (China apart), from a random sample. s.lead: [first authors, only there, in both groups,
+  // the same three for last authors, share of all authors who work there, articles used, joint articles], "abc" or null.
+  const led = (s) => Array.isArray(s.lead), firstThere = (s) => (s.lead[1] + s.lead[2]) / s.lead[0], lastThere = (s) => (s.lead[4] + s.lead[5]) / s.lead[3];
+  const LEADS = W.meta.lead, of100 = (x) => pct(x, 1);
+  $("lead-say").textContent = T.leadSay(...LEADS.areas.ALL.map(of100));
+  $("lead-areas").innerHTML = DOMAINS.map(([d]) => { const [every, first, last] = LEADS.areas[d];
+    return `<p class="ab-name">${T.domains[d]}</p>` + [[T.first, first], [T.every, every], [T.last, last]].map(([n, v], i) => `<div class="drow"><span>${n}</span>${one(i === 1 ? "any" : "lm", v)}<span>${of100(v)}</span></div>`).join(""); }).join("")
+    + `<p class="fig-note">${T.leadAreaNote}</p>`;
+  $("lead-least").innerHTML = W.subjects.filter((s) => led(s) && s.lead[7] >= MANY).sort((a, b) => lastThere(a) - lastThere(b)).slice(0, 12).map((s) => `<div class="drow"><button type="button" data-c="${s.id}">${esc(s.name)}</button>${one("lm", lastThere(s))}<span>${of100(lastThere(s))}<small>${of100(firstThere(s))}</small></span></div>`).join("")
+    + `<p class="fig-note">${T.leadLeastNote(MANY)}</p>`;
+  $("lead-least").addEventListener("click", (evt) => { const b = evt.target.closest("[data-c]"); if (b) open(b.dataset.c); });
+  $("lead-order").addEventListener("click", () => order("lead"));
 
   // ---------------------------------------------------------- the 250 subjects
   const q = $("sub-filter"), sort = $("sub-sort");
-  if (["no", "kept", "about"].includes(params.get("order"))) sort.value = params.get("order");
+  if (["no", "kept", "about", "lead"].includes(params.get("order"))) sort.value = params.get("order");
   function subjects() {
     const j = at[judge], text = q.value.trim().toLowerCase();
     $("sub-list").value = judge;
     if (judge === "all" && sort.value === "kept") sort.value = "field";
     const kept = (s) => s.n[j][0] / s.n[0][0], no = (s) => s.n[0][5] / s.n[0][0];
-    const about = sort.value === "about";
-    const list = W.subjects.filter((s) => (!about || s.who[2][0] >= MANY) && (!text || [s.name, s.field, s.en || "", s.fieldEn || ""].some((x) => x.toLowerCase().includes(text))));
-    const value = (s) => (about ? pct(...local(s.who[2])) : sort.value === "no" ? pct(s.n[0][5], s.n[0][0]) : judge === "all" ? short(s.n[0][0]) : pct(s.n[j][0], s.n[0][0]));
-    const say = (s) => (about ? T.aboutRow(pct(...local(s.who[2]))) : judge === "all" ? `${T.nArticles(fmtInt(s.n[0][0]))}, ${splitText(s.n[0])}` : T.keptBy(pct(s.n[j][0], s.n[0][0]), LIST[judge].name));
-    const row = (s) => `<button type="button" class="srow" data-s="${s.id}"><span>${esc(s.name)}</span>${about ? one("lm", s.who[2][1] / s.who[2][0]) : sort.value === "no" ? bar(s.n[0]) : bar(s.n[j], kept(s))}<span class="v" aria-hidden="true">${value(s)}</span><span class="vh">${say(s)}</span></button>`;
+    // Two orders show one share per subject instead of the split by income group: [subjects shown, share, its words].
+    const about = { about: [(s) => s.who[2][0] >= MANY, (s) => s.who[2][1] / s.who[2][0], T.aboutRow, T.rightAbout(MANY)],
+      lead: [(s) => led(s) && s.lead[7] >= MANY, lastThere, T.leadRow, T.rightLead(MANY)] }[sort.value];
+    const list = W.subjects.filter((s) => (!about || about[0](s)) && (!text || [s.name, s.field, s.en || "", s.fieldEn || ""].some((x) => x.toLowerCase().includes(text))));
+    const value = (s) => (about ? of100(about[1](s)) : sort.value === "no" ? pct(s.n[0][5], s.n[0][0]) : judge === "all" ? short(s.n[0][0]) : pct(s.n[j][0], s.n[0][0]));
+    const say = (s) => (about ? about[2](of100(about[1](s))) : judge === "all" ? `${T.nArticles(fmtInt(s.n[0][0]))}, ${splitText(s.n[0])}` : T.keptBy(pct(s.n[j][0], s.n[0][0]), LIST[judge].name));
+    const row = (s) => `<button type="button" class="srow" data-s="${s.id}"><span>${esc(s.name)}</span>${about ? one("lm", about[1](s)) : sort.value === "no" ? bar(s.n[0]) : bar(s.n[j], kept(s))}<span class="v" aria-hidden="true">${value(s)}</span><span class="vh">${say(s)}</span></button>`;
     let html;
     const wasOpen = new Set(Array.from($("index").querySelectorAll("details[open] h3"), (h) => h.textContent));
     if (sort.value === "field") {
@@ -230,14 +247,14 @@
       html = by.map(([f, v]) => (isNarrow()
         ? `<details class="grp"${text ? " open" : ""}><summary><h3>${esc(f)}</h3><span>${v.length}</span></summary>${v.map(row).join("")}</details>`
         : `<div class="grp"><h3>${esc(f)}</h3>${v.map(row).join("")}</div>`)).join("");
-    } else html = list.sort((a, b) => (about ? a.who[2][1] / a.who[2][0] - b.who[2][1] / b.who[2][0] : sort.value === "no" ? no(b) - no(a) : kept(a) - kept(b))).map(row).join("");
-    $("legend-2").hidden = $("sub-list").disabled = about;
+    } else html = list.sort((a, b) => (about ? about[1](a) - about[1](b) : sort.value === "no" ? no(b) - no(a) : kept(a) - kept(b))).map(row).join("");
+    $("legend-2").hidden = $("sub-list").disabled = !!about;
     $("index").classList.toggle("counts", judge === "all" && sort.value !== "no" && !about);
     $("index").innerHTML = html;
     if (!text) $("index").querySelectorAll("details").forEach((d) => { if (wasOpen.has(d.querySelector("h3").textContent) && wasOpen.size < 26) d.open = true; });
     $("index-empty").hidden = list.length > 0; $("sub-all").hidden = !text;
     $("index-key").textContent = (list.length < W.subjects.length ? T.some(list.length, W.subjects.length) : "") + T.right
-      + (about ? T.rightAbout(MANY) : sort.value === "no" ? T.rightNo : judge === "all" ? T.rightAll : T.rightKept(judge, LIST[judge].name));
+      + (about ? about[3] : sort.value === "no" ? T.rightNo : judge === "all" ? T.rightAll : T.rightKept(judge, LIST[judge].name));
   }
   $("sub-all").addEventListener("click", () => { q.value = ""; subjects(); q.focus(); });
   q.addEventListener("input", subjects); sort.addEventListener("change", () => { if (sort.value === "kept" && judge === "all") set("core"); else { subjects(); remember(); } });
@@ -290,6 +307,17 @@
       <div class="legend">${[["hi", hi], ["mixed", both], ["lm", none]].map(([k, v], i) => `<span class="legend-item"><span class="sq ${KIND[k]}"></span>${T.kinds[i]} ${pct(v, all)}</span>`).join("")}</div>
       <div id="net"></div>`;
   }
+  // Who stands first and last on the articles that both income groups write together.
+  function leading(s) {
+    const head = `<h3>${T.lead}</h3>`;
+    if (s.lead === "abc") return `${head}<p>${T.leadAbc}</p>`;
+    if (!led(s)) return s.mix[5] ? `${head}<p>${T.leadFew}</p>` : "";
+    const [n1, only1, both1, n2, only2, both2, every, used, joint] = s.lead, margin = 98 * Math.sqrt(1 / used - 1 / joint);
+    const row = (name, n, only, both) => `<div class="drow"><span>${name}</span><span class="bar" aria-hidden="true">${[["lm", only], ["mixed", both], ["hi", n - only - both]].map(([k, v]) => `<i class="${KIND[k]}" style="width:${(100 * v / n).toFixed(2)}%"></i>`).join("")}</span><span>${pct(only + both, n)}</span></div>`;
+    return `${head}<p>${T.leadSubj(pct(only1 + both1, n1), pct(only2 + both2, n2), of100(every))}</p>${row(T.first, n1, only1, both1)}${row(T.last, n2, only2, both2)}
+      <div class="legend">${["lm", "mixed", "hi"].map((k, i) => `<span class="legend-item"><span class="sq ${KIND[k]}"></span>${T.leadKinds[i]}</span>`).join("")}</div>
+      <p class="fig-note">${T.leadNote(fmtInt(used), fmtInt(joint), Math.ceil(margin), s.domain)}</p>`;
+  }
   // Countries on a circle, one line per pair that writes together. The same ties are listed under the drawing.
   async function network(s) {
     ties = ties || await load("ties.json").catch(() => ({}));
@@ -332,7 +360,7 @@
       ${t[5] >= .4 * t[0] ? `<p class="d-warn">${T.much(pct(t[5], t[0]))}</p>` : ""}
       <h3>${T.where}</h3>${s.top.slice(0, 6).map(([c, v]) => `<div class="drow"><button type="button" data-open="${c}">${esc(cName(c))}</button>${one((country.get(c) || { g: "un" }).g, v / max)}<span>${short(v)}</span></div>`).join("")}
       <p class="fig-note">${T.topNote}</p>
-      ${whose(s)}${aboutSubject(s)}${together(s)}
+      ${whose(s)}${aboutSubject(s)}${together(s)}${leading(s)}
       <h3>${T.keeps}</h3>${listRows(s.n.map((r) => r[0]), "any")}
       <h3>${T.langs}</h3>${s.lang.filter(([c]) => c !== "unknown").map(([c, v]) => `<div class="drow"><span>${lName(c)}</span>${one("any", v / t[0])}<span>${pct(v, t[0])}</span></div>`).join("")}
       <p class="d-flag">${T.flag}</p>`;
@@ -469,6 +497,7 @@
 
   const day = new Date(M.date + "T00:00:00").toLocaleDateString(T.date, { day: "numeric", month: "long", year: "numeric" });
   const onDay = (k) => (M.lists[k].version ? new Date(M.lists[k].version + "T00:00:00").toLocaleDateString(T.date, { day: "numeric", month: "long" }) : T.undated);
+  $("how-lead").innerHTML = T.howLead(fmtInt(LEADS.used), fmtInt(LEADS.joint), LEADS.surname, "https://github.com/psitthirat/OpenKnowledgeAtlas/tree/main/archive/five-fields");
   $("how-lists").innerHTML = T.lists(Object.fromEntries(ORDER.slice(1).map((k) => [k, onDay(k)])));
   $("how-source").innerHTML = T.source(day, fmtInt(M.total.all[0]), pct(d3.sum(W.subjects, (s) => s.n[0][0]), M.total.all[0]), pct(M.in_journals, M.total.all[0]));
 

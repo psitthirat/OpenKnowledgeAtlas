@@ -16,3 +16,5 @@ __pycache__/
 /legacy/
 # every answer kept by scripts/fetch_world_who.py so a second run asks only for what is missing
 /data/world/who_answers.jsonl
+# the sample of records drawn by scripts/fetch_world_leads.py (author names): never public
+/data/world/leads/
