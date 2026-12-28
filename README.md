@@ -123,7 +123,6 @@ text rules out the matched institution, and writes the corrected countries to
 `data/metadata/<field>/match_fixes.csv`. The two export scripts apply that file; `authorships.csv`
 itself is never changed. Known mix-ups are listed in `data/wrong_matches.csv`. A record is left alone
 when its text also names the institution's own country, or when the institution has offices abroad.
-Health Professions Education stays as published in the article.
 
 Whatever's still missing after that is a genuinely new institution/affiliation the crosswalk
 hasn't seen before. Rather than hand-exporting a CSV, labeling it in a separate chat, and

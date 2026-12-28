@@ -275,14 +275,10 @@ def write(field, pool):
           f"{int(out['inferred'].sum())} by inference, {int(out['country'].isna().sum())} left without a country", flush=True)
 
 
-# The Health Professions Education page shows the data of the published article, so it stays as published.
-AS_PUBLISHED = {"meded"}
-
-
 def correct(authorships, field):
-    """authorships with the corrected countries; unchanged for a published field or one without match_fixes.csv."""
+    """authorships with the corrected countries; unchanged for a field without match_fixes.csv."""
     path = os.path.join(REPO_ROOT, "data/metadata", field, "match_fixes.csv")
-    if field in AS_PUBLISHED or not os.path.exists(path):
+    if not os.path.exists(path):
         return authorships
     fixes = pd.read_csv(path, keep_default_na=False)
     known = authorships["author_id"].fillna("")
