@@ -1,0 +1,126 @@
+{
+ "core": [
+  {
+   "id": "https://openalex.org/source-lists/cwts-core",
+   "display_name": "CWTS Core sources",
+   "description": "Sources CWTS (Leiden University) identifies as core sources for the Leiden Ranking Open Edition. 2026 edition, from the OpenAlex snapshot of 31 Aug 2026 (Zenodo 23890190), loaded 20 Nov 2026. Derived from sources.is_core.",
+   "url": "https://doi.org/10.5281/zenodo.23890190",
+   "list_version": "2026-08-31",
+   "sources_count": 40434
+  }
+ ],
+ "doaj": [
+  {
+   "id": "https://openalex.org/source-lists/doaj",
+   "display_name": "Directory of Open Access Journals",
+   "description": "Fully open-access journals vetted by DOAJ; derived from sources.is_in_doaj (weekly jobs/doaj).",
+   "url": "https://doaj.org/",
+   "list_version": null,
+   "sources_count": 23917
+  }
+ ],
+ "scielo": [
+  {
+   "id": "https://openalex.org/source-lists/scielo",
+   "display_name": "SciELO",
+   "description": "Current journals in the certified SciELO network collections (Ibero-America and South Africa), via ArticleMeta. Distinct from sources.is_in_scielo, which flags DOIs registered through SciELO.",
+   "url": "https://www.scielo.org/",
+   "list_version": "2026-09-18",
+   "sources_count": 1491
+  }
+ ],
+ "sinta": [
+  {
+   "id": "https://openalex.org/source-lists/sinta-s1",
+   "display_name": "SINTA, S1",
+   "description": "Journals accredited at rank S1 (the top rank of six) in SINTA (Science and Technology Index), Indonesia's national journal accreditation, all fields. Only journals whose accreditation covers the current year.",
+   "url": "https://sinta.kemdiktisaintek.go.id/journals",
+   "list_version": "2026-09-29",
+   "sources_count": 146
+  },
+  {
+   "id": "https://openalex.org/source-lists/sinta-s2",
+   "display_name": "SINTA, S2",
+   "description": "Journals accredited at rank S2 (second of six ranks) in SINTA (Science and Technology Index), Indonesia's national journal accreditation, all fields. Only journals whose accreditation covers the current year.",
+   "url": "https://sinta.kemdiktisaintek.go.id/journals",
+   "list_version": "2026-09-29",
+   "sources_count": 1426
+  },
+  {
+   "id": "https://openalex.org/source-lists/sinta-s3",
+   "display_name": "SINTA, S3",
+   "description": "Journals accredited at rank S3 (third of six ranks) in SINTA (Science and Technology Index), Indonesia's national journal accreditation, all fields. Only journals whose accreditation covers the current year.",
+   "url": "https://sinta.kemdiktisaintek.go.id/journals",
+   "list_version": "2026-09-29",
+   "sources_count": 2980
+  },
+  {
+   "id": "https://openalex.org/source-lists/sinta-s4",
+   "display_name": "SINTA, S4",
+   "description": "Journals accredited at rank S4 (fourth of six ranks) in SINTA (Science and Technology Index), Indonesia's national journal accreditation, all fields. Only journals whose accreditation covers the current year.",
+   "url": "https://sinta.kemdiktisaintek.go.id/journals",
+   "list_version": "2026-09-29",
+   "sources_count": 5105
+  },
+  {
+   "id": "https://openalex.org/source-lists/sinta-s5",
+   "display_name": "SINTA, S5",
+   "description": "Journals accredited at rank S5 (fifth of six ranks) in SINTA (Science and Technology Index), Indonesia's national journal accreditation, all fields. Only journals whose accreditation covers the current year.",
+   "url": "https://sinta.kemdiktisaintek.go.id/journals",
+   "list_version": "2026-09-29",
+   "sources_count": 4144
+  },
+  {
+   "id": "https://openalex.org/source-lists/sinta-s6",
+   "display_name": "SINTA, S6",
+   "description": "Journals accredited at rank S6 (sixth of six ranks) in SINTA (Science and Technology Index), Indonesia's national journal accreditation, all fields. Only journals whose accreditation covers the current year.",
+   "url": "https://sinta.kemdiktisaintek.go.id/journals",
+   "list_version": "2026-09-29",
+   "sources_count": 131
+  }
+ ],
+ "tci": [
+  {
+   "id": "https://openalex.org/source-lists/tci-1",
+   "display_name": "TCI, Tier 1",
+   "description": "Journals certified in Tier 1 (the top tier of two) by the Thai-Journal Citation Index Centre, Thailand's national journal certification, all fields.",
+   "url": "https://tci-thailand.org/",
+   "list_version": "2026-09-29",
+   "sources_count": 373
+  },
+  {
+   "id": "https://openalex.org/source-lists/tci-2",
+   "display_name": "TCI, Tier 2",
+   "description": "Journals certified in Tier 2 (second of two tiers) by the Thai-Journal Citation Index Centre, Thailand's national journal certification, all fields.",
+   "url": "https://tci-thailand.org/",
+   "list_version": "2026-09-29",
+   "sources_count": 574
+  }
+ ],
+ "jpps": [
+  {
+   "id": "https://openalex.org/source-lists/jpps-1",
+   "display_name": "JPPS, one star",
+   "description": "Journals assessed at one star under the Journal Publishing Practices and Standards framework, on the AJOL, NepJOL, BanglaJOL, CamJOL, MongoliaJOL and SLJOL platforms (Global South).",
+   "url": "https://www.journalquality.info/",
+   "list_version": "2026-09-18",
+   "sources_count": 334
+  },
+  {
+   "id": "https://openalex.org/source-lists/jpps-2",
+   "display_name": "JPPS, two stars",
+   "description": "Journals assessed at two stars under the Journal Publishing Practices and Standards framework, on the AJOL, NepJOL, BanglaJOL, CamJOL, MongoliaJOL and SLJOL platforms (Global South).",
+   "url": "https://www.journalquality.info/",
+   "list_version": "2026-09-18",
+   "sources_count": 386
+  },
+  {
+   "id": "https://openalex.org/source-lists/jpps-3",
+   "display_name": "JPPS, three stars",
+   "description": "Journals assessed at three stars under the Journal Publishing Practices and Standards framework, on the AJOL, NepJOL, BanglaJOL, CamJOL, MongoliaJOL and SLJOL platforms (Global South).",
+   "url": "https://www.journalquality.info/",
+   "list_version": "2026-09-18",
+   "sources_count": 3
+  }
+ ]
+}

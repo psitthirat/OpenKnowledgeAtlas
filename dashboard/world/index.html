@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who decides what counts? OpenKnowledgeAtlas prototype</title>
+<meta name="description" content="A prototype map of published research, 2015 to 2025: whose work each list of journals keeps, and whose it leaves out.">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preload" href="../shared/fonts/DMSerifDisplay-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../shared/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../shared/style.css?v=46">
+<link rel="stylesheet" href="world.css?v=7">
+</head>
+<body class="is-hub is-world">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="OpenKnowledgeAtlas, home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="8" opacity=".75"/><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9" opacity=".4"/><circle cx="16" cy="16" r="3.2" fill="currentColor" stroke="none"/></svg><span class="brand-name">OpenKnowledgeAtlas</span></a>
+    <details class="field-menu">
+      <summary><span>Deep dives</span></summary>
+      <ul aria-label="Deep dives">
+        <li><a href="../meded/">Health Professions Education</a></li>
+        <li><a href="../econ/">Economics &amp; Business</a></li>
+        <li><a href="../palli/">Hospice &amp; Palliative Care</a></li>
+        <li><a href="../devecon/">Development Economics</a></li>
+        <li><a href="../hpsr/">Health Policy &amp; Systems</a></li>
+      </ul>
+    </details>
+    <span class="proto">Prototype, not published</span>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/></svg></button>
+  </header>
+  <div id="tooltip" role="tooltip"></div>
+
+  <main id="main" class="container" tabindex="-1">
+    <div class="w-hero">
+      <div>
+        <p class="proto on-phone">Prototype, not published</p>
+        <h1>Who decides what counts as knowledge?</h1>
+        <p class="lede">OpenAlex, an open index of research, holds <b id="t-total">61.8 million</b> articles from 2015 to 2025. Rankings and national agencies each keep their own list of journals that count. Choose a list to see whose work it keeps.</p>
+      </div>
+      <form class="w-search" id="search-form" role="search">
+        <label for="search">Find a country or a subject</label>
+        <div class="w-search-row"><input id="search" type="search" list="search-list" autocomplete="off" placeholder="Thailand, Law, Nursing"><button type="submit">Open</button></div>
+        <datalist id="search-list"></datalist>
+        <p class="w-search-msg" id="search-msg" role="status"></p>
+      </form>
+    </div>
+
+    <section class="w-map" aria-labelledby="h-map">
+      <h2 class="vh" id="h-map">What each list keeps, by country</h2>
+      <fieldset class="judges panel" id="judges"><legend>Who does the counting?</legend></fieldset>
+      <figure class="panel w-stage">
+        <p class="w-says" id="says" role="status"></p>
+        <svg id="circles" role="group" aria-label="One circle per country, sized by its number of articles"></svg>
+        <figcaption>
+          <div class="legend" id="legend"></div>
+          <p class="fig-note">An article with authors in several countries counts once for each. Select a circle for that country's own page.</p>
+        </figcaption>
+      </figure>
+    </section>
+    <details class="w-table" id="country-table"><summary>All countries as a table</summary><div class="w-scroll"></div></details>
+
+    <section class="section" aria-labelledby="h-lists">
+      <div class="sec-head"><h2 id="h-lists">The same eleven years, counted seven ways</h2>
+        <p id="lists-say"></p></div>
+      <div class="panel w-lists" id="lists"></div>
+    </section>
+
+    <section class="section" id="subjects" aria-labelledby="h-subjects">
+      <div class="sec-head"><h2 id="h-subjects">All 250 subjects</h2>
+        <p>Each bar is every article in the subject. When a list is chosen, the bar shrinks to what that list keeps. Machines did this counting. People have read 0 of the 250 subjects so far.</p></div>
+      <div class="w-tools">
+        <label class="w-field"><span>Count with</span><select id="sub-list"></select></label>
+        <label class="w-field"><span>Order</span><select id="sub-sort"><option value="field">By field</option><option value="no">Most without a country</option><option value="kept">Least kept by the chosen list</option></select></label>
+        <label class="w-field"><span>Filter by name</span><input id="sub-filter" type="search" autocomplete="off"></label>
+      </div>
+      <div class="legend" id="legend-2"></div>
+      <div id="index"></div>
+      <p class="fig-note" id="index-empty" hidden>No subject has that name.</p>
+    </section>
+
+    <section class="section" aria-labelledby="h-missing">
+      <div class="sec-head"><h2 id="h-missing">What this map can't show</h2>
+        <p>This is a map of one index, not of the world's knowledge. Three kinds of absence look different here, and none of them comes with a guess at its size.</p></div>
+      <div class="w-missing">
+        <article class="panel w-miss is-hatched"><h3><i class="mk" aria-hidden="true"></i>In the index, with no country</h3>
+          <p id="miss-1"></p>
+          <div id="lang-chart"></div></article>
+        <article class="panel w-miss is-dashed"><h3><i class="mk" aria-hidden="true"></i>Published, but not in the index</h3>
+          <p>Journals that a regional or national register lists and OpenAlex lacks. This has not been measured yet, so the space stays empty.</p></article>
+        <article class="panel w-miss is-closed"><h3><i class="mk" aria-hidden="true"></i>Not ours to map</h3>
+          <p>Knowledge that is spoken, practised or held by a community on its own terms. This map does not collect it or count it.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-deep">
+      <div class="sec-head"><h2 id="h-deep">Deep dives: inside the leading journals</h2>
+        <p>Five earlier studies follow who writes with whom, who leads, and who writes about whom. They cover leading journals only, so they show who has already been let in.</p></div>
+      <ul class="w-deep">
+        <li><a href="../meded/" style="--fc:var(--field-meded)"><span class="dd-name">Health Professions Education</span><span class="dd-n">5 journals</span></a></li>
+        <li><a href="../econ/" style="--fc:var(--field-econ)"><span class="dd-name">Economics &amp; Business</span><span class="dd-n">20 journals</span></a></li>
+        <li><a href="../palli/" style="--fc:var(--field-palli)"><span class="dd-name">Hospice &amp; Palliative Care</span><span class="dd-n">20 journals</span></a></li>
+        <li><a href="../devecon/" style="--fc:var(--field-devecon)"><span class="dd-name">Development Economics</span><span class="dd-n">20 journals</span></a></li>
+        <li><a href="../hpsr/" style="--fc:var(--field-hpsr)"><span class="dd-name">Health Policy &amp; Systems</span><span class="dd-n">20 journals</span></a></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="h-how">
+      <div class="sec-head"><h2 id="h-how">How this was counted</h2>
+        <div class="w-how">
+          <p id="how-source"></p>
+          <p><b>Subjects.</b> OpenAlex sorts work into 252 subfields taken from Scopus, a commercial index. A language model assigns each article. Two subfields hold no articles. The categories are part of the problem this map describes.</p>
+          <p><b>Countries.</b> A country comes from the author's workplace, not from who the author is. Income groups follow the World Bank. China is apart from other middle-income countries because its output would hide theirs.</p>
+          <p><b>Lists.</b> The lists are today's editions, applied to all eleven years. A journal that joined a list last year counts from 2015.</p>
+          <p><b>Still to be decided.</b> Who runs this map, who can overrule it, and how a community asks for a change or a removal.</p>
+        </div></div>
+    </section>
+  </main>
+
+  <dialog id="drawer" aria-labelledby="d-title"><button type="button" class="d-close" aria-label="Close">×</button><div id="d-body"></div></dialog>
+
+  <script src="../shared/vendor/d3.v7.min.js"></script>
+  <script src="../shared/tooltip.js?v=43"></script>
+  <script src="../shared/ui.js?v=43"></script>
+  <script src="world.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,1514 @@
+{
+ "1110": {
+  "name": "Plant Science",
+  "about": "science of plant life",
+  "field": "Agricultural and Biological Sciences",
+  "domain": "Life Sciences"
+ },
+ "3304": {
+  "name": "Education",
+  "about": "transmission of knowledge and skills",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "1202": {
+  "name": "History",
+  "about": "past events and their tracks or records",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "3312": {
+  "name": "Sociology and Political Science",
+  "about": "academic disciplines concerned with society and the relationships between individuals in society",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "3320": {
+  "name": "Political Science and International Relations",
+  "about": "academic discipline",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "1208": {
+  "name": "Literature and Literary Theory",
+  "about": "polysemous term referring to a written art form, and the set of all literary works",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "2208": {
+  "name": "Electrical and Electronic Engineering",
+  "about": "electrical engineering discipline which utilizes nonlinear and active electrical components to design electronic circuits, devices, and their systems",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "3308": {
+  "name": "Law",
+  "about": "system of rules and guidelines, generally backed by governmental authority",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "1312": {
+  "name": "Molecular Biology",
+  "about": "branch of biology that deals with the molecular basis of biological activity",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "2002": {
+  "name": "Economics and Econometrics",
+  "about": "social science that studies the production, distribution, and consumption of goods and services",
+  "field": "Economics, Econometrics and Finance",
+  "domain": "Social Sciences"
+ },
+ "2739": {
+  "name": "Public Health, Environmental and Occupational Health",
+  "about": "science and art of preventing disease, prolonging life and promoting health through organized efforts and informed choices of society, organizations, public and private, communities and individuals",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2746": {
+  "name": "Surgery",
+  "about": "medical specialty",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "1105": {
+  "name": "Ecology, Evolution, Behavior and Systematics",
+  "about": "scientific study of the relationships between living organisms",
+  "field": "Agricultural and Biological Sciences",
+  "domain": "Life Sciences"
+ },
+ "1213": {
+  "name": "Visual Arts and Performing Arts",
+  "about": "an expansive category encompassing creative disciplines that engage the senses and express human creativity and imagination",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "1203": {
+  "name": "Language and Linguistics",
+  "about": "structured system of communication",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "2210": {
+  "name": "Mechanical Engineering",
+  "about": "engineering discipline",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "1212": {
+  "name": "Religious studies",
+  "about": "objective study of religion",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "2705": {
+  "name": "Cardiology and Cardiovascular Medicine",
+  "about": "branch of medicine dealing with disorders of the heart as well as parts of the circulatory system",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2505": {
+  "name": "Materials Chemistry",
+  "about": "study of the synthesis, structure, and properties of solid phase materials",
+  "field": "Materials Science",
+  "domain": "Physical Sciences"
+ },
+ "2205": {
+  "name": "Civil and Structural Engineering",
+  "about": "engineering discipline specializing in design, construction and maintenance of the built environment",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "1605": {
+  "name": "Organic Chemistry",
+  "about": "subdiscipline within chemistry involving the scientific study of carbon-based compounds, hydrocarbons, and their derivatives",
+  "field": "Chemistry",
+  "domain": "Physical Sciences"
+ },
+ "1211": {
+  "name": "Philosophy",
+  "about": "study of the truths and principles of being, knowledge, or conduct",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "1702": {
+  "name": "Artificial Intelligence",
+  "about": "field of computer science and engineering practices for intelligence demonstrated by machines and intelligent agents",
+  "field": "Computer Science",
+  "domain": "Physical Sciences"
+ },
+ "2303": {
+  "name": "Ecology",
+  "about": "scientific study of the relationships between living organisms",
+  "field": "Environmental Science",
+  "domain": "Physical Sciences"
+ },
+ "1204": {
+  "name": "Archeology (arts and humanities)",
+  "about": "study of the past via material culture",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "3203": {
+  "name": "Clinical Psychology",
+  "about": "integration of science and clinical knowledge for the purpose of relieving psychologically based dysfunction",
+  "field": "Psychology",
+  "domain": "Social Sciences"
+ },
+ "1408": {
+  "name": "Strategy and Management",
+  "about": "high-level plan to achieve objectives in uncertain conditions",
+  "field": "Business, Management and Accounting",
+  "domain": "Social Sciences"
+ },
+ "2730": {
+  "name": "Oncology",
+  "about": "branch of medicine dealing with cancer",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3316": {
+  "name": "Cultural Studies",
+  "about": "academic field of critical theory and literary criticism",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "1710": {
+  "name": "Information Systems",
+  "about": "academic study of systems with a specific reference to information and the complementary networks of hardware and software that people and organizations use to collect, filter, process, create and also distribute data",
+  "field": "Computer Science",
+  "domain": "Physical Sciences"
+ },
+ "2725": {
+  "name": "Infectious Diseases",
+  "about": "disease caused by infection of pathogenic biological agents in a host organism",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3107": {
+  "name": "Atomic and Molecular Physics, and Optics",
+  "about": "branch of physics",
+  "field": "Physics and Astronomy",
+  "domain": "Physical Sciences"
+ },
+ "1210": {
+  "name": "Music",
+  "about": "art/activity of creating art using sound",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "1109": {
+  "name": "Insect Science",
+  "about": "scientific study of insects",
+  "field": "Agricultural and Biological Sciences",
+  "domain": "Life Sciences"
+ },
+ "2207": {
+  "name": "Control and Systems Engineering",
+  "about": "engineering discipline that applies control theory to design systems with desired behaviors, focusing on the development and implementation of control systems in machinery, processes, and automation",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "1103": {
+  "name": "Animal Science and Zoology",
+  "about": "scientific study of animals",
+  "field": "Agricultural and Biological Sciences",
+  "domain": "Life Sciences"
+ },
+ "2728": {
+  "name": "Clinical Neurology",
+  "about": "medical specialty dealing with disorders of the nervous system",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "1604": {
+  "name": "Inorganic Chemistry",
+  "about": "study of the synthesis and behavior of inorganic and organometallic compounds",
+  "field": "Chemistry",
+  "domain": "Physical Sciences"
+ },
+ "3106": {
+  "name": "Nuclear and High Energy Physics",
+  "about": "physics of elementary particles at high energies",
+  "field": "Physics and Astronomy",
+  "domain": "Physical Sciences"
+ },
+ "3103": {
+  "name": "Astronomy and Astrophysics",
+  "about": "scientific study of celestial objects and phenomena",
+  "field": "Physics and Astronomy",
+  "domain": "Physical Sciences"
+ },
+ "1707": {
+  "name": "Computer Vision and Pattern Recognition",
+  "about": "computerized information extraction from images",
+  "field": "Computer Science",
+  "domain": "Physical Sciences"
+ },
+ "3204": {
+  "name": "Developmental and Educational Psychology",
+  "about": "scientific study of changes that occur in human beings over the course of their lives",
+  "field": "Psychology",
+  "domain": "Social Sciences"
+ },
+ "1406": {
+  "name": "Marketing",
+  "about": "study and process of promoting, distributing, and selling products or services to customers",
+  "field": "Business, Management and Accounting",
+  "domain": "Social Sciences"
+ },
+ "1402": {
+  "name": "Accounting",
+  "about": "measurement, processing and communication of financial information about economic entities",
+  "field": "Business, Management and Accounting",
+  "domain": "Social Sciences"
+ },
+ "1207": {
+  "name": "History and Philosophy of Science",
+  "about": "academic discipline",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "2003": {
+  "name": "Finance",
+  "about": "academic discipline studying businesses, financing, investments and protection of economic value",
+  "field": "Economics, Econometrics and Finance",
+  "domain": "Social Sciences"
+ },
+ "1106": {
+  "name": "Food Science",
+  "about": "applied science devoted to the study of food",
+  "field": "Agricultural and Biological Sciences",
+  "domain": "Life Sciences"
+ },
+ "1705": {
+  "name": "Computer Networks and Communications",
+  "about": "network that allows computers to share resources and communicate with each other",
+  "field": "Computer Science",
+  "domain": "Physical Sciences"
+ },
+ "2740": {
+  "name": "Pulmonary and Respiratory Medicine",
+  "about": "branch of medicine concerned with the diagnosis, treatment, and prevention of diseases affecting the lungs and respiratory system, including asthma, COPD, and pulmonary infections",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "1803": {
+  "name": "Management Science and Operations Research",
+  "about": "study of problem-solving in human organizations",
+  "field": "Decision Sciences",
+  "domain": "Social Sciences"
+ },
+ "2712": {
+  "name": "Endocrinology, Diabetes and Metabolism",
+  "about": "medical specialty focusing on the endocrine system, its diseases, and their treatment, including diabetes management and metabolic disorders affecting hormone balance and body function",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "1311": {
+  "name": "Genetics",
+  "about": "science of genes, heredity, and variation in living organisms",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "1407": {
+  "name": "Organizational Behavior and Human Resource Management",
+  "about": "study of human behavior in organizational settings",
+  "field": "Business, Management and Accounting",
+  "domain": "Social Sciences"
+ },
+ "3305": {
+  "name": "Geography, Planning and Development",
+  "about": "science that studies the terrestrial surface, the societies that inhabit it and the territories, landscapes, places or regions that form it when interacting with each other",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "2202": {
+  "name": "Aerospace Engineering",
+  "about": "branch of engineering",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "1910": {
+  "name": "Oceanography",
+  "about": "branch of Earth science that studies the ocean",
+  "field": "Earth and Planetary Sciences",
+  "domain": "Physical Sciences"
+ },
+ "2805": {
+  "name": "Cognitive Neuroscience",
+  "about": "scientific field concerned with cognition",
+  "field": "Neuroscience",
+  "domain": "Life Sciences"
+ },
+ "2105": {
+  "name": "Renewable Energy, Sustainability and the Environment",
+  "about": "energy collected from renewable resources",
+  "field": "Energy",
+  "domain": "Physical Sciences"
+ },
+ "2312": {
+  "name": "Water Science and Technology",
+  "about": "emphasis of groundwater and surface water in the understanding of water resource systems",
+  "field": "Environmental Science",
+  "domain": "Physical Sciences"
+ },
+ "1902": {
+  "name": "Atmospheric Science",
+  "about": "umbrella term for the study of the atmosphere",
+  "field": "Earth and Planetary Sciences",
+  "domain": "Physical Sciences"
+ },
+ "2302": {
+  "name": "Ecological Modeling",
+  "about": "computational or theoretical approach to ecology",
+  "field": "Environmental Science",
+  "domain": "Physical Sciences"
+ },
+ "2713": {
+  "name": "Epidemiology",
+  "about": "study of the patterns, causes, and effects of health and disease conditions",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3309": {
+  "name": "Library and Information Sciences",
+  "about": "professional training program merging of the two fields library science and information science",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "2720": {
+  "name": "Hematology",
+  "about": "study of blood, the blood-forming organs, and blood diseases",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3314": {
+  "name": "Anthropology",
+  "about": "scientific study of humans, human behavior, and societies",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "2209": {
+  "name": "Industrial and Manufacturing Engineering",
+  "about": "discipline of engineering dealing with various manufacturing sciences and practices including the research, design and development of systems, processes, machines, tools, and equipment",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "3315": {
+  "name": "Communication",
+  "about": "act of conveying intended meaning",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "2403": {
+  "name": "Immunology",
+  "about": "branch of medicine studying the immune system",
+  "field": "Immunology and Microbiology",
+  "domain": "Life Sciences"
+ },
+ "1906": {
+  "name": "Geochemistry and Petrology",
+  "about": "scientific study of the chemical composition of the Earth and other planets, focusing on the processes and conditions that influence the formation, structure, and composition of rocks and minerals",
+  "field": "Earth and Planetary Sciences",
+  "domain": "Physical Sciences"
+ },
+ "2204": {
+  "name": "Biomedical Engineering",
+  "about": "application of engineering principles and design concepts to medicine and biology",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "1111": {
+  "name": "Soil Science",
+  "about": "study of soil as a natural resource on the surface of the earth",
+  "field": "Agricultural and Biological Sciences",
+  "domain": "Life Sciences"
+ },
+ "3600": {
+  "name": "General Health Professions",
+  "about": "type of profession",
+  "field": "Health Professions",
+  "domain": "Health Sciences"
+ },
+ "2306": {
+  "name": "Global and Planetary Change",
+  "about": "planetary-scale changes in the Earth system",
+  "field": "Environmental Science",
+  "domain": "Physical Sciences"
+ },
+ "2211": {
+  "name": "Mechanics of Materials",
+  "about": "behavior of solid objects subject to stresses and strains",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "1107": {
+  "name": "Forestry",
+  "about": "science and craft of creating, managing, using, conserving and repairing forests, woodlands, and associated resources for human and environmental benefits",
+  "field": "Agricultural and Biological Sciences",
+  "domain": "Life Sciences"
+ },
+ "2215": {
+  "name": "Building and Construction",
+  "about": "economic activity that consists of the building or assembling of a building or infrastructure",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "2206": {
+  "name": "Computational Mechanics",
+  "about": "discipline concerned with the use of computational methods to study mechanics",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "2731": {
+  "name": "Ophthalmology",
+  "about": "field of medicine treating eye disorders",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3207": {
+  "name": "Social Psychology",
+  "about": "scientific study of social effects on people's thoughts, feelings, and behaviors",
+  "field": "Psychology",
+  "domain": "Social Sciences"
+ },
+ "2741": {
+  "name": "Radiology, Nuclear Medicine and Imaging",
+  "about": "specialty that uses medical imaging to diagnose and treat diseases seen within the body",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3104": {
+  "name": "Condensed Matter Physics",
+  "about": "branch of physics dealing with a property of matter",
+  "field": "Physics and Astronomy",
+  "domain": "Physical Sciences"
+ },
+ "2504": {
+  "name": "Electronic, Optical and Magnetic Materials",
+  "about": "substance that can occur in different amounts, all with some similar [mixture of some] characteristics, and with which objects can be made",
+  "field": "Materials Science",
+  "domain": "Physical Sciences"
+ },
+ "2308": {
+  "name": "Management, Monitoring, Policy and Law",
+  "about": "system of rules and guidelines, generally backed by governmental authority",
+  "field": "Environmental Science",
+  "domain": "Physical Sciences"
+ },
+ "3318": {
+  "name": "Gender Studies",
+  "about": "interdisciplinary academic field devoted to analysing gender identity and gendered representation",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "2735": {
+  "name": "Pediatrics, Perinatology and Child Health",
+  "about": "field of medicine dealing with the care of children",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2738": {
+  "name": "Psychiatry and Mental health",
+  "about": "branch of medicine devoted to the study, diagnosis, treatment, and prevention of mental disorders",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2000": {
+  "name": "General Economics, Econometrics and Finance",
+  "about": "social science that studies the production, distribution, and consumption of goods and services",
+  "field": "Economics, Econometrics and Finance",
+  "domain": "Social Sciences"
+ },
+ "2604": {
+  "name": "Applied Mathematics",
+  "about": "discipline of mathematics",
+  "field": "Mathematics",
+  "domain": "Physical Sciences"
+ },
+ "2916": {
+  "name": "Nutrition and Dietetics",
+  "about": "field of research",
+  "field": "Nursing",
+  "domain": "Health Sciences"
+ },
+ "2732": {
+  "name": "Orthopedics and Sports Medicine",
+  "about": "branch of medicine dealing with the correction of deformities of bones or muscles",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "1405": {
+  "name": "Management of Technology and Innovation",
+  "about": "set of management disciplines that allows organizations to manage their technological fundamentals to create competitive advantage",
+  "field": "Business, Management and Accounting",
+  "domain": "Social Sciences"
+ },
+ "1205": {
+  "name": "Classics",
+  "about": "study of classical antiquity such as ancient Greece and ancient Rome",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "3310": {
+  "name": "Linguistics and Language",
+  "about": "scientific study of language",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "1602": {
+  "name": "Analytical Chemistry",
+  "about": "study of the separation, identification, and quantification of the chemical components of materials",
+  "field": "Chemistry",
+  "domain": "Physical Sciences"
+ },
+ "1209": {
+  "name": "Museology",
+  "about": "study of museums",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "1908": {
+  "name": "Geophysics",
+  "about": "study of physical processes and phenomena occurring in the earth and in its vicinity",
+  "field": "Earth and Planetary Sciences",
+  "domain": "Physical Sciences"
+ },
+ "1409": {
+  "name": "Tourism, Leisure and Hospitality Management",
+  "about": "study of the hospitality industry.",
+  "field": "Business, Management and Accounting",
+  "domain": "Social Sciences"
+ },
+ "1102": {
+  "name": "Agronomy and Crop Science",
+  "about": "science and technology of producing and using plants for food, fuel, fiber, and reclamation",
+  "field": "Agricultural and Biological Sciences",
+  "domain": "Life Sciences"
+ },
+ "2216": {
+  "name": "Architecture",
+  "about": "both the process and product of planning, designing and construction",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "2715": {
+  "name": "Gastroenterology",
+  "about": "branch of medicine focused on the digestive system and its disorders",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3322": {
+  "name": "Urban Studies",
+  "about": "interdisciplinary field that examines the development and dynamics of cities and urban spaces",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "2737": {
+  "name": "Physiology (medical)",
+  "about": "science regarding function of organisms or living systems",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2804": {
+  "name": "Cellular and Molecular Neuroscience",
+  "about": "branch of neuroscience",
+  "field": "Neuroscience",
+  "domain": "Life Sciences"
+ },
+ "2213": {
+  "name": "Safety, Risk, Reliability and Quality",
+  "about": "state of being secure from harm, injury, danger, or other non-desirable outcomes",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "1703": {
+  "name": "Computational Theory and Mathematics",
+  "about": "area of mathematics",
+  "field": "Computer Science",
+  "domain": "Physical Sciences"
+ },
+ "2307": {
+  "name": "Health, Toxicology and Mutagenesis",
+  "about": "branch of biology, chemistry, and medicine",
+  "field": "Environmental Science",
+  "domain": "Physical Sciences"
+ },
+ "3205": {
+  "name": "Experimental and Cognitive Psychology",
+  "about": "subdiscipline of psychology",
+  "field": "Psychology",
+  "domain": "Social Sciences"
+ },
+ "2507": {
+  "name": "Polymers and Plastics",
+  "about": "substance composed of macromolecules with repeating structural units",
+  "field": "Materials Science",
+  "domain": "Physical Sciences"
+ },
+ "2613": {
+  "name": "Statistics and Probability",
+  "about": "study of the collection, analysis, interpretation, and presentation of data",
+  "field": "Mathematics",
+  "domain": "Physical Sciences"
+ },
+ "1306": {
+  "name": "Cancer Research",
+  "about": "research into cancer to identify causes and develop strategies for prevention, diagnosis, treatment, and cure",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "2305": {
+  "name": "Environmental Engineering",
+  "about": "professional engineering discipline related to environmental science",
+  "field": "Environmental Science",
+  "domain": "Physical Sciences"
+ },
+ "1104": {
+  "name": "Aquatic Science",
+  "about": "multidisciplinary study of freshwater and marine ecosystems",
+  "field": "Agricultural and Biological Sciences",
+  "domain": "Life Sciences"
+ },
+ "2708": {
+  "name": "Dermatology",
+  "about": "field of medicine dealing with the hair, nails, skin, and its diseases",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2608": {
+  "name": "Geometry and Topology",
+  "about": "branch of mathematics at the intersection between geometry and topology",
+  "field": "Mathematics",
+  "domain": "Physical Sciences"
+ },
+ "1904": {
+  "name": "Earth-Surface Processes",
+  "about": "term for the surface of the Earth",
+  "field": "Earth and Planetary Sciences",
+  "domain": "Physical Sciences"
+ },
+ "2310": {
+  "name": "Pollution",
+  "about": "introduction of contaminants into the natural environment that cause adverse change",
+  "field": "Environmental Science",
+  "domain": "Physical Sciences"
+ },
+ "2729": {
+  "name": "Obstetrics and Gynecology",
+  "about": "medical specialty",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2727": {
+  "name": "Nephrology",
+  "about": "medical specialty that concerns itself with the kidneys",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "1712": {
+  "name": "Software",
+  "about": "non-tangible executable component of a computer",
+  "field": "Computer Science",
+  "domain": "Physical Sciences"
+ },
+ "2745": {
+  "name": "Rheumatology",
+  "about": "medical specialty dealing with autoimmune diseases, especially those of joints and connective tissues, including arthritis",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2506": {
+  "name": "Metals and Alloys",
+  "about": "mixture or metallic solid solution composed of two or more elements",
+  "field": "Materials Science",
+  "domain": "Physical Sciences"
+ },
+ "3313": {
+  "name": "Transportation",
+  "about": "human-directed movement of things or people between locations",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "2748": {
+  "name": "Urology",
+  "about": "a medical and surgical specialty that focuses on diagnosing and treating disorders of the urinary tract and male reproductive organs",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "1100": {
+  "name": "General Agricultural and Biological Sciences",
+  "about": "cultivation of plants and animals to provide useful products",
+  "field": "Agricultural and Biological Sciences",
+  "domain": "Life Sciences"
+ },
+ "1911": {
+  "name": "Paleontology",
+  "about": "scientific study of the past of life on Earth through fossils",
+  "field": "Earth and Planetary Sciences",
+  "domain": "Physical Sciences"
+ },
+ "1606": {
+  "name": "Physical and Theoretical Chemistry",
+  "about": "academic field",
+  "field": "Chemistry",
+  "domain": "Physical Sciences"
+ },
+ "1607": {
+  "name": "Spectroscopy",
+  "about": "measurement and interpretation of interactions between matter and electromagnetic radiation of varying frequencies",
+  "field": "Chemistry",
+  "domain": "Physical Sciences"
+ },
+ "1907": {
+  "name": "Geology",
+  "about": "study of the composition, structure, physical properties, and history of Earth's components, and the processes by which they are shaped",
+  "field": "Earth and Planetary Sciences",
+  "domain": "Physical Sciences"
+ },
+ "2707": {
+  "name": "Complementary and alternative medicine",
+  "about": "form of non-scientific healing",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3500": {
+  "name": "General Dentistry",
+  "about": "branch of medicine dealing with oral health and teeth",
+  "field": "Dentistry",
+  "domain": "Health Sciences"
+ },
+ "2721": {
+  "name": "Hepatology",
+  "about": "medical specialty",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2405": {
+  "name": "Parasitology",
+  "about": "branch of biology that studies parasites, their hosts, and the relationship between them",
+  "field": "Immunology and Microbiology",
+  "domain": "Life Sciences"
+ },
+ "2309": {
+  "name": "Nature and Landscape Conservation",
+  "about": "conservation of nature",
+  "field": "Environmental Science",
+  "domain": "Physical Sciences"
+ },
+ "3306": {
+  "name": "Health",
+  "about": "desirable level of functional or metabolic efficiency of a living being",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "2736": {
+  "name": "Pharmacology (medical)",
+  "about": "branch of biology concerning drugs",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "1912": {
+  "name": "Space and Planetary Science",
+  "about": "science of astronomical objects apparently in orbit around one or more stellar objects within a few light years",
+  "field": "Earth and Planetary Sciences",
+  "domain": "Physical Sciences"
+ },
+ "3317": {
+  "name": "Demography",
+  "about": "science that deals with populations and their structures statistically and theoretically",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "1307": {
+  "name": "Cell Biology",
+  "about": "scientific discipline that studies cells",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "2743": {
+  "name": "Reproductive Medicine",
+  "about": "medicine dealing with prevention, diagnosis and management of reproductive problems",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2103": {
+  "name": "Fuel Technology",
+  "about": "technology used in the extraction, processing and consumption of fuel resources",
+  "field": "Energy",
+  "domain": "Physical Sciences"
+ },
+ "2502": {
+  "name": "Biomaterials",
+  "about": "any substance that has been engineered to interact with biological systems for a medical purpose",
+  "field": "Materials Science",
+  "domain": "Physical Sciences"
+ },
+ "1404": {
+  "name": "Management Information Systems",
+  "about": "information system used for decision-making",
+  "field": "Business, Management and Accounting",
+  "domain": "Social Sciences"
+ },
+ "2610": {
+  "name": "Mathematical Physics",
+  "about": "use of mathematics to solve physics problems",
+  "field": "Mathematics",
+  "domain": "Physical Sciences"
+ },
+ "3108": {
+  "name": "Radiation",
+  "about": "waves or particles propagating through space or through a medium, carrying energy",
+  "field": "Physics and Astronomy",
+  "domain": "Physical Sciences"
+ },
+ "3302": {
+  "name": "Archeology",
+  "about": "study of the past via material culture",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "2703": {
+  "name": "Anesthesiology and Pain Medicine",
+  "about": "medical specialty concerned with anesthesia and perioperative care",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2203": {
+  "name": "Automotive Engineering",
+  "about": "discipline of engineering",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "1708": {
+  "name": "Hardware and Architecture",
+  "about": "physical components of a computer",
+  "field": "Computer Science",
+  "domain": "Physical Sciences"
+ },
+ "1507": {
+  "name": "Fluid Flow and Transfer Processes",
+  "about": "movement of fluid matter",
+  "field": "Chemical Engineering",
+  "domain": "Physical Sciences"
+ },
+ "2404": {
+  "name": "Microbiology",
+  "about": "study of microscopic organisms",
+  "field": "Immunology and Microbiology",
+  "domain": "Life Sciences"
+ },
+ "3109": {
+  "name": "Statistical and Nonlinear Physics",
+  "about": "branch of physics",
+  "field": "Physics and Astronomy",
+  "domain": "Physical Sciences"
+ },
+ "3504": {
+  "name": "Oral Surgery",
+  "about": "medical specialty",
+  "field": "Dentistry",
+  "domain": "Health Sciences"
+ },
+ "3612": {
+  "name": "Physical Therapy, Sports Therapy and Rehabilitation",
+  "about": "health profession that aims to address the illnesses or injuries that limit a person's abilities to function in everyday lives",
+  "field": "Health Professions",
+  "domain": "Health Sciences"
+ },
+ "3303": {
+  "name": "Development",
+  "about": "multidisciplinary branch of social science which addresses issues of concern to developing countries",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "2311": {
+  "name": "Waste Management and Disposal",
+  "about": "activities and actions required to manage waste from its inception to its final disposal",
+  "field": "Environmental Science",
+  "domain": "Physical Sciences"
+ },
+ "1711": {
+  "name": "Signal Processing",
+  "about": "models and analyzes data representations of physical events",
+  "field": "Computer Science",
+  "domain": "Physical Sciences"
+ },
+ "3105": {
+  "name": "Instrumentation",
+  "about": "measuring instruments which monitor and control a process",
+  "field": "Physics and Astronomy",
+  "domain": "Physical Sciences"
+ },
+ "2734": {
+  "name": "Pathology and Forensic Medicine",
+  "about": "study and diagnosis of disease",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3321": {
+  "name": "Public Administration",
+  "about": "generic term for the administrations that perform tasks of the state, including bodies governed by public law",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "1410": {
+  "name": "Industrial relations",
+  "about": "study of the relationship between employers, employees and others",
+  "field": "Business, Management and Accounting",
+  "domain": "Social Sciences"
+ },
+ "1704": {
+  "name": "Computer Graphics and Computer-Aided Design",
+  "about": "sub-field of computer science",
+  "field": "Computer Science",
+  "domain": "Physical Sciences"
+ },
+ "2508": {
+  "name": "Surfaces, Coatings and Films",
+  "about": "any adherent layer that covers a surface",
+  "field": "Materials Science",
+  "domain": "Physical Sciences"
+ },
+ "2706": {
+  "name": "Critical Care and Intensive Care Medicine",
+  "about": "medical care subspecialty, treating critically ill",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3202": {
+  "name": "Applied Psychology",
+  "about": "application of psychological theories or findings",
+  "field": "Psychology",
+  "domain": "Social Sciences"
+ },
+ "2711": {
+  "name": "Emergency Medicine",
+  "about": "medical specialty concerned with care for patients who require immediate medical attention",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2724": {
+  "name": "Internal Medicine",
+  "about": "medical specialty dealing with the prevention, diagnosis, and treatment of  diseases of internal organs",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2304": {
+  "name": "Environmental Chemistry",
+  "about": "scientific study of the chemical and biochemical phenomena that occur in natural places",
+  "field": "Environmental Science",
+  "domain": "Physical Sciences"
+ },
+ "3004": {
+  "name": "Pharmacology",
+  "about": "branch of biology concerning drugs",
+  "field": "Pharmacology, Toxicology and Pharmaceutics",
+  "domain": "Life Sciences"
+ },
+ "2402": {
+  "name": "Applied Microbiology and Biotechnology",
+  "about": "study of microscopic organisms",
+  "field": "Immunology and Microbiology",
+  "domain": "Life Sciences"
+ },
+ "1709": {
+  "name": "Human-Computer Interaction",
+  "about": "academic discipline",
+  "field": "Computer Science",
+  "domain": "Physical Sciences"
+ },
+ "3005": {
+  "name": "Toxicology",
+  "about": "scientific study of the harmful effects that chemicals, substances, or situations can have on living organisms and the environment",
+  "field": "Pharmacology, Toxicology and Pharmaceutics",
+  "domain": "Life Sciences"
+ },
+ "2733": {
+  "name": "Otorhinolaryngology",
+  "about": "surgical subspeciality concerned with ear, nose, and throat conditions",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2922": {
+  "name": "Research and Theory",
+  "about": "systematic study undertaken to increase knowledge",
+  "field": "Nursing",
+  "domain": "Health Sciences"
+ },
+ "2212": {
+  "name": "Ocean Engineering",
+  "about": "engineering of devices within the ocean environment",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "2808": {
+  "name": "Neurology",
+  "about": "medical specialty dealing with disorders of the nervous system",
+  "field": "Neuroscience",
+  "domain": "Life Sciences"
+ },
+ "2602": {
+  "name": "Algebra and Number Theory",
+  "about": "part of mathematics in which letters and other symbols are used to represent numbers and quantities in formulae and equation",
+  "field": "Mathematics",
+  "domain": "Physical Sciences"
+ },
+ "2717": {
+  "name": "Geriatrics and Gerontology",
+  "about": "specialty that focuses on health care of elderly people",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "1303": {
+  "name": "Biochemistry",
+  "about": "study of chemical processes in living organisms",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "3605": {
+  "name": "Health Information Management",
+  "about": "academic discipline",
+  "field": "Health Professions",
+  "domain": "Health Sciences"
+ },
+ "1706": {
+  "name": "Computer Science Applications",
+  "about": "study of computation",
+  "field": "Computer Science",
+  "domain": "Physical Sciences"
+ },
+ "2607": {
+  "name": "Discrete Mathematics and Combinatorics",
+  "about": "study of discrete mathematical structures",
+  "field": "Mathematics",
+  "domain": "Physical Sciences"
+ },
+ "1802": {
+  "name": "Information Systems and Management",
+  "about": "organisational activity concerning information lifecycle",
+  "field": "Decision Sciences",
+  "domain": "Social Sciences"
+ },
+ "2503": {
+  "name": "Ceramics and Composites",
+  "about": "inorganic, nonmetallic solid prepared by the action of heat",
+  "field": "Materials Science",
+  "domain": "Physical Sciences"
+ },
+ "3404": {
+  "name": "Small Animals",
+  "about": "kingdom of multicellular eukaryotic organisms",
+  "field": "Veterinary",
+  "domain": "Health Sciences"
+ },
+ "1206": {
+  "name": "Conservation",
+  "about": "practice of protecting the natural environment by individuals, organizations and governments",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "3311": {
+  "name": "Safety Research",
+  "about": "research discipline",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "2406": {
+  "name": "Virology",
+  "about": "study of viruses",
+  "field": "Immunology and Microbiology",
+  "domain": "Life Sciences"
+ },
+ "2611": {
+  "name": "Modeling and Simulation",
+  "about": "use of models – physical, mathematical, or otherwise logical representation of a system, entity, phenomenon, or process – as a basis for simulations – methods for implementing a model (either statically or) over time",
+  "field": "Mathematics",
+  "domain": "Physical Sciences"
+ },
+ "2726": {
+  "name": "Microbiology (medical)",
+  "about": "study of microscopic organisms",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3003": {
+  "name": "Pharmaceutical Science",
+  "about": "area of study concerned with drugs at every stage, from design to disposition",
+  "field": "Pharmacology, Toxicology and Pharmaceutics",
+  "domain": "Life Sciences"
+ },
+ "1200": {
+  "name": "General Arts and Humanities",
+  "about": "study of the products of human culture such as art, historical artifacts etc",
+  "field": "Arts and Humanities",
+  "domain": "Social Sciences"
+ },
+ "1304": {
+  "name": "Biophysics",
+  "about": "study of biological systems using methods from the physical sciences",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "3307": {
+  "name": "Human Factors and Ergonomics",
+  "about": "study of designing equipment and devices that fit the human body and its cognitive abilities",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "1305": {
+  "name": "Biotechnology",
+  "about": "use of living systems and organisms to develop or make useful products",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "2807": {
+  "name": "Endocrine and Autonomic Systems",
+  "about": "medical specialty",
+  "field": "Neuroscience",
+  "domain": "Life Sciences"
+ },
+ "3616": {
+  "name": "Speech and Hearing",
+  "about": "interdisciplinary field focused on the study of speech, language, and hearing processes and disorders, encompassing assessment, diagnosis, and treatment of communication and auditory impairments",
+  "field": "Health Professions",
+  "domain": "Health Sciences"
+ },
+ "2723": {
+  "name": "Immunology and Allergy",
+  "about": "branch of medicine studying the immune system",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "1315": {
+  "name": "Structural Biology",
+  "about": "study of molecular structures in biology",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "3300": {
+  "name": "General Social Sciences",
+  "about": "academic disciplines concerned with society and the relationships between individuals in society",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "3506": {
+  "name": "Periodontics",
+  "about": "field of dentistry",
+  "field": "Dentistry",
+  "domain": "Health Sciences"
+ },
+ "2104": {
+  "name": "Nuclear Energy and Engineering",
+  "about": "power generated from nuclear reactions",
+  "field": "Energy",
+  "domain": "Physical Sciences"
+ },
+ "1506": {
+  "name": "Filtration and Separation",
+  "about": "separating components suspended in a fluid based on granularity properties relying on a filter device",
+  "field": "Chemical Engineering",
+  "domain": "Physical Sciences"
+ },
+ "3102": {
+  "name": "Acoustics and Ultrasonics",
+  "about": "science that deals with the study of all mechanical waves in gases, liquids, and solids including vibration, sound, ultrasound and infrasound",
+  "field": "Physics and Astronomy",
+  "domain": "Physical Sciences"
+ },
+ "2716": {
+  "name": "Genetics (clinical)",
+  "about": "science of genes, heredity, and variation in living organisms",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "1503": {
+  "name": "Catalysis",
+  "about": "process of increasing the rate of a chemical reaction",
+  "field": "Chemical Engineering",
+  "domain": "Physical Sciences"
+ },
+ "2809": {
+  "name": "Sensory Systems",
+  "about": "ability to interpret the surrounding environment using light in the visible spectrum",
+  "field": "Neuroscience",
+  "domain": "Life Sciences"
+ },
+ "2702": {
+  "name": "Anatomy",
+  "about": "study of the structure and parts of organisms",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3607": {
+  "name": "Medical Laboratory Technology",
+  "about": "equipment and software used in medical laboratories",
+  "field": "Health Professions",
+  "domain": "Health Sciences"
+ },
+ "2102": {
+  "name": "Energy Engineering and Power Technology",
+  "about": "broad field of engineering dealing with energy",
+  "field": "Energy",
+  "domain": "Physical Sciences"
+ },
+ "2742": {
+  "name": "Rehabilitation",
+  "about": "process to return a person to their formerly existing mental and health condition",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3002": {
+  "name": "Drug Discovery",
+  "about": "the process by which new candidate medications are discovered",
+  "field": "Pharmacology, Toxicology and Pharmaceutics",
+  "domain": "Life Sciences"
+ },
+ "3319": {
+  "name": "Life-span and Life-course Studies",
+  "about": "duration of life for an organism",
+  "field": "Social Sciences",
+  "domain": "Social Sciences"
+ },
+ "3505": {
+  "name": "Orthodontics",
+  "about": "specialty of dentistry that deals with the diagnosis, prevention, and correction of malpositioned teeth and jaws, and misaligned bite patterns",
+  "field": "Dentistry",
+  "domain": "Health Sciences"
+ },
+ "1403": {
+  "name": "Business and International Management",
+  "about": "administration of a profit-oriented enterprise",
+  "field": "Business, Management and Accounting",
+  "domain": "Social Sciences"
+ },
+ "2704": {
+  "name": "Biochemistry (medical)",
+  "about": "study of chemical processes in living organisms",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2612": {
+  "name": "Numerical Analysis",
+  "about": "study of algorithms that use numerical approximation for the problems of mathematical analysis",
+  "field": "Mathematics",
+  "domain": "Physical Sciences"
+ },
+ "3611": {
+  "name": "Pharmacy",
+  "about": "science that studies the chemical, pharmacological and pharmaceutical properties of drugs",
+  "field": "Health Professions",
+  "domain": "Health Sciences"
+ },
+ "2214": {
+  "name": "Media Technology",
+  "about": "field of study and practice that explores the development, application, and impact of digital and media technologies in communication, entertainment, and information dissemination",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "2714": {
+  "name": "Family Practice",
+  "about": "medical specialty",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "2718": {
+  "name": "Health Informatics",
+  "about": "discipline at the intersection of information science, computer science, and health care",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "3609": {
+  "name": "Occupational Therapy",
+  "about": "therapy to increase skills related to work or independent living",
+  "field": "Health Professions",
+  "domain": "Health Sciences"
+ },
+ "2910": {
+  "name": "Issues, ethics and legal aspects",
+  "about": "branch of philosophy that systematizes, defends, and recommends concepts of right and wrong conduct",
+  "field": "Nursing",
+  "domain": "Health Sciences"
+ },
+ "1800": {
+  "name": "General Decision Sciences",
+  "about": "branch of applied probability theory",
+  "field": "Decision Sciences",
+  "domain": "Social Sciences"
+ },
+ "2500": {
+  "name": "General Materials Science",
+  "about": "research, discovery and design of physical materials (especially solids)",
+  "field": "Materials Science",
+  "domain": "Physical Sciences"
+ },
+ "1508": {
+  "name": "Process Chemistry and Technology",
+  "about": "arm of pharmaceutical chemistry concerned with the development and optimization of a synthetic scheme and pilot plant procedure to manufacture compounds for the drug development phase",
+  "field": "Chemical Engineering",
+  "domain": "Physical Sciences"
+ },
+ "1804": {
+  "name": "Statistics, Probability and Uncertainty",
+  "about": "study of the collection, analysis, interpretation, and presentation of data",
+  "field": "Decision Sciences",
+  "domain": "Social Sciences"
+ },
+ "1603": {
+  "name": "Electrochemistry",
+  "about": "branch of chemistry",
+  "field": "Chemistry",
+  "domain": "Physical Sciences"
+ },
+ "2747": {
+  "name": "Transplantation",
+  "about": "moving of an organ or tissue from one body or body region to another",
+  "field": "Medicine",
+  "domain": "Health Sciences"
+ },
+ "1310": {
+  "name": "Endocrinology",
+  "about": "medical specialty",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "1308": {
+  "name": "Clinical Biochemistry",
+  "about": "study of chemical processes in living organisms",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "1314": {
+  "name": "Physiology",
+  "about": "science regarding function of organisms or living systems",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "2100": {
+  "name": "General Energy",
+  "about": "study of energy in physical systems, its sources, technology, management, and impacts",
+  "field": "Energy",
+  "domain": "Physical Sciences"
+ },
+ "3402": {
+  "name": "Equine",
+  "about": "domesticated four-footed mammal from the equine family",
+  "field": "Veterinary",
+  "domain": "Health Sciences"
+ },
+ "3200": {
+  "name": "General Psychology",
+  "about": "branch of psychology that studies the mental functions, behaviors, and processes of individuals, exploring concepts such as perception, cognition, emotion, and motivation",
+  "field": "Psychology",
+  "domain": "Social Sciences"
+ },
+ "2806": {
+  "name": "Developmental Neuroscience",
+  "about": "scientific study of the nervous system",
+  "field": "Neuroscience",
+  "domain": "Life Sciences"
+ },
+ "2614": {
+  "name": "Theoretical Computer Science",
+  "about": "subfield of computer science and mathematics",
+  "field": "Mathematics",
+  "domain": "Physical Sciences"
+ },
+ "3604": {
+  "name": "Emergency Medical Services",
+  "about": "type of emergency service dedicated to providing out-of-hospital acute medical care and transport to definitive care",
+  "field": "Health Professions",
+  "domain": "Health Sciences"
+ },
+ "2802": {
+  "name": "Behavioral Neuroscience",
+  "about": "field of scientific study",
+  "field": "Neuroscience",
+  "domain": "Life Sciences"
+ },
+ "2911": {
+  "name": "Leadership and Management",
+  "about": "ability or activity of an individual or organization to guide other individuals, teams, or entire organizations",
+  "field": "Nursing",
+  "domain": "Health Sciences"
+ },
+ "1108": {
+  "name": "Horticulture",
+  "about": "agriculture of plants",
+  "field": "Agricultural and Biological Sciences",
+  "domain": "Life Sciences"
+ },
+ "1302": {
+  "name": "Aging",
+  "about": "biological processes in a human body coupled to increasing age",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "1504": {
+  "name": "Chemical Health and Safety",
+  "about": "prevention of occupational hazards",
+  "field": "Chemical Engineering",
+  "domain": "Physical Sciences"
+ },
+ "3603": {
+  "name": "Complementary and Manual Therapy",
+  "about": "therapeutic practice not currently considered an integral part of conventional allopathic medical practice",
+  "field": "Health Professions",
+  "domain": "Health Sciences"
+ },
+ "3206": {
+  "name": "Neuropsychology and Physiological Psychology",
+  "about": "study of the brain related to specific psychological processes and behaviors",
+  "field": "Psychology",
+  "domain": "Social Sciences"
+ },
+ "1309": {
+  "name": "Developmental Biology",
+  "about": "explores the processes by which individual organisms grow and develop (ontogeny)",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "2803": {
+  "name": "Biological Psychiatry",
+  "about": "approach to psychiatry that aims to understand mental disorder in terms of the biological function of the nervous system",
+  "field": "Neuroscience",
+  "domain": "Life Sciences"
+ },
+ "1313": {
+  "name": "Molecular Medicine",
+  "about": "medical specialty and academic discipline",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "domain": "Life Sciences"
+ },
+ "2200": {
+  "name": "General Engineering",
+  "about": "applied science",
+  "field": "Engineering",
+  "domain": "Physical Sciences"
+ },
+ "2605": {
+  "name": "Computational Mathematics",
+  "about": "area of mathematics",
+  "field": "Mathematics",
+  "domain": "Physical Sciences"
+ },
+ "3608": {
+  "name": "Medical Terminology",
+  "about": "language used in the field of medicine to precisely describe the human body including its components, processes, conditions affecting it, and procedures performed upon it",
+  "field": "Health Professions",
+  "domain": "Health Sciences"
+ },
+ "1502": {
+  "name": "Bioengineering",
+  "about": "application of biology and engineering to create useful products",
+  "field": "Chemical Engineering",
+  "domain": "Physical Sciences"
+ },
+ "3614": {
+  "name": "Radiological and Ultrasound Technology",
+  "about": "specialty that uses medical imaging to diagnose and treat diseases seen within the body",
+  "field": "Health Professions",
+  "domain": "Health Sciences"
+ }
+}
