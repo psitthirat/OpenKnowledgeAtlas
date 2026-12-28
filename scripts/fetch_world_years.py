@@ -1,7 +1,7 @@
 """Articles per year in the largest languages of the index: count queries only.
 
 Shows where the index itself stops holding a language, which the eleven-year totals hide.
-One query per language. Writes data/world/by_year.json. The key is read from .env and never printed.
+One query per language, and one for how many articles sit in a journal at all (only those can be on a list). Writes data/world/by_year.json. The key is read from .env and never printed.
 
 Usage: python3 scripts/fetch_world_years.py
 """
@@ -22,7 +22,8 @@ def years(code):
 if __name__ == "__main__":
     with ThreadPoolExecutor(4) as pool:
         rows = dict(zip(LANGS, pool.map(years, LANGS)))
-    out = {"date": datetime.date.today().isoformat(), "first": FIRST, "last": LAST, "articles": rows}
+    held = get("works", filter="type:article,publication_year:2015-2025,primary_location.source.type:journal", per__page=1, select="id")["meta"]["count"]
+    out = {"date": datetime.date.today().isoformat(), "first": FIRST, "last": LAST, "articles": rows, "in_journals": held}
     (ROOT / "data" / "world" / "by_year.json").write_text(json.dumps(out, separators=(",", ":")))
     for k, v in rows.items():
         print(k, v)

@@ -20,7 +20,7 @@
 <link rel="preload" href="../../shared/fonts/Prompt-Regular-th.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../../shared/fonts/Prompt-SemiBold-th.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../../shared/style.css?v=46">
-<link rel="stylesheet" href="../world.css?v=15">
+<link rel="stylesheet" href="../world.css?v=22">
 </head>
 <body class="is-hub is-world">
   <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
@@ -47,18 +47,19 @@
       <div>
         <p class="on-phone"><span class="proto">ต้นแบบ ยังไม่เผยแพร่</span> <a class="lang" href="../" hreflang="en" lang="en">English</a></p>
         <h1>ใครตัดสินว่าอะไรนับเป็นความรู้</h1>
-        <p class="lede">หลายครั้งคำตอบคือรายชื่อวารสาร วารสารหลักที่ Leiden ใช้จัดอันดับมหาวิทยาลัยนับบทความของอินโดนีเซียแค่ <b id="t-core">6%</b> ในขณะที่รายชื่อของอินโดนีเซียเองนับ <b id="t-sinta">59%</b> หน้านี้จึงชวนดูว่าแต่ละรายชื่อนับงานของใคร จาก <b id="t-total">61.8 ล้าน</b>บทความใน OpenAlex ปี 2015–2025</p>
+        <p class="lede">การจัดอันดับมหาวิทยาลัยและหน่วยงานระดับชาติมักเริ่มจากรายชื่อวารสาร วารสารหลักของ Leiden Ranking ซึ่งทำในเนเธอร์แลนด์ นับบทความของอินโดนีเซีย <b id="t-core">6%</b> แต่รายชื่อของอินโดนีเซียเองนับ <b id="t-sinta">59%</b> หน้านี้จึงชวนดูว่ารายชื่อแต่ละชุดนับงานของใคร จากบทความ <b id="t-total">61.8 ล้าน</b> ชิ้นใน OpenAlex ปี 2015–2025</p>
       </div>
       <form class="w-search" id="search-form" role="search">
         <label for="search">ค้นหาประเทศหรือสาขา</label>
         <div class="w-search-row"><input id="search" type="search" list="search-list" autocomplete="off" placeholder="ไทย กฎหมาย พยาบาล"><button type="submit">เปิด</button></div>
         <datalist id="search-list"></datalist>
         <p class="w-search-msg" id="search-msg" role="status"></p>
+        <ul class="w-hits" id="search-hits"></ul>
       </form>
     </div>
 
     <section class="w-map" aria-labelledby="h-map">
-      <h2 class="vh" id="h-map">แต่ละรายชื่อนับเท่าไร แยกตามประเทศ</h2>
+      <h2 class="vh" id="h-map">รายชื่อแต่ละชุดนับเท่าไร แยกตามประเทศ</h2>
       <fieldset class="judges panel" id="judges"><legend>เลือกรายชื่อวารสาร</legend><p id="judge-what" class="on-phone"></p></fieldset>
       <figure class="panel w-stage">
         <p class="w-says" id="says" role="status"></p>
@@ -71,29 +72,17 @@
     </section>
     <details class="w-table" id="country-table"><summary>ดูทุกประเทศเป็นตาราง</summary><div class="w-scroll"></div></details>
 
+    <p class="w-jump"><a href="#missing">อะไรหายไปจากแผนที่นี้บ้าง</a></p>
+
     <section class="section" aria-labelledby="h-lists">
       <div class="sec-head"><h2 id="h-lists">สิบเอ็ดปีเดียวกัน นับได้เจ็ดแบบ</h2>
         <p id="lists-say"></p></div>
       <div class="panel w-lists" id="lists"></div>
     </section>
 
-    <section class="section" id="subjects" aria-labelledby="h-subjects">
-      <div class="sec-head"><h2 id="h-subjects">ครบทั้ง 250 สาขา</h2>
-        <p>แถบเต็มคือบทความทั้งหมดของสาขานั้น เมื่อเลือกรายชื่อ แถบจะหดเหลือเท่าที่รายชื่อนั้นนับ ตัวเลขเหล่านี้เครื่องนับให้อัตโนมัติ และยังไม่มีผู้เชี่ยวชาญตรวจ</p></div>
-      <div class="w-tools">
-        <label class="w-field"><span>นับตาม</span><select id="sub-list"></select></label>
-        <label class="w-field"><span>เรียงตาม</span><select id="sub-sort"><option value="field">กลุ่มสาขา</option><option value="no">ไม่มีข้อมูลประเทศมากที่สุด</option><option value="kept">รายชื่อที่เลือกนับน้อยที่สุด</option></select></label>
-        <label class="w-field"><span>กรองด้วยชื่อ</span><input id="sub-filter" type="search" autocomplete="off"></label>
-      </div>
-      <div class="legend" id="legend-2"></div>
-      <p class="fig-note" id="index-key" role="status"></p>
-      <div id="index"></div>
-      <p class="fig-note" id="index-empty" hidden>ไม่พบสาขาชื่อนี้</p>
-    </section>
-
-    <section class="section" aria-labelledby="h-missing">
+    <section class="section" id="missing" aria-labelledby="h-missing">
       <div class="sec-head"><h2 id="h-missing">สิ่งที่แผนที่นี้แสดงไม่ได้</h2>
-        <p>นี่คือแผนที่ของฐานข้อมูลหนึ่งแห่ง ไม่ใช่ความรู้ทั้งโลก สิ่งที่ขาดหายไปมีสามแบบ แบบแรกนับได้ แบบที่สองเห็นเพียงร่องรอยที่หายไปจากบันทึก ส่วนแบบที่สามเราไม่มีสิทธิ์ไปนับ</p></div>
+        <p>นี่คือแผนที่ของบทความในฐานข้อมูลหนึ่งแห่ง ไม่ใช่ความรู้ทั้งโลก และไม่ได้นับหนังสือ วิทยานิพนธ์ รายงาน หรือบทความประชุมวิชาการ สิ่งที่ขาดหายไปมีสามแบบ แบบแรกนับได้ แบบที่สองเห็นได้เพียงช่องว่างที่ทิ้งไว้ในบันทึก ส่วนแบบที่สามเราไม่มีสิทธิ์ไปนับ</p></div>
       <div class="w-missing">
         <article class="panel w-miss is-hatched"><h3><i class="mk" aria-hidden="true"></i>อยู่ในฐานข้อมูล แต่ไม่รู้ว่ามาจากประเทศไหน</h3>
           <p id="miss-1"></p>
@@ -101,15 +90,30 @@
         <article class="panel w-miss is-dashed"><h3><i class="mk" aria-hidden="true"></i>ตีพิมพ์แล้ว แต่ไม่อยู่ในฐานข้อมูล</h3>
           <p id="miss-2"></p>
           <div id="year-chart"></div>
-          <p>มีผู้วัดส่วนที่ขาดนี้ไว้แล้วบางส่วน งานศึกษาปี 2025 พบว่าบทความจาก CNKI ซึ่งเป็นฐานข้อมูลแห่งชาติของจีน <a href="https://arxiv.org/abs/2507.19302" target="_blank" rel="noopener">แทบหายไปจาก OpenAlex ตั้งแต่ปี 2016</a> อีกงานหนึ่งตรวจวารสาร 47,625 ชื่อที่ใช้ระบบวารสารแบบไม่เสียค่าใช้จ่าย (Open Journal Systems) พบว่า <a href="https://doi.org/10.1162/qss.a.17" target="_blank" rel="noopener">29% ไม่มีบทความอยู่ใน OpenAlex เลย</a></p></article>
-        <article class="panel w-miss is-closed"><h3><i class="mk" aria-hidden="true"></i>ไม่ใช่ของเราที่จะทำแผนที่</h3>
-          <p>ความรู้ที่บอกเล่ากันปากต่อปาก อยู่ในการปฏิบัติ หรือชุมชนดูแลตามวิถีของตนเอง แผนที่นี้ไม่เก็บและไม่นับความรู้เหล่านี้</p></article>
+          <p>งานฉบับก่อนตีพิมพ์ (preprint) ปี 2025 ศึกษา CNKI ซึ่งเป็นฐานข้อมูลบรรณานุกรมที่ใหญ่ที่สุดของจีน และพบว่า OpenAlex <a href="https://arxiv.org/abs/2507.19302" target="_blank" rel="noopener">แทบไม่มีบทความจาก CNKI ที่ตีพิมพ์ตั้งแต่ปี 2016 เป็นต้นมา</a> ผู้ศึกษาเสนอว่าอาจเป็นเพราะ CNKI จำกัดการเข้าถึงจากต่างประเทศ อีกงานหนึ่งตรวจวารสารที่ยังออกอยู่ 47,625 ชื่อซึ่งใช้ Open Journal Systems ระบบจัดทำวารสารที่ใช้ได้ฟรี พบว่า <a href="https://doi.org/10.1162/qss.a.17" target="_blank" rel="noopener">71% มีบทความอยู่ใน OpenAlex อย่างน้อยหนึ่งชิ้น</a> จึงเหลือ 29% ที่ไม่มีเลย ทั้งสองงานใช้ฐานข้อมูลรุ่นก่อนหน้านี้</p></article>
+        <article class="panel w-miss is-closed"><h3>ความรู้ที่เราไม่มีสิทธิ์นำมาทำแผนที่</h3>
+          <p>ความรู้บางอย่างเล่าต่อกันปากต่อปาก บางอย่างอยู่ในการลงมือทำ และบางอย่างชุมชนดูแลตามวิถีของตนเอง แผนที่นี้ไม่เก็บและไม่นับความรู้เหล่านี้ แต่บทความที่คนอื่นเขียนถึงความรู้เหล่านี้ยังถูกนับเหมือนบทความอื่น</p></article>
       </div>
+    </section>
+
+    <section class="section" id="subjects" aria-labelledby="h-subjects">
+      <div class="sec-head"><h2 id="h-subjects">ครบทั้ง 250 สาขา</h2>
+        <p>แถบเต็มคือบทความทั้งหมดของสาขานั้น เมื่อเลือกรายชื่อ แถบจะหดเหลือเท่าที่รายชื่อนั้นนับ ตัวเลขเหล่านี้เครื่องนับให้อัตโนมัติ และยังไม่มีผู้⁠เชี่ยวชาญตรวจ</p></div>
+      <div class="w-tools">
+        <label class="w-field"><span>นับตาม</span><select id="sub-list"></select></label>
+        <label class="w-field"><span>เรียงตาม</span><select id="sub-sort"><option value="field">กลุ่มสาขา</option><option value="no">ไม่มีข้อมูลประเทศมากที่สุด</option><option value="kept">ถูกนับน้อยที่สุดในรายชื่อที่เลือก</option></select></label>
+        <label class="w-field"><span>กรองด้วยชื่อ</span><input id="sub-filter" type="search" autocomplete="off"></label>
+      </div>
+      <div class="legend" id="legend-2"></div>
+      <p class="fig-note" id="index-key" role="status"></p>
+      <button type="button" class="w-all" id="sub-all" hidden>แสดงครบ 250 สาขา</button>
+      <div id="index"></div>
+      <p class="fig-note" id="index-empty" hidden>ไม่พบสาขาชื่อนี้</p>
     </section>
 
     <section class="section" aria-labelledby="h-deep">
       <div class="sec-head"><h2 id="h-deep">เจาะลึกวารสารชั้นนำรายสาขา</h2>
-        <p>งานก่อนหน้านี้ห้าสาขาตามดูว่าใครเขียนร่วมกับใคร ใครเป็นผู้นำบทความ และใครเขียนเรื่องของใคร ทั้งห้างานดูเฉพาะวารสารชั้นนำ จึงเห็นเฉพาะคนที่ได้เข้าไปแล้ว (หน้าเหล่านี้เป็นภาษาอังกฤษ)</p></div>
+        <p>งานก่อนหน้านี้ศึกษาห้าสาขา โดยดูว่าใครเขียนร่วมกับใคร ใครเป็นผู้นำบทความ และใครเขียนเรื่องของใคร ทั้งห้างานดูเฉพาะวารสารชั้นนำ จึงเห็นเฉพาะคนที่ได้เข้าไปแล้ว (หน้าเหล่านี้เป็นภาษาอังกฤษ)</p></div>
       <ul class="w-deep">
         <li><a href="../../meded/" style="--fc:var(--field-meded)"><span class="dd-name">การศึกษาสำหรับวิชาชีพสุขภาพ</span><span class="dd-n">5 วารสาร</span></a></li>
         <li><a href="../../econ/" style="--fc:var(--field-econ)"><span class="dd-name">เศรษฐศาสตร์และธุรกิจ</span><span class="dd-n">20 วารสาร</span></a></li>
@@ -123,9 +127,12 @@
       <div class="sec-head"><h2 id="h-how">นับอย่างไร</h2>
         <div class="w-how">
           <p id="how-source"></p>
-          <p><b>สาขา</b> OpenAlex แบ่งงานเป็น 252 สาขาย่อยตามแบบของ Scopus ซึ่งเป็นฐานข้อมูลเชิงพาณิชย์ และให้แบบจำลองภาษาเป็นผู้จัดบทความเข้าสาขา มีสองสาขาย่อยที่ไม่มีบทความเลย หมวดหมู่เหล่านี้เองจึงเป็นส่วนหนึ่งของปัญหาที่แผนที่นี้พูดถึง ชื่อสาขาภาษาไทยในหน้านี้แปลขึ้นใหม่</p>
-          <p><b>ประเทศ</b> ดูจากที่ทำงานของผู้เขียน ไม่ได้ดูว่าผู้เขียนเป็นคนชาติใด รายชื่อประเทศและดินแดนใช้ตาม OpenAlex ซึ่งแยกฮ่องกง มาเก๊า และไต้หวันออกจากจีน ส่วนกลุ่มรายได้ใช้ของธนาคารโลกที่มีผลถึงเดือนมิถุนายน 2027 ดินแดนเล็กบางแห่งไม่มีกลุ่มรายได้จึงเป็นสีเทา และเราแยกจีนออกจากประเทศรายได้ปานกลางอื่น เพราะผลงานของจีนมากจนบังประเทศที่เหลือ</p>
-          <p><b>สัดส่วน</b> "นับ 47% ของบทความจากไทย" หมายถึง 47% ของบทความที่ฐานข้อมูลบันทึกว่ามีผู้เขียนอยู่ในไทย บทความที่ไม่มีข้อมูลประเทศจึงไม่ได้รวมอยู่ด้วย และเนื่องจากรายชื่อต่าง ๆ นับบทความกลุ่มนี้น้อย สัดส่วนจริงจึงน่าจะต่ำกว่านี้ สำหรับจีน ญี่ปุ่น และเกาหลีใต้น่าจะต่ำกว่านี้อีก เพราะฐานข้อมูลมีบทความในภาษาของประเทศเหล่านี้น้อยลงกว่าเดิมมาก</p>
+          <p><b>สาขา</b> OpenAlex แบ่งงานเป็น 252 สาขาย่อยตามแบบของ Scopus ซึ่งเป็นฐานข้อมูลเชิงพาณิชย์ และให้แบบจำลองภาษาเป็นผู้จัดบทความเข้าสาขา มีสองสาขาย่อยที่ไม่มีบทความเลย หมวดหมู่เหล่านี้เป็นส่วนหนึ่งของปัญหาด้วย เช่น "คลาสสิกศึกษา" หมายถึงกรีกและโรมันเท่านั้น และไม่มีสาขาใดตั้งไว้สำหรับความรู้ของชนพื้นเมือง ส่วนชื่อสาขาภาษาไทยในหน้านี้แปลขึ้นใหม่</p>
+          <p><b>ประเทศ</b> ดูจากที่ทำงานของผู้เขียน ไม่ได้ดูว่าผู้เขียนเป็นคนชาติใด รายชื่อประเทศและดินแดนใช้ตาม OpenAlex ซึ่งไม่มีซาฮาราตะวันตก และแยกโคโซโว ฮ่องกง มาเก๊า และไต้หวันไว้ต่างหาก ส่วนกลุ่มรายได้ใช้ของธนาคารโลกที่มีผลถึงเดือนมิถุนายน 2027 ดินแดนบางแห่ง เช่น มาร์ตินีกและเรอูนียง ธนาคารโลกไม่ได้จัดกลุ่มแยกไว้ จึงเป็นสีเทา ทั้งนี้ "รายได้สูง" ไม่ได้แปลว่าโลกเหนือ เพราะรัสเซีย ชิลี และซาอุดีอาระเบียก็อยู่ในกลุ่มนี้ ส่วนจีนแยกไว้ต่างหากเพราะรูปแบบต่างกันมาก รายชื่อของ Leiden นับบทความของจีน 92% แต่นับของประเทศรายได้ปานกลางและรายได้ต่ำที่เหลือรวมกัน 43%</p>
+          <p><b>สัดส่วน</b> "นับ 47% ของบทความจากไทย" หมายถึง 47% ของบทความที่มีบันทึกว่าผู้เขียนอยู่ในไทย บทความที่ไม่มีข้อมูลประเทศจึงไม่ได้รวมอยู่ด้วย รายชื่อของ Leiden นับบทความกลุ่มนี้เพียง 12% แต่นับบทความทั้งหมด 48% ดัง⁠นั้นสัดส่วนจริงของประเทศส่วนใหญ่จึงน่าจะต่ำกว่าที่แสดง ญี่ปุ่นเป็นตัวอย่างที่ชัดที่สุด ฐานข้อมูลบันทึกบทความที่มีผู้เขียนในญี่ปุ่นไว้ 1.5 ล้านชิ้น แต่ยังมีบทความภาษาญี่ปุ่นอีก 1.3 ล้านชิ้นที่ไม่มีข้อมูลประเทศ ส่วนรายชื่อแห่งชาติอาจเป็นตรงกันข้าม เช่น TCI นับบทความที่ไม่มีข้อมูลประเทศไว้ราว 45,000 ชิ้น และสามในสี่เป็นภาษาไทย</p>
+          <p><b>ทำไมเป็นรายชื่อเหล่านี้</b> ชุดหนึ่งใช้ในการจัดอันดับมหาวิทยาลัยโลก ชุดหนึ่งดูวารสารเปิด สองชุดครอบคลุมระดับภูมิภาค และอีกสองชุดเป็นรายชื่อแห่งชาติในเอเชียตะวันออกเฉียงใต้ซึ่งเป็นที่ทำแผนที่นี้ OpenAlex ยังมีรายชื่ออื่นอีก เช่น ของเกาหลีใต้ ทูร์เคีย แอฟริกาใต้ โคลอมเบีย รัสเซีย และนอร์เวย์ ถ้าเลือกชุดอื่น แผนที่ก็จะเป็นอีกแบบ</p>
+          <p><b>ชื่อย่อ</b> DOAJ คือ Directory of Open Access Journals<br>SciELO คือ Scientific Electronic Library Online<br>JPPS คือ Journal Publishing Practices and Standards<br>SINTA คือ Science and Technology Index ของอินโดนีเซีย<br>TCI คือ Thai-Journal Citation Index หรือศูนย์ดัชนีการอ้างอิงวารสารไทย</p>
+          <p><b>เกณฑ์ของ Leiden</b> วารสารหลักต้องมีขอบเขตระดับนานาชาติ และต้องอ้างอิงวารสารหลักอื่นมากพอ จากนั้น Leiden Ranking จะถือว่าบทความเป็นงานหลัก<a href="https://open.leidenranking.com/information/indicators" target="_blank" rel="noopener">เฉพาะเมื่อเขียนเป็นภาษาอังกฤษ</a> แต่หน้านี้นับทุกบทความในวารสารหลักไม่ว่าภาษาใด ทั้งนี้ Leiden Ranking มีผลแบบที่รวมงานอื่นให้เลือกดูด้วย</p>
           <p id="how-lists"></p>
         </div></div>
     </section>
@@ -134,21 +141,21 @@
       <div class="sec-head"><h2 id="h-who">ใครดูแลแผนที่นี้</h2>
         <div class="w-how">
           <p><span class="proto">ฉบับร่าง ยังไม่ได้ตกลง</span></p>
-          <p><b>ตอนนี้</b> ผู้ทำแผนที่นี้คือ พีรสิชฌ์ สิทธิรัตน์ นักวิจัยนโยบายสุขภาพในประเทศไทย แต่คนคนเดียวตัดสินแทน 250 สาขา หรือพูดแทน 232 ประเทศและดินแดนไม่ได้</p>
-          <p><b>ขอให้แก้ไข</b> ถ้าพบตัวเลขที่ผิด ชื่อที่ชุมชนของคุณไม่ได้ใช้ หรือรายชื่อวารสารที่ควรอยู่ในหน้านี้ เขียนบอก<a href="https://github.com/psitthirat/OpenKnowledgeAtlas/issues" target="_blank" rel="noopener">แบบเปิดเผยบน GitHub</a> หรือ<a href="../../#site-footer">แบบส่วนตัวทางอีเมล</a>ได้</p>
-          <p><b>ช่วยตรวจสาขาของคุณ</b> ยังไม่มีผู้เชี่ยวชาญตรวจสาขาใดเลยใน 250 สาขา ถ้าคุณทำงานอยู่ในสาขาไหน บอกเราได้ว่าตรงไหนดูไม่ถูกต้อง</p>
+          <p><b>ตอนนี้</b> ผู้ทำแผนที่นี้คือ พีรสิชฌ์ สิทธิรัตน์ นักวิจัยนโยบายสุขภาพในประเทศไทย โดยใช้ผู้ช่วย AI แต่คนคนเดียวตัดสินแทน 250 สาขา หรือพูดแทน 240 ประเทศและดินแดนไม่ได้ และยังไม่มีผู้⁠เชี่ยวชาญตรวจชื่อสาขาภาษาไทย</p>
+          <p><b>ขอให้แก้ไข</b> ถ้าพบตัวเลขที่ผิด ชื่อที่ชุมชนของคุณไม่ได้ใช้ หรือรายชื่อวารสารที่ควรอยู่ในหน้านี้ เขียนบอก<a href="https://github.com/psitthirat/OpenKnowledgeAtlas/issues" target="_blank" rel="noopener">แบบเปิดเผยบน GitHub</a> หรือ<a href="mailto:peerasitsitthirat@gmail.com?subject=OpenKnowledgeAtlas">แบบส่วนตัวทางอีเมล</a>ได้</p>
+          <p><b>ช่วยตรวจสาขาของคุณ</b> ยังไม่มีผู้⁠เชี่ยวชาญตรวจสาขาใดเลยใน 250 สาขา ถ้าคุณทำงานอยู่ในสาขาไหน บอกเราได้ว่าตรง⁠ไหนดูไม่ถูกต้อง</p>
           <p><b>หน้านี้เก็บอะไรไว้</b> เก็บเฉพาะจำนวนนับ ไม่มีตัวบทความและไม่มีชื่อผู้เขียน</p>
-          <p><b>เรื่องที่ยังไม่ได้ตกลง</b> ใครมีสิทธิ์ค้านผู้ดูแล คำขอจะได้คำตอบภายในเมื่อไร และจะทำอย่างไรเมื่อชุมชนขอให้เอาตัวเลขของตนออก</p>
+          <p><b>เรื่องที่ยังไม่ได้ตกลง</b> ใครมีอำนาจกลับคำตัดสินของผู้ดูแล คำขอจะได้คำตอบภายในเมื่อไร คนที่ช่วยตรวจจะได้รับเครดิตหรือค่าตอบแทนอย่างไร และจะทำอย่างไรเมื่อชุมชนขอให้เอาตัวเลขของตนออก</p>
         </div></div>
     </section>
   </main>
 
-  <dialog id="drawer" aria-labelledby="d-title"><button type="button" class="d-close" aria-label="ปิด">×</button><div id="d-body"></div></dialog>
+  <dialog id="drawer" aria-labelledby="d-title"><div class="d-bar"><a class="lang" href="../" hreflang="en" lang="en">English</a><button type="button" class="d-close" aria-label="ปิด">×</button></div><div id="d-body"></div></dialog>
 
   <script src="../../shared/vendor/d3.v7.min.js"></script>
   <script src="../../shared/tooltip.js?v=43"></script>
   <script src="../../shared/ui.js?v=43"></script>
-  <script src="../text.js?v=15"></script>
-  <script src="../world.js?v=15"></script>
+  <script src="../text.js?v=22"></script>
+  <script src="../world.js?v=22"></script>
 </body>
 </html>

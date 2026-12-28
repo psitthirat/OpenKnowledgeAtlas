@@ -4,7 +4,8 @@ dashboard/world/data/world.json     lists, groups, languages, countries, subject
 dashboard/world/data/countries.json articles per country and subject, for the country panel
 
 Groups: high-income economies; China; other low- and middle-income economies (World Bank
-classes in data/world-map/country_group.csv). China is apart because its output would hide the rest.
+classes in data/world-map/country_group.csv). China is apart because its pattern differs: the
+Leiden list keeps 92% of its articles and 43% of the others'.
 An article counts once for every country on its author list, so country counts add up to more than articles.
 
 Usage: .venv/bin/python scripts/export_world.py
@@ -21,6 +22,10 @@ ISO2_PATCH = {"XKX": "XK", "PSE": "PS", "CHI": "JE"}
 GROUP_PATCH = {"CR": "hi"}
 NAMES = {"KR": "South Korea", "KP": "North Korea", "RU": "Russia", "LA": "Laos", "GM": "Gambia", "BN": "Brunei", "CD": "DR Congo", "CG": "Congo",
          "CZ": "Czechia", "SZ": "Eswatini", "MK": "North Macedonia", "TR": "Türkiye", "PS": "Palestine", "TL": "Timor-Leste", "CV": "Cabo Verde"}
+
+# Places that OpenAlex counts and the base map draws as part of another country: name, longitude, latitude (set by hand).
+EXTRA = {"RE": ("Réunion", 55.53, -21.13), "GP": ("Guadeloupe", -61.40, 16.20), "GF": ("French Guiana", -53.10, 4.00), "MQ": ("Martinique", -61.02, 14.65),
+         "SJ": ("Svalbard and Jan Mayen", 16.00, 78.50), "YT": ("Mayotte", 45.15, -12.82), "BQ": ("Caribbean Netherlands", -68.27, 12.18), "TK": ("Tokelau", -171.85, -9.20)}
 
 
 def main():
@@ -63,7 +68,7 @@ def main():
         if not tot[f"all|{s}"]:
             continue
         t = table[(s, "all")]; t = t[t.country != "UNKNOWN"].nlargest(10, "articles")
-        subs.append({"id": s, "name": m["name"], "field": m["field"], "domain": m["domain"], "about": m["about"],
+        subs.append({"id": s, "name": m["name"], "field": m["field"], "domain": m["domain"],
                      "n": [row(s, l) for l in ORDER], "top": [[a, int(b)] for a, b in zip(t.country, t.articles)], "lang": top_langs(s, 6)})
 
     unplaced = lang[lang["list"] == "no-country"].set_index("language").articles
@@ -76,16 +81,18 @@ def main():
     for c, r in piv.iterrows():
         if c == "UNKNOWN" or r["all"] == 0:
             continue
-        if c not in ne.index:
-            print("not on the base map:", c, r["all"]); continue
-        p = ne.loc[c]
-        countries.append({"id": c, "name": NAMES.get(c, p.NAME_LONG), "g": group.get(c, "un"),
-                          "xy": [round(float(p.LABEL_X), 2), round(float(p.LABEL_Y), 2)], "n": [int(v) for v in r]})
+        if c in ne.index:
+            p = ne.loc[c]; name, x, y = NAMES.get(c, p.NAME_LONG), round(float(p.LABEL_X), 2), round(float(p.LABEL_Y), 2)
+        elif c in EXTRA:
+            name, x, y = EXTRA[c]
+        else:
+            raise SystemExit(f"{c} has {r['all']} articles and no place on the map: add it to EXTRA")
+        countries.append({"id": c, "name": name, "g": group.get(c, "un"), "xy": [x, y], "n": [int(v) for v in r]})
     countries.sort(key=lambda d: -d["n"][0])
 
     meta = {"date": run["date"], "order": ORDER,
             "lists": {k: {"journals": sum(x["sources_count"] or 0 for x in v), "version": max((x["list_version"] or "" for x in v))} for k, v in lists.items()},
-            "total": {l: row("ALL", l) for l in ORDER}, "english": english, "languages": languages, "years": {k: years[k] for k in ("first", "last", "articles")}}
+            "total": {l: row("ALL", l) for l in ORDER}, "english": english, "languages": languages, "years": {k: years[k] for k in ("first", "last", "articles")}, "in_journals": years["in_journals"]}
     world = {"meta": meta, "countries": countries, "subjects": subs}
     json.dump(world, open(OUT / "world.json", "w"), separators=(",", ":"), ensure_ascii=False)
 

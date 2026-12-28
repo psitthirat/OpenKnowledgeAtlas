@@ -182,3 +182,25 @@ html:lang(th) .drow { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 5.
 html:lang(th) .yr { grid-template-columns: 5.6em minmax(0, 1fr) 4.9em 4.9em; }
 html:lang(th) .lg { grid-template-columns: 5.6em minmax(0, 1fr) 2.8em; }
 @media (max-width: 760px) { html:lang(th) .lrow { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* ------------------------------------- after the second review, 28 Dec 2026 */
+html:has(#drawer[open]) { overflow: hidden; } #drawer { overscroll-behavior: contain; padding-top: 0; }
+.d-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; margin: 0 -26px 10px; padding: 12px 26px; background: var(--surface); border-bottom: 1px solid var(--hair); }
+.d-bar .d-close { position: static; float: none; margin-left: auto; } #drawer h2 { padding-right: 0; } #drawer h2:focus { outline: none; }
+.drow.lists span:last-child small { display: block; color: var(--muted); font-size: .78rem; } .drow.lists { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 5.4em; padding: 5px 8px; margin-inline: -8px; border-radius: 6px; }
+.drow.lists span:first-child small, .lrow b small, .w-scroll thead small { display: block; color: var(--muted); font-weight: 400; font-size: .8rem; line-height: 1.35; } .drow.lists.is-on { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--text); }
+.d-warn { border: 1px solid var(--text-2); border-left-width: 5px; border-radius: 8px; padding: 10px 14px; color: var(--text); font-size: .96rem; margin: 14px 0 0; }
+.cols > b { flex: none; width: 1px; align-self: stretch; margin-inline: 1px; background: var(--text); }
+.cap { margin: 2px 0 8px; color: var(--muted); }
+#circles text { pointer-events: auto; } #circles.listed .whole { stroke: var(--muted); } #circles .c:focus-visible .whole { stroke: var(--focus); stroke-width: 3; }
+.legend-item .sq.out { border-radius: 50%; }
+.w-hits { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; } .w-hits button { min-height: 40px; padding: 4px 12px; text-align: left; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--text); font-weight: 500; font-size: .9rem; } .w-hits small { color: var(--muted); }
+.w-hits:not(:empty) { margin-bottom: 8px; }
+.w-jump { margin: 0; } .w-jump a { font-size: var(--fs-small); display: inline-flex; min-height: 36px; align-items: center; }
+.w-all { margin-top: 6px; min-height: 40px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--text); }
+.srow > span:first-child { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .2em; } .srow:hover > span:first-child { text-decoration-color: currentColor; }
+.w-scroll button { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: .18em; font: inherit; }
+@media (max-width: 960px) { .is-world main > .w-jump { order: 4; } }
+@media (max-width: 760px) { .w-scroll [data-k]:not(.on) { display: none; } .w-scroll :is(th, td) { white-space: normal; } .w-tools { grid-template-columns: minmax(0, 1fr); } .d-bar { margin-inline: -26px; } }
+@media (max-width: 760px) { .w-stage .w-says { order: -1; } }
+.w-missing { align-items: start; }
