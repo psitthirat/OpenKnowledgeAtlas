@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decolonizing HPE Research — Global Network Dashboard</title>
+<meta name="description" content="An interactive analysis of global co-authorship network patterns and equity implications across leading health professions education journals.">
+
+<!-- Open Graph / Facebook, LinkedIn -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://psitthirat.github.io/OpenKnowledgeAtlas/meded/">
+<meta property="og:title" content="Decolonizing Health Professions Education Research">
+<meta property="og:description" content="An interactive analysis of global co-authorship network patterns and equity implications across leading health professions education journals.">
+<meta property="og:image" content="https://psitthirat.github.io/OpenKnowledgeAtlas/shared/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://psitthirat.github.io/OpenKnowledgeAtlas/meded/">
+<meta name="twitter:title" content="Decolonizing Health Professions Education Research">
+<meta name="twitter:description" content="An interactive analysis of global co-authorship network patterns and equity implications across leading health professions education journals.">
+<meta name="twitter:image" content="https://psitthirat.github.io/OpenKnowledgeAtlas/shared/og-image.jpg">
+
+<script>
+  // Applied synchronously, before CSS paints, so the theme never flashes
+  // the wrong value first. Always stamps data-theme (falling back to the
+  // OS preference when nothing is saved yet) so style.css has exactly one
+  // set of rules to define per theme -- no separate prefers-color-scheme
+  // block to keep in sync by hand.
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preload" href="../shared/fonts/DMSerifDisplay-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../shared/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../shared/style.css?v=47">
+</head>
+<body class="has-toc">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="https://psitthirat.github.io/OpenKnowledgeAtlas/" aria-label="OpenKnowledgeAtlas, home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="8" opacity=".75"/><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9" opacity=".4"/><circle cx="16" cy="16" r="3.2" fill="currentColor" stroke="none"/></svg><span class="brand-name">OpenKnowledgeAtlas</span></a>
+    <details class="field-menu">
+      <summary><span>Health Professions Education</span></summary>
+      <ul aria-label="Fields">
+        <li><a href="index.html" aria-current="page">Health Professions Education</a></li>
+        <li><a href="../econ/index.html">Economics &amp; Business</a></li>
+        <li><a href="../palli/index.html">Hospice &amp; Palliative Care</a></li>
+        <li><a href="../devecon/index.html">Development Economics</a></li>
+        <li><a href="../hpsr/index.html">Health Policy &amp; Systems</a></li>
+        <li class="all"><a href="../fields/index.html">All five, side by side</a></li>
+      </ul>
+    </details>
+    <nav class="toc" aria-label="Sections of this page">
+      <a href="#panel-map">Map</a>
+      <a href="#panel-trends">Trends</a>
+      <a href="#panel-equity">Equity</a>
+      <a href="#panel-lead">Who leads</a>
+      <a href="#panel-place">Written about</a>
+      <a href="#panel-concentration">Concentration</a>
+      <a href="#panel-network-stats">Network</a>
+      <a href="#panel-bump">Ranks</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/></svg></button>
+  </header>
+  <div id="tooltip" role="tooltip"></div>
+
+  <div class="hero has-kpis container">
+    <div>
+      <p class="kicker"><a href="https://psitthirat.github.io/OpenKnowledgeAtlas/">OpenKnowledgeAtlas</a> &rsaquo; <a href="../fields/index.html">Five fields</a> &rsaquo; Health Professions Education</p>
+      <h1>Decolonizing Health Professions Education Research</h1>
+      <p class="lede">An analysis of global co-authorship network patterns and equity implications across leading HPE journals.
+        Bibliometric data have been retrieved with OpenAlex API and mapping with institutional country of authors to trace who collaborates with whom, and who is structurally left out.</p>
+    </div>
+    <dl class="kpis" id="kpi-row"></dl>
+  </div>
+
+  <main id="main" class="container" tabindex="-1">
+
+    <section class="explorer" id="panel-map" data-table="map" aria-label="World map">
+      <div class="panel controls">
+        <h2>World map</h2>
+        <div class="ctl" role="group" aria-labelledby="lbl-layer">
+          <span class="ctl-label" id="lbl-layer">Map layer</span>
+          <div class="layer-list" id="map-mode-toggle">
+            <button type="button" data-mode="choropleth" aria-pressed="true">Scholar output</button>
+            <button type="button" data-mode="network" aria-pressed="false">Co-authorship network</button>
+            <button type="button" data-mode="lead" aria-pressed="false">Who leads</button>
+          </div>
+          <p class="ctl-note" id="lead-off-note" style="margin-top:8px" hidden></p>
+        </div>
+        <div class="ctl" id="network-variant-group" hidden>
+          <label class="ctl-label" for="network-variant-select">Network snapshot</label>
+          <select id="network-variant-select" data-variant-select>
+            <option value="network_full">Full period (2015&ndash;2026)</option>
+            <option value="network_early_period">Early period (2015&ndash;2019)</option>
+            <option value="network_lic_first_author">Low-income first-author only</option>
+          </select>
+          <p class="ctl-note" data-variant-note hidden></p>
+        </div>
+        <div class="ctl" id="lead-group" role="group" aria-labelledby="lbl-lead" hidden>
+          <span class="ctl-label" id="lbl-lead">Author based in the country</span>
+          <div class="seg" id="lead-toggle">
+            <button type="button" data-lead="first" aria-pressed="true">First author</button>
+            <button type="button" data-lead="last" aria-pressed="false">Last author</button>
+          </div>
+          <p class="ctl-note" style="margin-top:8px">Counts only papers written with another country.</p>
+        </div>
+        <div class="ctl" id="year-range-group" role="group" aria-labelledby="lbl-year">
+          <span class="ctl-label" id="lbl-year">Year range</span>
+          <div class="year-range">
+            <span id="year-range-min-label">2015</span>
+            <div class="range-slider">
+              <div class="range-track"></div>
+              <div class="range-track-fill" id="range-track-fill"></div>
+              <input type="range" id="year-range-min" min="2015" max="2026" value="2015" aria-label="First year">
+              <input type="range" id="year-range-max" min="2015" max="2026" value="2026" aria-label="Last year">
+            </div>
+            <span id="year-range-max-label">2026</span>
+          </div>
+        </div>
+        <div class="ctl" role="group" aria-labelledby="lbl-income">
+          <span class="ctl-label" id="lbl-income">Income group</span>
+          <div class="chip-set" id="income-chip-set" data-income-chips></div>
+        </div>
+        <div data-table-button style="margin-top:auto"></div>
+      </div>
+      <div class="panel map-panel">
+        <div id="map-layer"><svg id="world-svg" role="img" aria-label="World map of the chosen layer. The same numbers are in the table."></svg></div>
+        <div id="zoom-controls">
+          <button type="button" id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+          <button type="button" id="zoom-reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5A8 8 0 1 1 4 13"/><path d="M4 4.5v5h5"/></svg></button>
+        </div>
+        <div id="map-legend"></div>
+        <p id="zoom-hint"><span class="for-mouse">Drag to pan &middot; Ctrl/&#8984; + scroll or pinch to zoom</span><span class="for-touch">Pinch to zoom, then drag</span></p>
+      </div>
+    </section>
+    <div class="panel map-table" data-table-body="map"></div>
+
+    <section class="section" id="panel-trends">
+      <div class="sec-head">
+        <h2>Publication &amp; author trends by income group</h2>
+        <p>Unique publications and unique contributing authors per year, split by the World Bank
+          income classification of the author's institution country. Toggle income groups below to isolate a series.</p>
+      </div>
+      <div class="tools" role="group" aria-label="Income group"><div class="chip-set" data-income-chips></div></div>
+      <div class="grid-2">
+        <figure class="panel fig" data-table="trend-pubs">
+          <figcaption class="fig-head"><h3>Publications per year</h3></figcaption>
+          <svg id="chart-trend-pubs" class="chart"></svg>
+        </figure>
+        <figure class="panel fig" data-table="trend-authors">
+          <figcaption class="fig-head"><h3>Contributing authors per year</h3></figcaption>
+          <svg id="chart-trend-authors" class="chart"></svg>
+        </figure>
+      </div>
+      <p class="fig-note" id="trend-note"></p>
+    </section>
+
+    <div class="split">
+      <section class="section" id="panel-equity">
+        <div class="sec-head">
+          <h2>Collaboration equity</h2>
+          <p>Each publication classified as <strong>High-income only</strong> authorship, <strong>developing-country
+            only</strong> (no high-income co-author), or <strong>mixed</strong>. The diverging axis makes the size of the gap,
+            and how much of it is bridged by mixed-income collaboration, visible year over year.</p>
+        </div>
+        <figure class="panel fig" data-table="equity">
+          <figcaption class="fig-head"><h3>Publications per year</h3></figcaption>
+          <div class="legend top" id="equity-legend"></div><svg id="chart-equity" class="chart"></svg><p class="fig-note" id="equity-note"></p>
+        </figure>
+      </section>
+
+      <section class="section" id="panel-upset">
+        <div class="sec-head">
+          <h2>Which income groups co-publish together</h2>
+          <p>Among publications with authors from more than one country, the top 10 combinations of
+            income groups represented, ranked by frequency &mdash; including within-group collaborations.
+            Filled dots mark the income groups present in that combination.</p>
+        </div>
+        <figure class="panel fig" data-table="upset">
+          <figcaption class="fig-head"><h3>Publications by combination</h3></figcaption>
+          <svg id="chart-upset" class="chart"></svg>
+        </figure>
+      </section>
+    </div>
+
+    <section class="section" id="section-authorship">
+      <div class="sec-head">
+        <h2>Who leads, who is written about</h2>
+        <p>Being among the authors is one thing; leading the paper, or taking part in research about one's own country, is another.
+          These two measures come from the same records as the rest of the page.</p>
+      </div>
+      <div id="panel-lead"></div>
+      <div id="panel-place"></div>
+    </section>
+
+    <section class="section" id="panel-concentration">
+      <div class="sec-head">
+        <h2>Is production distributed, or only wider?</h2>
+        <p>More countries publishing is not the same as production being shared out. These three
+          views separate the two: whether output outside high-income countries is actually <em>collaborative</em>,
+          whether the non-high-income bloc is any less concentrated than the one it is usually contrasted with, and
+          whether concentration has fallen as participation widened.</p>
+      </div>
+      <div class="split is-even">
+        <div>
+          <div class="sub-head">
+            <h3>Collaboration outside the high-income bloc</h3>
+            <p>Publications joining two or more countries, counted separately for high-income pairs and
+              for pairs with no high-income author. Mixed high-income/LMIC works are excluded here &mdash; they are
+              multi-country by definition, and shown in the panels above.</p>
+          </div>
+          <figure class="panel fig" data-table="topology">
+          <figcaption class="fig-head"><h3>Multi-country publications</h3></figcaption>
+          <svg id="chart-topology" class="chart"></svg><p class="fig-text" id="topology-note" style="margin:10px 0 0"></p>
+        </figure>
+        </div>
+        <div>
+          <div class="sub-head">
+            <h3>Concentration inside each income bloc</h3>
+            <p>Output inequality measured <em>within</em> each bloc, across the whole period. A Gini of 0
+              would mean every contributing country produced equally; 1 would mean a single country produced everything.</p>
+          </div>
+          <div class="panel fig" id="bloc-concentration"></div>
+        </div>
+      </div>
+      <div class="sub-head">
+        <h3>Concentration over time</h3>
+        <p>Neither measure is the small-world coefficient shown further down: sigma falls
+          mechanically as a network densifies, and a star topology &mdash; maximal centralisation &mdash; also reads
+          low. Gini and Freeman centralisation can tell an equitable network from a hub-dominated one. Both stop at
+          2025, since 2026 is a half-year.</p>
+      </div>
+      <div class="grid-2">
+        <figure class="panel fig" data-table="ts-gini">
+          <figcaption class="fig-head"><h3>Output Gini, by income bloc</h3></figcaption>
+          <svg id="chart-ts-gini" class="chart"></svg><div class="legend" id="ts-legend-gini"></div>
+        </figure>
+        <figure class="panel fig" data-table="ts-centralisation">
+          <figcaption class="fig-head"><h3>Network centralisation (Freeman)</h3></figcaption>
+          <svg id="chart-ts-centralisation" class="chart"></svg>
+        </figure>
+      </div>
+      <p class="fig-note">Both axes are fitted to the data and do not start at zero.</p>
+    </section>
+
+    <section class="section" id="panel-network-stats">
+      <div class="sec-head">
+        <h2>Network structure over time</h2>
+        <p>Graph-level statistics for the cumulative co-authorship network, rebuilt year by year from
+          the first year through each subsequent year as cumulative network.</p>
+      </div>
+      <div class="grid-4" id="network-timeseries-grid">
+        <figure class="panel fig" data-table="ts-nodes-density">
+          <figcaption class="fig-head"><h3>Nodes &amp; <span class="nb">density <button type="button" class="info-icon" data-metric="nodes-density" aria-label="What is nodes and density?">i</button></span></h3></figcaption>
+          <p class="mini">Nodes</p><svg id="chart-ts-nodes" class="chart"></svg><p class="mini">Density</p><svg id="chart-ts-density" class="chart"></svg>
+        </figure>
+        <figure class="panel fig" data-table="ts-smallworld">
+          <figcaption class="fig-head"><h3>Small-world <span class="nb">coefficient <button type="button" class="info-icon" data-metric="small-world" aria-label="What is the small-world coefficient?">i</button></span></h3></figcaption>
+          <svg id="chart-ts-smallworld" class="chart"></svg>
+        </figure>
+        <figure class="panel fig" data-table="ts-clustering">
+          <figcaption class="fig-head"><h3>Avg. clustering &amp; <span class="nb">modularity <button type="button" class="info-icon" data-metric="clustering-modularity" aria-label="What is average clustering and modularity?">i</button></span></h3></figcaption>
+          <svg id="chart-ts-clustering" class="chart"></svg><div class="legend" id="ts-legend-clustering"></div>
+        </figure>
+        <figure class="panel fig" data-table="ts-homophily">
+          <figcaption class="fig-head"><h3>Homophily (income &amp; <span class="nb">region) <button type="button" class="info-icon" data-metric="homophily" aria-label="What is homophily?">i</button></span></h3></figcaption>
+          <svg id="chart-ts-homophily" class="chart"></svg><div class="legend" id="ts-legend-homophily"></div>
+        </figure>
+      </div>
+      <p class="fig-note">&ldquo;Countries represented&rdquo; at the top of the page counts countries with at least one paper. The network counts countries and
+        territories that share a paper with another one, so the two numbers differ.</p>
+      <div class="sub-head has-tool">
+        <h3>Centrality &amp; participation distributions</h3>
+        <div class="tool">
+          <label class="ctl-label" for="network-variant-dist">Network snapshot</label>
+          <select id="network-variant-dist" data-variant-select>
+            <option value="network_full">Full period (2015&ndash;2026)</option>
+            <option value="network_early_period">Early period (2015&ndash;2019)</option>
+            <option value="network_lic_first_author">Low-income first-author only</option>
+          </select>
+          <p class="ctl-note" data-variant-note hidden></p>
+        </div>
+        <p>Distribution across all countries in the chosen network
+          (<span id="network-stats-variant-label">full period, 2015&ndash;2026</span>). A right-skewed shape (most
+          countries near zero, a long tail of highly central ones) is the network signature of centralization.
+          Bars count countries.</p>
+      </div>
+      <div class="grid-4" id="centrality-distributions"></div>
+    </section>
+
+    <section class="section" id="panel-bump">
+      <div class="sec-head">
+        <h2>Who is rising and falling in the network</h2>
+        <p>Rank of each country by centrality measure, every year from
+          <strong id="bump-first-label">2015</strong> to <strong id="bump-last-label">2026</strong> in the cumulative
+          network. Labels on the right are the current top 10, and the countries that were top 10 in
+          <strong id="bump-first-label-2">2015</strong> but have since fallen out of it. Select a line to keep it highlighted.</p>
+      </div>
+      <div class="bump-tools">
+        <div class="chip-set" role="group" aria-label="Income group" data-income-chips="ranks"></div>
+        <label>Highlight <select id="bump-country"><option value="">No country</option></select></label>
+      </div>
+      <div class="grid-3" id="bump-charts"></div>
+      <p class="fig-note">The dashed line marks the end of the top 10. Ranks below it are drawn closer together, and ranks past 25 sit on the last line.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-footer">
+    <div class="container">
+      <div class="footer-col">
+        <p class="footer-title">Decolonizing Health Professions Education Research</p>
+        <p>An analysis of global network patterns and equity implications</p>
+        <p>P. Sitthirat, et al.</p>
+        <p class="footer-label">Suggested citation</p>
+        <p>Sitthirat, P., et al. <span id="footer-cite-year"></span>. <em>Decolonizing Health Professions
+          Education Research: An Analysis of Global Network Patterns and Equity Implications</em> [Interactive
+          dashboard].</p>
+        <p class="footer-label">Published paper</p>
+        <p>Sitthirat P, Yoadsanit S, Limchantra P, et al. Moving Towards Decolonizing Health Professions Education Research:
+          An Analysis of Global Network Patterns and Equity Implications. <em>Scientometrics</em>. 2026.
+          <a href="https://doi.org/10.1007/s11192-026-05860-2" target="_blank" rel="noopener">doi:10.1007/s11192-026-05860-2</a>.
+          The paper used Scopus data for 2015&ndash;2024. This page uses OpenAlex data from January 2015 to June 2026,
+          so its numbers differ from the paper's.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-label">Sources</p>
+        <p><a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> (bibliometric records),
+          <a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups" target="_blank" rel="noopener">World Bank</a> (income classification),
+          <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (basemap).
+          Author-institution country geocoded and imputed per <code>fields/meded/pipeline.ipynb</code>.
+          In December 2026 we corrected the country of 1,333 of 104,334 author records, where the
+          author's own affiliation rules out the institution OpenAlex matched.</p>
+        <p class="footer-label">Last updated</p>
+        <p id="generated-at"></p>
+        <p class="footer-label">Contact</p>
+        <p><a href="mailto:peerasitsitthirat@gmail.com">peerasitsitthirat@gmail.com</a></p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-label">Share</p>
+        <div class="share-row" id="share-row">
+          <button type="button" id="share-copy" title="Copy link" aria-label="Copy link"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4.2 4.2 0 0 0 6 0l3.2-3.2a4.2 4.2 0 0 0-6-6L12 6M14 10a4.2 4.2 0 0 0-6 0l-3.2 3.2a4.2 4.2 0 0 0 6 6L12 18"/></svg><svg class="i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <a id="share-x" href="#" target="_blank" rel="noopener" title="Share on X" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 4.5 14 15M18.5 4.5l-13 15"/></svg></a>
+          <a id="share-linkedin" href="#" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 10v8.5M10.8 18.5V10M10.8 13.6c.7-2.3 2.5-3.6 4.300-3.6 2.2 0 3.4 1.5 3.4 3.9v4.6"/><circle cx="6" cy="5.6" r=".8" fill="currentColor"/></svg></a>
+          <a id="share-email" href="#" title="Share by email" aria-label="Share by email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a>
+        </div>
+        <p class="footer-label">Views</p>
+        <p id="view-counter"><span id="view-count">&mdash;</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../shared/vendor/d3.v7.min.js"></script>
+  <script src="../shared/tooltip.js?v=43"></script>
+  <script src="../shared/ui.js?v=43"></script>
+  <script src="../shared/world.js?v=27"></script>
+  <script src="data.js?v=28"></script>
+  <script src="extra.js?v=3"></script>
+  <script src="../shared/authorship.js?v=45"></script>
+  <script src="../shared/app.js?v=45"></script>
+  <script src="../shared/share.js?v=43"></script>
+
+</body>
+</html>

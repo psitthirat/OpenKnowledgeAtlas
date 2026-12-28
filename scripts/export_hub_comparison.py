@@ -3,11 +3,11 @@ Export a small cross-field comparison bundle for the hub page.
 
 Every field's own dashboard already computes collaboration-equity buckets,
 year-by-year network stats (incl. small-world coefficient), and per-country
-centrality (`dashboard/<field>/data.js`, written by export_dashboard_data.py).
+centrality (`archive/five-fields/<field>/data.js`, written by export_dashboard_data.py).
 This script doesn't recompute any of that -- it just reads each field's
 already-published data.js and re-aggregates the handful of numbers the hub
 page's comparison section needs into one small shared bundle
-(`dashboard/shared/hub_comparison.js` -> `window.HUB_COMPARISON`).
+(`archive/five-fields/shared/hub_comparison.js` -> `window.HUB_COMPARISON`).
 
 Run after export_dashboard_data.py has been run for every field you want
 included:
@@ -19,11 +19,11 @@ import os
 import re
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DASHBOARD_DIR = os.path.join(REPO_ROOT, "dashboard")
+DASHBOARD_DIR = os.path.join(REPO_ROOT, "archive", "five-fields")
 SHARED_DIR = os.path.join(DASHBOARD_DIR, "shared")
 
 # Display name for each field slug -- kept here rather than derived, same as
-# the field cards on dashboard/fields/index.html (see README's "Adding a new field"
+# the field cards on archive/five-fields/fields/index.html (see README's "Adding a new field"
 # step 6): a field's name is authored once, not computed. Color is NOT baked
 # in here -- hub_compare.js assigns it by field position from the page's own
 # CSS theme tokens, so it stays correct across light/dark mode.
@@ -105,7 +105,7 @@ def main():
         if os.path.isfile(os.path.join(DASHBOARD_DIR, d, "data.js"))
     )
     if not fields:
-        raise SystemExit("No dashboard/<field>/data.js found -- run export_dashboard_data.py per field first.")
+        raise SystemExit("No archive/five-fields/<field>/data.js found -- run export_dashboard_data.py per field first.")
 
     print(f"Aggregating comparison bundle for: {', '.join(fields)}")
     payload = {

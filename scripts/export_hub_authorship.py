@@ -1,5 +1,5 @@
 """
-Fold every field's extra.js into dashboard/shared/hub_authorship.js for the hub
+Fold every field's extra.js into archive/five-fields/shared/hub_authorship.js for the hub
 page's "who writes about whom" comparison. Recomputes nothing.
 
     python3 -m scripts.export_hub_authorship

@@ -1,7 +1,8 @@
 """Turn the counts from fetch_world.py into the two files the world page reads.
 
 dashboard/world/data/world.json     lists, groups, languages, countries, subjects (one row per subject and list)
-dashboard/world/data/countries.json articles per country and subject, for the country panel
+dashboard/world/data/countries.json articles per country and subject, titles that name it, partner countries, for the country panel
+dashboard/world/data/ties.json      which countries write together in each subject, for the drawing in the subject panel
 
 Groups: high-income economies; China; other low- and middle-income economies (World Bank
 classes in data/world-map/country_group.csv). China is apart because its pattern differs: the
@@ -26,6 +27,63 @@ NAMES = {"KR": "South Korea", "KP": "North Korea", "RU": "Russia", "LA": "Laos",
 # Places that OpenAlex counts and the base map draws as part of another country: name, longitude, latitude (set by hand).
 EXTRA = {"RE": ("Réunion", 55.53, -21.13), "GP": ("Guadeloupe", -61.40, 16.20), "GF": ("French Guiana", -53.10, 4.00), "MQ": ("Martinique", -61.02, 14.65),
          "SJ": ("Svalbard and Jan Mayen", 16.00, 78.50), "YT": ("Mayotte", 45.15, -12.82), "BQ": ("Caribbean Netherlands", -68.27, 12.18), "TK": ("Tokelau", -171.85, -9.20)}
+
+
+def who(subs, group):
+    """Who writes about whom and who works with whom, from fetch_world_who.py. Adds to each subject:
+    who   [articles naming a country of the group, those with an author there] for high-income, China, other low and middle
+          income, then the last two again inside the Leiden core list
+    about the low- and middle-income countries (China apart) named most: [country, naming it, with an author there]
+    mix   articles across borders: [all, high-income countries only, high-income with others, no high-income country,
+          with a low- or middle-income country (China apart), those of them that also have a high-income country]
+    """
+    a = pd.read_csv(SRC / "about.csv.gz", keep_default_na=False, dtype={"subject": str})
+    a["g"] = a.country.map(group)
+    assert (a.local <= a.named).all(), "more authors there than titles naming the place"
+    cell = a.groupby(["subject", "list", "g"])[["named", "local"]].sum()
+    pair = lambda *k: [int(v) for v in cell.loc[k]] if k in cell.index else [0, 0]
+    low = {s: t.nlargest(6, "named") for s, t in a[(a["list"] == "all") & (a.g == "lm") & (a.named >= 30)].groupby("subject")}
+    m = pd.read_csv(SRC / "mix.csv.gz", dtype={"subject": str}); m = m[m["list"] == "all"].pivot(index="subject", columns="part", values="articles")
+    for s in subs:
+        i, v = s["id"], m.loc[s["id"]]
+        s["who"] = [pair(i, "all", "hi"), pair(i, "all", "cn"), pair(i, "all", "lm"), pair(i, "core", "cn"), pair(i, "core", "lm")]
+        s["about"] = [[c, int(n), int(l)] for c, n, l in low[i][["country", "named", "local"]].itertuples(index=False)] if i in low else []
+        both = v["lm+hi"] + v["hi+cn"] - v["lm+hi+cn"]
+        s["mix"] = [int(x) for x in (v["all"], v["hi"] - both, both, v["all"] - v["hi"], v["lm"], v["lm+hi"])]
+        assert min(s["mix"]) >= 0, i
+
+    # The page compares the two lists, so both must have been asked about the same countries, and it says in words
+    # that the gap is in one area only: stop when the numbers no longer say so.
+    asked = lambda l: set(a[(a["list"] == l) & a.g.isin(["cn", "lm"])].country)
+    assert len(asked("all") - asked("core")) <= 8, sorted(asked("all") - asked("core"))
+    by = {}
+    for s in subs:
+        for i in (2, 4):
+            by.setdefault((s["domain"], i), []).append(s["who"][i])
+    share = {k: sum(x[1] for x in v) / sum(x[0] for x in v) for k, v in by.items()}
+    gap = {d: 100 * (share[(d, 2)] - share[(d, 4)]) for d, i in share if i == 2}
+    print("local authors, all minus Leiden, in points:", {d: round(x, 1) for d, x in gap.items()})
+    assert gap["Social Sciences"] > 4 and all(.5 < x < 2.5 for d, x in gap.items() if d != "Social Sciences"), gap
+
+    t = pd.read_csv(SRC / "ties.csv.gz", keep_default_na=False, dtype={"subject": str})
+    ties = {}
+    for i, d in t.groupby("subject"):
+        d = d.nlargest(40, "articles")
+        ties[i] = [[x, y, int(n)] for x, y, n in d[["a", "b", "articles"]].itertuples(index=False)]
+    json.dump(ties, open(OUT / "ties.json", "w"), separators=(",", ":"))
+
+    about = {}
+    for c, d in a.groupby("country"):
+        x, y = d[d["list"] == "all"], d[d["list"] == "core"]
+        few = x[x.named >= 100].assign(p=lambda q: q.local / q.named).nsmallest(6, "p")
+        about[c] = {"all": [int(x.named.sum()), int(x.local.sum())], "core": [int(y.named.sum()), int(y.local.sum())],
+                    "few": [[s, int(n), int(l)] for s, n, l in few[["subject", "named", "local"]].itertuples(index=False)]}
+    p = pd.read_csv(SRC / "partners.csv.gz", keep_default_na=False)
+    partners = {}
+    for c, d in p.groupby("country"):
+        total = int(d[d.partner == c].articles.sum())
+        partners[c] = [total, [[k, int(n)] for k, n in d[d.partner != c].nlargest(8, "articles")[["partner", "articles"]].itertuples(index=False)]]
+    return about, partners
 
 
 def main():
@@ -90,6 +148,12 @@ def main():
         countries.append({"id": c, "name": name, "g": group.get(c, "un"), "xy": [x, y], "n": [int(v) for v in r]})
     countries.sort(key=lambda d: -d["n"][0])
 
+    about, partners = who(subs, group)
+    for c in countries:  # titles that name the country, and those with an author there
+        if c["id"] in about:
+            c["ab"] = about[c["id"]]["all"]
+        if c["id"] in partners:  # articles shared with another country are a part of the country's articles
+            assert partners[c["id"]][0] <= c["n"][0], (c["id"], partners[c["id"]][0], c["n"][0])
     meta = {"date": run["date"], "order": ORDER,
             "lists": {k: {"journals": sum(x["sources_count"] or 0 for x in v), "version": max((x["list_version"] or "" for x in v))} for k, v in lists.items()},
             "total": {l: row("ALL", l) for l in ORDER}, "english": english, "languages": languages, "years": {k: years[k] for k in ("first", "last", "articles")}, "in_journals": years["in_journals"]}
@@ -98,7 +162,7 @@ def main():
 
     ids = [s["id"] for s in subs]
     a = df[(df["list"] == "all") & (df.subject != "ALL") & (df.country != "UNKNOWN")].pivot(index="country", columns="subject", values="articles").reindex(columns=ids).fillna(0).astype(int)
-    json.dump({"subjects": ids, "n": {c: [int(v) for v in r] for c, r in a.iterrows()}}, open(OUT / "countries.json", "w"), separators=(",", ":"))
+    json.dump({"subjects": ids, "n": {c: [int(v) for v in r] for c, r in a.iterrows()}, "about": about, "partners": partners}, open(OUT / "countries.json", "w"), separators=(",", ":"))
 
     print("subjects", len(subs), "| countries", len(countries), "| languages", len(languages))
     for l in ORDER:

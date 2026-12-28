@@ -1,17 +1,15 @@
 # OpenKnowledgeAtlas
 
-**Mapping decolonization in academic knowledge networks, one field at a time**
+**Who decides what counts as knowledge? 250 subjects, 240 countries and territories**
 
-This repository applies **Social Network Analysis (SNA)** to authorship and collaboration
-patterns across academic fields, to surface structural inequities in global knowledge
-production: who sits at the core of a field's collaboration network, who remains peripheral,
-and who is structurally left out. Each field is analysed independently with the same method
-and pipeline, so the project scales by adding fields rather than by rewriting itself.
+The site counts 61.8 million research articles in OpenAlex (2015 to 2025) and shows, for every subject and
+country: whose work each journal list keeps, who writes about whom, which countries write together, and
+how many articles have no country on record. All of it comes from count queries; no article records are downloaded.
 
-It started as a single-field study — *"Decolonizing Health Professions Education Research: An
-Analysis of Global Network Patterns and Equity Implications"* — and has since expanded to a
-second field (Economics & Business), a third (Hospice & Palliative Care), a fourth (Development
-Economics) and a fifth (Health Policy & Systems), with the pipeline and dashboard built to take an Nth field without restructuring.
+It grew out of a study of one field, *"Decolonizing Health Professions Education Research: An
+Analysis of Global Network Patterns and Equity Implications"*, and four more like it, which apply **Social
+Network Analysis (SNA)** to detailed records from leading journals. Those five studies left the site in December
+2026. Their pages, data and code are kept in [`archive/five-fields/`](archive/five-fields/), `fields/` and `scripts/`.
 
 ---
 
@@ -24,21 +22,21 @@ education.
 
 ---
 
-## Live Dashboards
-Interactive dashboards (choropleth map + co-authorship network explorer) are published via
-GitHub Pages. The home page is the map of all subjects; each field has its own page:
+## The site
+- **https://psitthirat.github.io/OpenKnowledgeAtlas/** in English
+- **https://psitthirat.github.io/OpenKnowledgeAtlas/th/** in Thai
 
-- **https://psitthirat.github.io/OpenKnowledgeAtlas/** — All 250 subjects at once: whose work each journal list keeps ([in Thai](https://psitthirat.github.io/OpenKnowledgeAtlas/th/)). The old address `/world/` forwards here.
-- **https://psitthirat.github.io/OpenKnowledgeAtlas/fields/** — the five fields side by side, links to every field
-- **https://psitthirat.github.io/OpenKnowledgeAtlas/meded/** — Health Professions Education
-- **https://psitthirat.github.io/OpenKnowledgeAtlas/econ/** — Economics & Business
-- **https://psitthirat.github.io/OpenKnowledgeAtlas/palli/** — Hospice & Palliative Care
-- **https://psitthirat.github.io/OpenKnowledgeAtlas/devecon/** — Development Economics
-- **https://psitthirat.github.io/OpenKnowledgeAtlas/hpsr/** — Health Policy & Systems
+Old addresses (`/world/`, `/meded/`, `/econ/`, `/palli/`, `/devecon/`, `/hpsr/`) forward to the home page.
+It is a static D3.js page that reads precomputed counts, so it needs no server or API calls. Any push to `dashboard/` on
+`main` redeploys it automatically via GitHub Actions (`.github/workflows/pages.yml`).
 
-Each is a static D3.js app that reads precomputed data bundles, so it needs no server or API
-calls. Any push to `dashboard/` on `main` redeploys it automatically via GitHub Actions
-(`.github/workflows/pages.yml`).
+**To refresh the numbers** (an OpenAlex key in `.env`; the counts take two or three days of the free daily allowance):
+```bash
+python3 scripts/fetch_world.py          # articles by subject, country, language and journal list
+python3 scripts/fetch_world_years.py    # articles per year and language
+python3 scripts/fetch_world_who.py      # who writes about whom, and which countries write together
+python3 scripts/export_world.py         # writes dashboard/world/data/
+```
 
 ---
 
@@ -73,21 +71,22 @@ scripts/
   geocoder.py                  # NLP + Google Maps geocoding (legacy fallback, not used by the current pipeline — see legacy/README.md)
   network.py                     # Co-authorship graph construction, centrality, community detection
   visualization.py                # Choropleth/bump-chart/network plotting helpers (used inside each field's notebook)
-  export_dashboard_data.py         # Exports one field's aggregations to dashboard/<field>/data.js + dashboard/shared/world.js
-  export_hub_comparison.py         # Re-aggregates every field's data.js into dashboard/shared/hub_comparison.js for the hub page's cross-field comparison
+  export_dashboard_data.py         # Exports one field's aggregations to archive/five-fields/<field>/data.js + shared/world.js
+  export_hub_comparison.py         # Re-aggregates every field's data.js into archive/five-fields/shared/hub_comparison.js for the comparison page
   title_places.py                  # Finds country names in paper titles (used by export_extra_metrics.py)
-  export_extra_metrics.py          # "Who leads" and "who is written about" for every field -> dashboard/<field>/extra.js
+  export_extra_metrics.py          # "Who leads" and "who is written about" for every field -> archive/five-fields/<field>/extra.js
   fetch_world.py, fetch_world_years.py   # Count queries only (no records) for the all-subjects map -> data/world/
+  fetch_world_who.py               # Count queries only: titles that name a country, articles across borders, ties between countries
   export_world.py                  # Turns those counts into dashboard/world/data/
-  export_hub_authorship.py         # Folds every field's extra.js into dashboard/shared/hub_authorship.js for the hub page
+  export_hub_authorship.py         # Folds every field's extra.js into archive/five-fields/shared/hub_authorship.js
 
 dashboard/
   index.html, th/index.html  # Home page: the all-subjects map, English and Thai
-  shared/                # style.css, app.js, world.js, vendor/, tooltip.js, share.js -- identical across every field, not duplicated
-                            # hub_comparison.js + hub_compare.js are hub-page-only (cross-field comparison data + renderer)
+  shared/                # style.css, ui.js, tooltip.js, share.js, fonts/, vendor/
   world/                 # What the map runs on: text.js (all sentences), world.js, world.css, data/. Its index pages only forward old links
-  fields/                # Hub page: links to each field + the cross-field comparison section
-  meded/, econ/, palli/, devecon/, hpsr/   # One index.html + data.js + extra.js per field
+  meded/, econ/, palli/, devecon/, hpsr/   # Forward old links to the home page
+
+archive/five-fields/   # The five studies of leading journals as they were on the site, and their comparison page (fields/)
 
 legacy/                # Pre-OpenAlex, Scopus-era pipeline and the original Thailand subanalysis -- kept for reference, not maintained (see legacy/README.md)
 ```
@@ -148,7 +147,9 @@ re-running it doesn't regenerate a bloated list of things you've already labeled
 
 ---
 
-## Adding a new field
+## Adding a new field to the archived studies
+The site itself needs none of this: it already holds every subject.
+
 1. Add the field's journal/source IDs to `data/source_id.csv` under a new `group` value.
 2. `python3 -m scripts.fetch_field fetch --field <field>`, then
    `python3 -m scripts.fetch_field pending --field <field>` to list the institutions and affiliation
@@ -161,22 +162,24 @@ re-running it doesn't regenerate a bloated list of things you've already labeled
    exploratory figures.
 4. Run `python3 -m scripts.export_dashboard_data --field <field>` and
    `python3 -m scripts.export_extra_metrics --field <field>` to generate `data.js` and `extra.js`
-   in `dashboard/<field>/`.
-5. Copy `dashboard/devecon/index.html` to `dashboard/<field>/`, edit the hero copy and meta tags in
+   in `archive/five-fields/<field>/`.
+5. Copy `archive/five-fields/devecon/index.html` to `archive/five-fields/<field>/`, edit the hero copy and meta tags in
    `index.html` (paths already point at `../shared/`, no need to touch those).
-6. Add a card for the new field on `dashboard/fields/index.html` (the hub page) and on both home pages, a link in every page's field
+6. Add a card for the new field on `archive/five-fields/fields/index.html` (the comparison page), a link in every page's field
    menu, and a `FIELD_NAMES` entry in `scripts/export_hub_comparison.py`.
 7. Run `python3 -m scripts.export_hub_comparison` and `python3 -m scripts.export_hub_authorship`
    to fold the new field into the hub
    page's cross-field comparison (collaboration equity, small-world coefficient, most
    central countries). A new field also needs its own colour,
-   `--field-<slug>` in `dashboard/shared/style.css` (light and dark, checked against the other field colours
-   for colour-blind readers), and short names in `dashboard/shared/hub_compare.js`.
+   `--field-<slug>` in `archive/five-fields/shared/style.css` (light and dark, checked against the other field colours
+   for colour-blind readers), and short names in `archive/five-fields/shared/hub_compare.js`.
 
 ---
 
 ## Methods
-- **Data Source**: Field-specific journals indexed via the OpenAlex API (2015–2026). Each field's
+- **The site**: counts from the OpenAlex API, articles of 2015 to 2025, in OpenAlex's 250 subfields that hold articles. The page explains
+  each count under "How this was counted".
+- **The archived studies**: field-specific journals indexed via the OpenAlex API (2015–2026). Each field's
   journal list is authored once in `data/source_id.csv`, with its selection basis noted in that
   field's pipeline notebook -- the Hospice & Palliative Care list, for instance, is the top 20
   publications under Google Scholar Metrics' *Hospice & Palliative Medicine* subcategory, ranked
@@ -193,10 +196,6 @@ re-running it doesn't regenerate a bloated list of things you've already labeled
 - Some LMICs (e.g., Kenya, Cambodia, Sudan) show emerging centrality.
 - The field is in a transitional phase of decolonization.
 
-Economics & Business and Hospice & Palliative Care findings are still being written up — see the
-live dashboards ([econ](https://psitthirat.github.io/OpenKnowledgeAtlas/econ/),
-[palli](https://psitthirat.github.io/OpenKnowledgeAtlas/palli/)) for the current data.
-
 ---
 
 ## Usage
@@ -208,7 +207,7 @@ pip install -r scripts/requirements.txt
 Then open a field's notebook (e.g. `fields/meded/pipeline.ipynb`) to reproduce that field's
 analysis, or run the pipeline scripts directly for a given field:
 ```bash
-python3 -m scripts.export_dashboard_data --field meded   # regenerate dashboard/meded/data.js
+python3 -m scripts.export_dashboard_data --field meded   # regenerate archive/five-fields/meded/data.js
 python3 -m scripts.export_hub_comparison                 # always run after it, or the hub page shows old numbers
 ```
 

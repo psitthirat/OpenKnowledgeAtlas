@@ -1,12 +1,12 @@
-// Share row + GoatCounter view count, wired the same way on the hub page
-// and every field dashboard. Self-contained (no dependency on app.js/DATA)
-// so the hub page -- which never loads a field's data.js -- can use it too.
+// Share row and GoatCounter view count, on both home pages. Needs nothing else on the page.
 (function () {
   "use strict";
 
   // Site code from https://www.goatcounter.com -- must match the
-  // data-goatcounter URL in every dashboard/*/index.html page.
+  // data-goatcounter URL in dashboard/index.html and dashboard/th/index.html.
   const GOATCOUNTER_CODE = "psitthirat";
+
+  const TH = document.documentElement.lang === "th";
 
   function wireShareAndViews() {
     const copyBtn = document.getElementById("share-copy");
@@ -16,26 +16,28 @@
     const viewCount = document.getElementById("view-count");
     if (!copyBtn && !shareX && !shareLinkedin && !shareEmail && !viewCount) return;
 
-    const pageUrl = window.location.href;
-    const shareText = document.title;
-
-    if (shareX) {
-      shareX.href = `https://twitter.com/intent/tweet?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(shareText)}`;
-    }
-    if (shareLinkedin) {
-      shareLinkedin.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
-    }
-    if (shareEmail) {
-      shareEmail.href = `mailto:?subject=${encodeURIComponent(shareText)}&body=${encodeURIComponent(pageUrl)}`;
-    }
+    // The address changes while the page is open (the chosen list, the open panel), so read it when a button is pressed.
+    const pageUrl = () => window.location.href.replace("#earlier", "");
+    const text = encodeURIComponent(document.title);
+    const links = [
+      [shareX, (u) => `https://twitter.com/intent/tweet?url=${u}&text=${text}`],
+      [shareLinkedin, (u) => `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+      [shareEmail, (u) => `mailto:?subject=${text}&body=${u}`],
+    ];
+    links.forEach(([a, to]) => {
+      if (!a) return;
+      const set = () => { a.href = to(encodeURIComponent(pageUrl())); };
+      set();
+      ["pointerdown", "focus"].forEach((e) => a.addEventListener(e, set));
+    });
     if (copyBtn) {
       copyBtn.addEventListener("click", () => {
-        navigator.clipboard.writeText(pageUrl).then(() => {
+        navigator.clipboard.writeText(pageUrl()).then(() => {
           copyBtn.classList.add("copied"); // style.css swaps the icon for a tick
-          copyBtn.setAttribute("aria-label", "Link copied");
+          copyBtn.setAttribute("aria-label", TH ? "คัดลอกแล้ว" : "Link copied");
           setTimeout(() => {
             copyBtn.classList.remove("copied");
-            copyBtn.setAttribute("aria-label", "Copy link");
+            copyBtn.setAttribute("aria-label", TH ? "คัดลอกลิงก์" : "Copy link");
           }, 1500);
         });
       });

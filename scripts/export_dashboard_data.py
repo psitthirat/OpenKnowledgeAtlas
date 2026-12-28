@@ -4,9 +4,9 @@ Export precomputed dashboard data for one field.
 Reproduces the aggregations built in each field's `fields/<field>/pipeline.ipynb`
 (sections 3-5: country-level analysis, co-authorship network, and
 concentration) and writes them to a per-field JS file
-(`dashboard/<field>/data.js`) that assigns the payload to
+(`archive/five-fields/<field>/data.js`) that assigns the payload to
 `window.DASHBOARD_DATA`, plus a simplified world boundary file shared by every
-field (`dashboard/shared/world.js` -> `window.WORLD_GEOJSON`, identical
+field (`archive/five-fields/shared/world.js` -> `window.WORLD_GEOJSON`, identical
 regardless of field so it's written once, not duplicated). Both are loaded
 via <script> tags so each field's dashboard page works from a plain `file://`
 URL with no server and no fetch/CORS concerns.
@@ -31,7 +31,7 @@ from shapely.geometry import MultiPolygon, Polygon
 from scripts import match_check, network
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DASHBOARD_DIR = os.path.join(REPO_ROOT, "dashboard")
+DASHBOARD_DIR = os.path.join(REPO_ROOT, "archive", "five-fields")
 SHARED_DIR = os.path.join(DASHBOARD_DIR, "shared")
 os.makedirs(SHARED_DIR, exist_ok=True)
 
@@ -450,7 +450,7 @@ def main(field):
 
     # ------------------------------------------------------------------
     # Write simplified world boundaries -- identical across every field, so
-    # this lives in dashboard/shared/ and is simply overwritten (not
+    # this lives in archive/five-fields/shared/ and is simply overwritten (not
     # duplicated per field) each time this script runs.
     # ------------------------------------------------------------------
     print("Simplifying world boundaries...")

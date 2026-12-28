@@ -14,3 +14,5 @@ __pycache__/
 # pre-OpenAlex Scopus-era pipeline, kept locally for reference -- not yet
 # committed/deleted, pending a decision on whether to keep or drop it
 /legacy/
+# every answer kept by scripts/fetch_world_who.py so a second run asks only for what is missing
+/data/world/who_answers.jsonl

@@ -8,8 +8,8 @@ Export the two authorship-position measures added in December 2026:
          anyone based in that country is among the authors
 
 Both come from the metadata already saved in data/metadata/<field>/; nothing is
-fetched. Output: dashboard/<field>/extra.js (window.DASHBOARD_EXTRA). The
-original dashboard/<field>/data.js is read by nothing here and never written.
+fetched. Output: archive/five-fields/<field>/extra.js (window.DASHBOARD_EXTRA). The
+original archive/five-fields/<field>/data.js is read by nothing here and never written.
 
 Run from the project root:
     python3 -m scripts.export_extra_metrics --field meded
@@ -243,7 +243,7 @@ def main(field):
     if moved >= STATED_GAP:
         place["stated"] = {"by_income": stated.astype(int).reset_index().to_dict("records")}
 
-    out = os.path.join(REPO_ROOT, "dashboard", field, "extra.js")
+    out = os.path.join(REPO_ROOT, "archive", "five-fields", field, "extra.js")
     with open(out, "w") as f:
         f.write("window.DASHBOARD_EXTRA = " + json.dumps({"lead": lead, "place": place}, separators=(",", ":"), ensure_ascii=False) + ";\n")
     print(field, os.path.getsize(out), "bytes")

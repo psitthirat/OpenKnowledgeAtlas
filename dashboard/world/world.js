@@ -1,5 +1,5 @@
 // Every article in the index, seen through seven lists.
-// Data: data/world.json and data/countries.json, from scripts/export_world.py.
+// Data: data/world.json, data/countries.json and data/ties.json, from scripts/export_world.py.
 (async function () {
   "use strict";
   const { fmtInt, esc, ready, onResize, isNarrow, ttTitle, ttRow } = OKA;
@@ -7,7 +7,7 @@
   const HERE = document.querySelector('script[src*="world.js"]').src, TH = document.documentElement.lang === "th", T = window.WORLD_TEXT[TH ? "th" : "en"];
   const load = (f) => fetch(new URL("data/" + f, HERE)).then((r) => r.json());
   const [W, thai] = await Promise.all([load("world.json"), TH ? load("names_th.json") : null, new Promise((r) => ready(r))]);
-  let byCountry = null; // loaded the first time a country is opened
+  let byCountry = null, ties = null; // loaded the first time a country or a subject is opened
 
   const M = W.meta, ORDER = M.order, at = Object.fromEntries(ORDER.map((k, i) => [k, i]));
   const HOME = { scielo: "BR", jpps: "NG", sinta: "ID", tci: "TH" };
@@ -63,7 +63,8 @@
     if (judge !== "all") p.set("list", judge);
     if ($("sub-sort").value !== "field") p.set("order", $("sub-sort").value);
     if (opened) p.set("open", opened);
-    try { history[push ? "pushState" : "replaceState"]({ panel: !!push || !!(history.state && history.state.panel && opened) }, "", p.size ? "?" + p : location.pathname); } catch (e) { /* file:// */ }
+    const deep = opened ? (history.state && history.state.panel) || 0 : 0;
+    try { history[push ? "pushState" : "replaceState"]({ panel: deep + (push ? 1 : 0) }, "", p.size ? "?" + p : location.pathname); } catch (e) { /* file:// */ }
   }
 
   // -------------------------------------------------------------- the lists
@@ -189,18 +190,39 @@
     chosenColumn();
   });
 
+  // ------------------------------------------------------ who writes about whom
+  // who: [articles naming a place of the group, those with an author there], for high-income, China and other
+  // low- and middle-income countries, then the last two inside the Leiden list. Too few articles give no share.
+  const MANY = 300, FEW = 100, local = ([named, there]) => [there, named];
+  const add = (list, i) => [0, 1].map((j) => d3.sum(list, (s) => s.who[i][j]));
+  // Both shares side by side need the same mix of subjects: the Leiden list holds fewer articles in the social sciences,
+  // where local authors are rarer, so its overall share looks as high as everyone's. Hence one pair of bars per area.
+  const DOMAINS = ["Social Sciences", "Physical Sciences", "Life Sciences", "Health Sciences"].map((d) => { const v = W.subjects.filter((s) => s.domain === d); return [d, add(v, 2), add(v, 4)]; });
+  const everyone = add(W.subjects, 2), [, soc, socCore] = DOMAINS[0];
+  $("about-say").textContent = T.aboutSay(big(everyone[0]), pct(...local(everyone)));
+  $("about-areas").innerHTML = DOMAINS.map(([d, a, c]) => `<p class="ab-name">${T.domains[d]}</p>`
+    + [[LIST.all.name, a, "lm"], [LIST.core.name, c, "any"]].map(([n, v, g]) => `<div class="drow"><span>${n}</span>${one(g, v[1] / v[0])}<span>${pct(...local(v))}<small>${short(v[0])}</small></span></div>`).join("")).join("")
+    + `<p class="fig-note">${T.areaNote(pct(...local(soc)), pct(...local(socCore)))}</p>`;
+  const NAMED_MOST = 1000, low = W.countries.filter((d) => d.g === "lm" && d.ab && d.ab[0] >= NAMED_MOST).sort((a, b) => a.ab[1] / a.ab[0] - b.ab[1] / b.ab[0]);
+  const top5 = low.slice().sort((a, b) => b.ab[0] - a.ab[0]).slice(0, 5);
+  $("about-least").innerHTML = low.slice(0, 11).map((d) => `<div class="drow"><button type="button" data-c="${d.id}">${esc(d.name)}</button>${one("lm", d.ab[1] / d.ab[0])}<span>${pct(...local(d.ab))}<small>${fmtInt(d.ab[0])}</small></span></div>`).join("")
+    + `<p class="fig-note">${T.leastNote(low.filter((d) => d.ab[1] < .5 * d.ab[0]).length, low.length, top5.map((d) => d.name), pct(d3.sum(top5, (d) => d.ab[0]), everyone[0]))}</p>`;
+  $("about-least").addEventListener("click", (evt) => { const b = evt.target.closest("[data-c]"); if (b) open(b.dataset.c); });
+  $("about-order").addEventListener("click", () => { sort.value = "about"; subjects(); remember(); $("subjects").scrollIntoView(); });
+
   // ---------------------------------------------------------- the 250 subjects
   const q = $("sub-filter"), sort = $("sub-sort");
-  if (["no", "kept"].includes(params.get("order"))) sort.value = params.get("order");
+  if (["no", "kept", "about"].includes(params.get("order"))) sort.value = params.get("order");
   function subjects() {
     const j = at[judge], text = q.value.trim().toLowerCase();
     $("sub-list").value = judge;
     if (judge === "all" && sort.value === "kept") sort.value = "field";
     const kept = (s) => s.n[j][0] / s.n[0][0], no = (s) => s.n[0][5] / s.n[0][0];
-    const list = W.subjects.filter((s) => !text || [s.name, s.field, s.en || "", s.fieldEn || ""].some((x) => x.toLowerCase().includes(text)));
-    const value = (s) => (sort.value === "no" ? pct(s.n[0][5], s.n[0][0]) : judge === "all" ? short(s.n[0][0]) : pct(s.n[j][0], s.n[0][0]));
-    const say = (s) => (judge === "all" ? `${T.nArticles(fmtInt(s.n[0][0]))}, ${splitText(s.n[0])}` : T.keptBy(pct(s.n[j][0], s.n[0][0]), LIST[judge].name));
-    const row = (s) => `<button type="button" class="srow" data-s="${s.id}"><span>${esc(s.name)}</span>${sort.value === "no" ? bar(s.n[0]) : bar(s.n[j], kept(s))}<span class="v" aria-hidden="true">${value(s)}</span><span class="vh">${say(s)}</span></button>`;
+    const about = sort.value === "about";
+    const list = W.subjects.filter((s) => (!about || s.who[2][0] >= MANY) && (!text || [s.name, s.field, s.en || "", s.fieldEn || ""].some((x) => x.toLowerCase().includes(text))));
+    const value = (s) => (about ? pct(...local(s.who[2])) : sort.value === "no" ? pct(s.n[0][5], s.n[0][0]) : judge === "all" ? short(s.n[0][0]) : pct(s.n[j][0], s.n[0][0]));
+    const say = (s) => (about ? T.aboutRow(pct(...local(s.who[2]))) : judge === "all" ? `${T.nArticles(fmtInt(s.n[0][0]))}, ${splitText(s.n[0])}` : T.keptBy(pct(s.n[j][0], s.n[0][0]), LIST[judge].name));
+    const row = (s) => `<button type="button" class="srow" data-s="${s.id}"><span>${esc(s.name)}</span>${about ? one("lm", s.who[2][1] / s.who[2][0]) : sort.value === "no" ? bar(s.n[0]) : bar(s.n[j], kept(s))}<span class="v" aria-hidden="true">${value(s)}</span><span class="vh">${say(s)}</span></button>`;
     let html;
     const wasOpen = new Set(Array.from($("index").querySelectorAll("details[open] h3"), (h) => h.textContent));
     if (sort.value === "field") {
@@ -208,13 +230,14 @@
       html = by.map(([f, v]) => (isNarrow()
         ? `<details class="grp"${text ? " open" : ""}><summary><h3>${esc(f)}</h3><span>${v.length}</span></summary>${v.map(row).join("")}</details>`
         : `<div class="grp"><h3>${esc(f)}</h3>${v.map(row).join("")}</div>`)).join("");
-    } else html = list.sort((a, b) => (sort.value === "no" ? no(b) - no(a) : kept(a) - kept(b))).map(row).join("");
-    $("index").classList.toggle("counts", judge === "all" && sort.value !== "no");
+    } else html = list.sort((a, b) => (about ? a.who[2][1] / a.who[2][0] - b.who[2][1] / b.who[2][0] : sort.value === "no" ? no(b) - no(a) : kept(a) - kept(b))).map(row).join("");
+    $("legend-2").hidden = $("sub-list").disabled = about;
+    $("index").classList.toggle("counts", judge === "all" && sort.value !== "no" && !about);
     $("index").innerHTML = html;
     if (!text) $("index").querySelectorAll("details").forEach((d) => { if (wasOpen.has(d.querySelector("h3").textContent) && wasOpen.size < 26) d.open = true; });
     $("index-empty").hidden = list.length > 0; $("sub-all").hidden = !text;
     $("index-key").textContent = (list.length < W.subjects.length ? T.some(list.length, W.subjects.length) : "") + T.right
-      + (sort.value === "no" ? T.rightNo : judge === "all" ? T.rightAll : T.rightKept(judge, LIST[judge].name));
+      + (about ? T.rightAbout(MANY) : sort.value === "no" ? T.rightNo : judge === "all" ? T.rightAll : T.rightKept(judge, LIST[judge].name));
   }
   $("sub-all").addEventListener("click", () => { q.value = ""; subjects(); q.focus(); });
   q.addEventListener("input", subjects); sort.addEventListener("change", () => { if (sort.value === "kept" && judge === "all") set("core"); else { subjects(); remember(); } });
@@ -243,16 +266,76 @@
   // -------------------------------------------------------------- the drawer
   const drawer = $("drawer");
   const listRows = (n, g) => ORDER.slice(1).map((k) => `<div class="drow lists${k === judge ? " is-on" : ""}"><span>${LIST[k].name}${tag(k)}</span>${one(g, n[at[k]] / n[0])}<span>${pct(n[at[k]], n[0])}<small>${fmtInt(n[at[k]])}</small></span></div>`).join("");
+  // Whose articles a list keeps: the chosen list, or the Leiden one when none is chosen.
+  function whose(s) {
+    const k = judge === "all" ? "core" : judge, a = s.n[0], b = s.n[at[k]];
+    const rows = [["hi", 1], ["cn", 2], ["lm", 3], ["no", 5]].filter(([, i]) => a[i] >= FEW);
+    return `<h3>${T.whose(LIST[k].name)}</h3>${rows.map(([g, i]) => `<div class="drow"><span>${g === "no" ? T.none : T.group[g]}</span>${one(g, b[i] / a[i])}<span>${pct(b[i], a[i])}</span></div>`).join("")}<p class="fig-note">${T.whoseNote}</p>`;
+  }
+  function aboutSubject(s) {
+    const [, , all, , core] = s.who, head = `<h3>${T.about}</h3>`;
+    if (all[0] < FEW) return `${head}<p>${T.aboutFew(fmtInt(all[0]))}</p><p class="fig-note">${T.aboutLimit}</p>`;
+    return `${head}<p>${T.aboutSubj(fmtInt(all[0]), pct(...local(all)), core[0] >= FEW ? pct(...local(core)) : null)}</p>
+      ${s.about.map(([c, n, l]) => `<div class="drow"><button type="button" data-open="${c}">${esc(cName(c))}</button>${one("lm", l / n)}<span>${pct(l, n)}<small>${fmtInt(n)}</small></span></div>`).join("")}
+      <p class="fig-note">${s.about.length ? T.aboutSubjNote + " " : ""}${T.aboutLimit}</p>`;
+  }
+  // Between countries: only high-income ones, high-income with others, or no high-income country at all.
+  const KIND = { hi: "seg-hi", mixed: "seg-any", lm: "seg-lm" };
+  const rich = (c) => (country.get(c) || {}).g === "hi", kind = (a, b) => (rich(a) && rich(b) ? "hi" : rich(a) || rich(b) ? "mixed" : "lm");
+  function together(s) {
+    const [all, hi, both, none, lm, lmHi] = s.mix, known = s.n[0][0] - s.n[0][5], head = `<h3>${T.together}</h3>`;
+    if (all < FEW) return `${head}<p>${T.mixFew(fmtInt(all))}</p>`;
+    return `${head}<p>${T.mixSay(pct(all, known), lm >= FEW ? pct(lmHi, lm) : null)}</p>
+      <span class="bar" aria-hidden="true">${[["hi", hi], ["mixed", both], ["lm", none]].map(([k, v]) => `<i class="${KIND[k]}" style="width:${(100 * v / all).toFixed(2)}%"></i>`).join("")}</span>
+      <div class="legend">${[["hi", hi], ["mixed", both], ["lm", none]].map(([k, v], i) => `<span class="legend-item"><span class="sq ${KIND[k]}"></span>${T.kinds[i]} ${pct(v, all)}</span>`).join("")}</div>
+      <div id="net"></div>`;
+  }
+  // Countries on a circle, one line per pair that writes together. The same ties are listed under the drawing.
+  async function network(s) {
+    ties = ties || await load("ties.json").catch(() => ({}));
+    const host = $("net"), rows = (ties[s.id] || []).filter((t) => t[2] >= 5);
+    if (!host || opened !== s.id || rows.length < 6) return;
+    const sum = new Map(); rows.forEach(([a, b, n]) => { sum.set(a, (sum.get(a) || 0) + n); sum.set(b, (sum.get(b) || 0) + n); });
+    const g = (c) => (country.get(c) || { g: "un" }).g, rank = { hi: 0, un: 1, cn: 2, lm: 3 };
+    const ids = Array.from(sum.keys()).sort((a, b) => rank[g(a)] - rank[g(b)] || sum.get(b) - sum.get(a));
+    const w = Math.round(host.getBoundingClientRect().width), room = w < 380 ? 78 : 96, R = w / 2 - room, top = rows[0][2];
+    const spot = new Map(ids.map((c, i) => { const t = 2 * Math.PI * i / ids.length - Math.PI / 2; return [c, { t, x: R * Math.cos(t), y: R * Math.sin(t) }]; }));
+    const label = (c) => { const n = TH && c === "GB" ? "สหราชอาณาจักร" : cName(c); return n.length > 17 ? n.slice(0, 15).trim() + "…" : n; };
+    host.innerHTML = `<svg viewBox="${-w / 2} ${-w / 2} ${w} ${w}" width="${w}" height="${w}" role="img" aria-label="${esc(T.netLabel(s.name))}"></svg>
+      <div id="net-who" aria-live="polite"><p class="fig-note">${T.netPick}</p></div>
+      <p class="fig-note">${T.netNote(rows.length, ids.length)}</p>
+      <details class="w-table"${w < 380 ? " open" : ""}><summary>${T.netList(w < 380 ? 10 : 15)}</summary>${rows.slice(0, w < 380 ? 10 : 15).map(([a, b, n]) => `<div class="drow"><span>${esc(T.pair(cName(a), cName(b)))}</span>${`<span class="bar" aria-hidden="true"><i class="${KIND[kind(a, b)]}" style="width:${(100 * n / top).toFixed(1)}%"></i></span>`}<span>${fmtInt(n)}</span></div>`).join("")}</details>`;
+    const svg = d3.select(host).select("svg");
+    const lines = svg.append("g").attr("fill", "none").selectAll("path").data(rows.slice().reverse()).join("path").attr("class", ([a, b]) => "tie " + kind(a, b))
+      .attr("d", ([a, b]) => { const p = spot.get(a), q = spot.get(b); return `M${p.x},${p.y}Q${(p.x + q.x) * .16},${(p.y + q.y) * .16} ${q.x},${q.y}`; })
+      .style("stroke-width", (t) => Math.max(.7, 9 * Math.sqrt(t[2] / top)).toFixed(2) + "px");
+    const dots = svg.append("g").selectAll("g").data(ids).join("g").attr("class", "spot").attr("transform", (c) => `translate(${spot.get(c).x.toFixed(1)},${spot.get(c).y.toFixed(1)})`);
+    dots.append("circle").attr("r", 13).style("fill", "transparent");
+    dots.append("circle").attr("r", 5).attr("class", (c) => "dot-" + g(c));
+    dots.append("text").attr("dy", ".35em").text(label).attr("transform", (c) => { const d = spot.get(c).t * 180 / Math.PI, left = Math.cos(spot.get(c).t) < -.001; return `rotate(${left ? d + 180 : d}) translate(${left ? -10 : 10},0)`; })
+      .style("text-anchor", (c) => (Math.cos(spot.get(c).t) < -.001 ? "end" : "start"));
+    const near = (c) => rows.filter((t) => t[0] === c || t[1] === c).slice(0, 5).map(([a, b, n]) => [a === c ? b : a, n]);
+    let picked = null;
+    const only = (c) => { lines.classed("off", (t) => c && t[0] !== c && t[1] !== c); dots.classed("on", (x) => x === c); };
+    // Pointing shows a country's ties; a click or a tap keeps them, with the numbers under the drawing.
+    dots.on("pointerenter", (evt, c) => { if (evt.pointerType === "mouse") only(c); }).on("pointerleave", () => only(picked))
+      .on("click", (evt, c) => {
+        picked = picked === c ? null : c; only(picked);
+        $("net-who").innerHTML = !picked ? `<p class="fig-note">${T.netPick}</p>` : `<p class="cap">${T.netWho(cName(c))}</p>${near(c).map(([x, n]) => `<div class="drow"><span>${esc(cName(x))}</span><span class="bar" aria-hidden="true"><i class="${KIND[kind(c, x)]}" style="width:${(100 * n / near(c)[0][1]).toFixed(1)}%"></i></span><span>${fmtInt(n)}</span></div>`).join("")}`;
+      });
+  }
   function subjectPage(s) {
     const t = s.n[0], max = s.top.length ? s.top[0][1] : 1;
     return `<h2 id="d-title" tabindex="-1">${esc(s.name)}</h2><p class="d-sub">${esc(s.field)}${TH ? `<br><span lang="en">${esc(s.en)}</span>` : ""}</p>
       <p class="d-big">${T.subjBig(fmtInt(t[0]), pct(t[5], t[0]))}</p>${bar(t)}
       <div class="legend">${key("")}</div><p class="fig-note">${T.unit}</p>
-      <p class="d-flag">${T.flag}</p>
-      <h3>${T.keeps}</h3>${listRows(s.n.map((r) => r[0]), "any")}
-      <h3>${T.where}</h3>${s.top.map(([c, v]) => `<div class="drow"><button type="button" data-open="${c}">${esc(cName(c))}</button>${one((country.get(c) || { g: "un" }).g, v / max)}<span>${short(v)}</span></div>`).join("")}
+      ${t[5] >= .4 * t[0] ? `<p class="d-warn">${T.much(pct(t[5], t[0]))}</p>` : ""}
+      <h3>${T.where}</h3>${s.top.slice(0, 6).map(([c, v]) => `<div class="drow"><button type="button" data-open="${c}">${esc(cName(c))}</button>${one((country.get(c) || { g: "un" }).g, v / max)}<span>${short(v)}</span></div>`).join("")}
       <p class="fig-note">${T.topNote}</p>
-      <h3>${T.langs}</h3>${s.lang.filter(([c]) => c !== "unknown").map(([c, v]) => `<div class="drow"><span>${lName(c)}</span>${one("any", v / t[0])}<span>${pct(v, t[0])}</span></div>`).join("")}`;
+      ${whose(s)}${aboutSubject(s)}${together(s)}
+      <h3>${T.keeps}</h3>${listRows(s.n.map((r) => r[0]), "any")}
+      <h3>${T.langs}</h3>${s.lang.filter(([c]) => c !== "unknown").map(([c, v]) => `<div class="drow"><span>${lName(c)}</span>${one("any", v / t[0])}<span>${pct(v, t[0])}</span></div>`).join("")}
+      <p class="d-flag">${T.flag}</p>`;
   }
   // The language a country mostly writes in, other than English: its articles without a country may be from there.
   const TONGUE = { zh: "CN", ja: "JP", ko: "KR", de: "DE AT", it: "IT", ru: "RU BY", fr: "FR", pt: "BR PT AO MZ", id: "ID", th: "TH", tr: "TR", uk: "UA", pl: "PL", fa: "IR", vi: "VN", nl: "NL", hu: "HU", el: "GR", sv: "SE", no: "NO", da: "DK", fi: "FI", cs: "CZ", hr: "HR",
@@ -263,6 +346,18 @@
     const l = Object.keys(TONGUE).find((k) => TONGUE[k].split(" ").includes(d.id)), row = l && L.find((x) => x[0] === l);
     if (!row || row[2] < .05 * d.n[0]) return `<p class="d-flag">${T.apartAny(big(NOWHERE.n[0]))}</p>`;
     return `<p class="d-warn">${T.apart(bare(l), fmtInt(row[2]))}${FELL[l] ? T.fell(bare(l), FELL[l], fmtInt(inYear(l, FELL[l])), Y.last, fmtInt(inYear(l, Y.last))) : ""}</p>`;
+  }
+  function aboutCountry(d) {
+    const a = byCountry.about[d.id], head = `<h3>${T.aboutThis(d.name)}</h3>`;
+    if (!a) return `${head}<p>${T.aboutNot}</p>`;
+    if (a.all[0] < FEW) return `${head}<p>${T.aboutFewC(fmtInt(a.all[0]))}</p><p class="fig-note">${T.aboutLimit}</p>`;
+    return `${head}<p>${T.aboutC(fmtInt(a.all[0]), pct(...local(a.all)), a.core[0] >= FEW ? pct(...local(a.core)) : null)}</p><p class="fig-note">${T.aboutLimit}</p>
+      ${a.few.length > 2 ? `<p class="cap">${T.fewC}</p>${a.few.map(([i, n, l]) => `<div class="drow"><button type="button" data-open="${i}">${esc(subject.get(i).name)}</button>${one(d.g, l / n)}<span>${pct(l, n)}<small>${fmtInt(n)}</small></span></div>`).join("")}<p class="fig-note">${T.fewCNote}</p>` : ""}`;
+  }
+  function partnersOf(d) {
+    const p = byCountry.partners[d.id], head = `<h3>${T.partners}</h3>`;
+    if (!p || p[0] < FEW) return "";
+    return `${head}<p>${T.partnersSay(pct(p[0], d.n[0]))}</p>${p[1].map(([c, n]) => `<div class="drow">${country.has(c) ? `<button type="button" data-open="${c}">${esc(cName(c))}</button>` : `<span>${esc(cName(c))}</span>`}${one((country.get(c) || { g: "un" }).g, n / p[0])}<span>${pct(n, p[0])}</span></div>`).join("")}<p class="fig-note">${T.partnersNote}</p>`;
   }
   async function countryPage(d) {
     if (d.g === "no") {
@@ -281,6 +376,7 @@
     return `<h2 id="d-title" tabindex="-1">${esc(d.name)}</h2><p class="d-sub">${T.one[d.g]}</p>
       <p class="d-big">${T.big(fmtInt(d.n[0]))}</p>${unsure(d)}
       <h3>${T.keeps}</h3>${listRows(d.n, d.g)}<p class="fig-note">${T.cover}</p>
+      ${aboutCountry(d)}${partnersOf(d)}
       <h3>${T.largest}</h3>${top.map((r) => `<div class="drow"><button type="button" data-open="${r.s.id}">${esc(r.s.name)}</button>${one(d.g, r.n / top[0].n)}<span>${short(r.n)}</span></div>`).join("")}
       ${more.length ? `<h3>${T.more}</h3>${more.map((r) => `<div class="drow"><button type="button" data-open="${r.s.id}">${esc(r.s.name)}</button>${one(d.g, r.x / more[0].x)}<span>${r.x.toFixed(1)}×</span></div>`).join("")}
       <p class="fig-note">${T.moreNote}</p>` : ""}`;
@@ -290,18 +386,19 @@
     if (!s && !c) return;
     const html = s ? subjectPage(s) : await countryPage(c);
     $("d-body").innerHTML = html;
-    const fresh = !drawer.open;
+    const fresh = !drawer.open, same = opened === id;
     if (fresh) drawer.showModal();
     else $("d-title").focus();
     drawer.scrollTop = 0; opened = id;
-    if (!fromHistory && !leaving) remember(fresh);
+    if (s) network(s);
+    if (!fromHistory && !leaving) remember(!same);
   }
   drawer.addEventListener("click", (evt) => {
     const b = evt.target.closest("[data-open]");
     if (b) return void open(b.dataset.open);
     if (evt.target.closest(".d-close") || (evt.target === drawer && evt.clientX < drawer.getBoundingClientRect().left)) drawer.close();
   });
-  // Opening a panel adds a step to the history, so Back closes it, and closing it takes that step away again.
+  // Every panel opened adds a step to the history, so Back returns to the one before, and closing takes all those steps away.
   // history.back() answers later, so a panel opened in between is written down when the answer comes.
   let leaving = false;
   drawer.addEventListener("close", () => {
@@ -309,7 +406,7 @@
     if (!opened) return;
     opened = null;
     if (leaving) return;
-    if (history.state && history.state.panel) { leaving = true; history.back(); } else remember();
+    if (history.state && history.state.panel) { leaving = true; history.go(-history.state.panel); } else remember();
   });
   window.addEventListener("popstate", () => {
     if (leaving) { leaving = false; remember(!!opened); return; }
@@ -324,9 +421,6 @@
   // A country or a subject opens its page; a whole field ("Nursing") filters the list of subjects.
   const names = [...W.countries, ...W.subjects].map((d) => ({ id: d.id, name: d.name, en: d.en }));
   names.push(...Array.from(new Map(W.subjects.map((s) => [s.field, s.fieldEn])), ([f, en]) => ({ field: f, name: f, en })));
-  // The five studies can be found too: OpenAlex has no subject for health policy or medical education, for example.
-  const STUDY = { meded: "medical education แพทยศาสตรศึกษา", econ: "", palli: "palliative care ประคับประคอง", devecon: "", hpsr: "health policy health systems นโยบายสุขภาพ ระบบสุขภาพ" };
-  document.querySelectorAll(".w-deep a").forEach((a) => { const name = a.querySelector("b, strong, span").textContent.trim(), key = a.getAttribute("href").split("/").slice(-2)[0]; names.push({ href: a.href, name, en: STUDY[key] }); });
   $("search-list").innerHTML = names.map((d) => `<option value="${esc(d.name)}">`).join("");
   const ALIAS = { usa: "US", us: "US", america: "US", uk: "GB", britain: "GB", "great britain": "GB", england: "GB", uae: "AE", korea: "KR", "s. korea": "KR", "viet nam": "VN", turkey: "TR", "ivory coast": "CI", burma: "MM", swaziland: "SZ", "czech republic": "CZ",
     holland: "NL", "cape verde": "CV", "east timor": "TL", drc: "CD", "democratic republic of the congo": "CD", macedonia: "MK", vatican: "VA", aotearoa: "NZ",
@@ -347,7 +441,6 @@
   }
   function go(d) {
     $("search-hits").innerHTML = "";
-    if (d.href) return void location.assign(d.href);
     if (d.id) return void open(d.id);
     q.value = d.name; subjects(); $("subjects").scrollIntoView();
   }
@@ -357,7 +450,7 @@
     const text = $("search").value.trim(); hits = find(text);
     const exact = hits.length === 1 && hits[0].id;
     $("search-msg").textContent = !text || exact ? "" : hits.length ? T.hits(hits.length) : T.notFound;
-    $("search-hits").innerHTML = exact ? "" : hits.slice(0, 8).map((d, i) => `<li><button type="button" data-i="${i}">${esc(d.name)}${d.field ? ` <small>${T.wholeField(W.subjects.filter((s) => s.field === d.field).length)}</small>` : d.href ? ` <small>${T.study}</small>` : ""}</button></li>`).join("");
+    $("search-hits").innerHTML = exact ? "" : hits.slice(0, 8).map((d, i) => `<li><button type="button" data-i="${i}">${esc(d.name)}${d.field ? ` <small>${T.wholeField(W.subjects.filter((s) => s.field === d.field).length)}</small>` : ""}</button></li>`).join("");
     if (exact) go(hits[0]);
   });
   $("search-hits").addEventListener("click", (evt) => { const b = evt.target.closest("button"); if (b) { $("search-msg").textContent = ""; go(hits[+b.dataset.i]); } });
@@ -389,6 +482,7 @@
   $("says").textContent = says();
   drawMap(); drawLists(); subjects();
   onResize(() => { drawMap(); drawLists(); subjects(); });
+  $("earlier").hidden = location.hash !== "#earlier"; // where the old addresses of the five studies arrive
   const first = params.get("open");
   if (first) open(first, true);
 })();

@@ -34,23 +34,12 @@
 <link rel="preload" href="shared/fonts/DMSerifDisplay-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="shared/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="shared/style.css?v=47">
-<link rel="stylesheet" href="world/world.css?v=26">
+<link rel="stylesheet" href="world/world.css?v=31">
 </head>
 <body class="is-hub is-world">
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="brand" href="./" aria-label="OpenKnowledgeAtlas, home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="8" opacity=".75"/><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9" opacity=".4"/><circle cx="16" cy="16" r="3.2" fill="currentColor" stroke="none"/></svg><span class="brand-name">OpenKnowledgeAtlas</span></a>
-    <details class="field-menu">
-      <summary><span>Studies</span></summary>
-      <ul aria-label="Studies of leading journals">
-        <li><a href="meded/">Health Professions Education</a></li>
-        <li><a href="econ/">Economics &amp; Business</a></li>
-        <li><a href="palli/">Hospice &amp; Palliative Care</a></li>
-        <li><a href="devecon/">Development Economics</a></li>
-        <li><a href="hpsr/">Health Policy &amp; Systems</a></li>
-        <li class="all"><a href="fields/">All five, side by side</a></li>
-      </ul>
-    </details>
     <span class="proto">First edition, December 2026</span>
     <a class="lang" href="th/" hreflang="th" lang="th">ไทย</a>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/></svg></button>
@@ -58,12 +47,13 @@
   <div id="tooltip" role="tooltip"></div>
 
   <main id="main" class="container" tabindex="-1">
+    <p class="w-moved" id="earlier" hidden>The page you asked for was one of five earlier studies of leading journals. They are no longer on this site. <a href="https://github.com/psitthirat/OpenKnowledgeAtlas/tree/main/archive/five-fields" target="_blank" rel="noopener">Their pages, data and code are on GitHub</a>, and this map now covers all 250 subjects.</p>
     <div class="w-hero">
       <div>
         <p class="on-phone"><span class="proto">First edition, December 2026</span> <a class="lang" href="th/" hreflang="th" lang="th">ไทย</a></p>
         <p class="kicker">Global Epistemic Decolonization</p>
         <h1>Who decides what counts as knowledge?</h1>
-        <p class="lede">Rankings and national agencies often start from a list of journals. The core list of the Leiden Ranking of universities, made in the Netherlands, keeps <b id="t-core">6%</b> of Indonesia's articles. Indonesia's own list keeps <b id="t-sinta">59%</b>. See whose work each list counts, among <b id="t-total">61.8 million</b> articles in OpenAlex, 2015 to 2025.</p>
+        <p class="lede">Rankings and national agencies often start from a list of journals. This map shows whose articles six such lists keep, and whose they leave out. The core list of the Leiden Ranking of universities, made in the Netherlands, keeps <b id="t-core">6%</b> of Indonesia's articles. Indonesia's own list keeps <b id="t-sinta">59%</b>. The map covers <b id="t-total">61.8 million</b> articles in OpenAlex, 2015 to 2025.</p>
       </div>
       <form class="w-search" id="search-form" role="search">
         <label for="search">Find a country or a subject</label>
@@ -88,25 +78,21 @@
     </section>
     <details class="w-table" id="country-table"><summary>All countries as a table</summary><div class="w-scroll"></div></details>
 
-    <p class="w-jump"><a href="#missing">What is missing from this map?</a></p>
-
-    <section class="section" aria-labelledby="h-deep">
-      <div class="sec-head"><h2 id="h-deep">Deep dives: inside the leading journals</h2>
-        <p>Five earlier studies follow who writes with whom, who leads, and who writes about whom. They cover leading journals only, so they show who has already been let in.</p></div>
-      <ul class="w-deep">
-        <li><a href="meded/" style="--fc:var(--field-meded)"><span class="dd-name">Health Professions Education</span><span class="dd-n">5 journals</span></a></li>
-        <li><a href="econ/" style="--fc:var(--field-econ)"><span class="dd-name">Economics &amp; Business</span><span class="dd-n">20 journals</span></a></li>
-        <li><a href="palli/" style="--fc:var(--field-palli)"><span class="dd-name">Hospice &amp; Palliative Care</span><span class="dd-n">20 journals</span></a></li>
-        <li><a href="devecon/" style="--fc:var(--field-devecon)"><span class="dd-name">Development Economics</span><span class="dd-n">20 journals</span></a></li>
-        <li><a href="hpsr/" style="--fc:var(--field-hpsr)"><span class="dd-name">Health Policy &amp; Systems</span><span class="dd-n">20 journals</span></a></li>
-      </ul>
-      <p class="w-jump"><a href="fields/">Compare the five fields side by side</a></p>
-    </section>
+    <p class="w-jump"><a href="#about">Who writes about whom</a> <a href="#subjects">All 250 subjects</a> <a href="#missing">What is missing from this map?</a></p>
 
     <section class="section" aria-labelledby="h-lists">
       <div class="sec-head"><h2 id="h-lists">The same eleven years, counted seven ways</h2>
         <p id="lists-say"></p></div>
       <div class="panel w-lists" id="lists"></div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="h-about">
+      <div class="sec-head"><h2 id="h-about">Who writes about whom</h2>
+        <p id="about-say"></p></div>
+      <div class="w-two">
+        <div class="panel w-about"><h3>By area: at least one author works there</h3><div id="about-areas"></div></div>
+        <div class="panel w-about"><h3>Countries where it happens least</h3><div id="about-least"></div><button type="button" class="w-all" id="about-order">See the subjects where it happens least</button></div>
+      </div>
     </section>
 
     <section class="section" id="missing" aria-labelledby="h-missing">
@@ -130,7 +116,7 @@
         <p>Each bar is every article in the subject. When a list is chosen, the bar shrinks to what that list keeps. These are automatic counts, not yet checked by experts.</p></div>
       <div class="w-tools">
         <label class="w-field"><span>Count with</span><select id="sub-list"></select></label>
-        <label class="w-field"><span>Order</span><select id="sub-sort"><option value="field">By field</option><option value="no">Most without a country</option><option value="kept">Least kept by the chosen list</option></select></label>
+        <label class="w-field"><span>Order</span><select id="sub-sort"><option value="field">By field</option><option value="no">Most without a country</option><option value="kept">Least kept by the chosen list</option><option value="about">Fewest authors working in the country named</option></select></label>
         <label class="w-field"><span>Filter by name</span><input id="sub-filter" type="search" autocomplete="off"></label>
       </div>
       <div class="legend" id="legend-2"></div>
@@ -147,6 +133,9 @@
           <p><b>Subjects.</b> OpenAlex sorts work into 252 subfields taken from Scopus, a commercial index. A language model assigns each article. Two subfields hold no articles. The categories are part of the problem too. "Classics" means Greece and Rome, health policy has no subject of its own, and no subject is set aside for Indigenous knowledge.</p>
           <p><b>Countries.</b> A country comes from the author's workplace, not from who the author is. The list of countries and territories is OpenAlex's, which leaves out Western Sahara and lists Kosovo, Hong Kong, Macao and Taiwan on their own. Income groups are the World Bank's for the year to June 2027. It doesn't class some territories on their own, such as Martinique and Réunion, so they are grey. High-income doesn't mean the Global North: Russia, Chile and Saudi Arabia are in that group. China is apart because its pattern differs: the Leiden list keeps 92% of its articles, but 43% of those from the other low- and middle-income countries together.</p>
           <p><b>Shares.</b> "Keeps 47% of Thailand's articles" means 47% of the articles recorded with an author in Thailand. Articles with no country are left out. The Leiden list keeps 12% of those, against 48% of all articles, so its true share of most countries' articles is probably lower than shown. Japan is the clearest case: the index records 1.5 million articles with an author there, and holds another 1.3 million in Japanese with no country. A national list can go the other way. TCI keeps about 45,000 articles with no country, and three in four of them are in Thai.</p>
+          <p><b>Who writes about whom.</b> An article counts here when its title names a country in English, or in a few other languages written in Latin letters. Titles in Thai, Arabic, Chinese or Cyrillic letters are missed, and so are titles that say "Thai" or "Brazilian" without the country's name. "An author there" means that at least one author is recorded as working in that country, which says nothing about where the author is from or who did the fieldwork. Names that often mean something else, such as Jordan, Niger, Chad, Turkey and Georgia, count only in a clear form such as "in Jordan", which misses some titles. Saint-Martin and Saint-Barthélemy are left out for that reason. An article that names two countries is counted for each. Articles with no country on record are left out.</p>
+          <p><b>Who works together.</b> An article counts as shared when its authors work in two countries or more. The drawing in each subject takes the 20 countries with most articles there and shows the 40 pairs with most joint articles, so small countries are often missing from it. Large countries have thick lines partly because they write more.</p>
+          <p><b>Who leads.</b> This map doesn't show it. The first and last author of an article can't be counted from outside, only read article by article. <a href="https://github.com/psitthirat/OpenKnowledgeAtlas/tree/main/archive/five-fields" target="_blank" rel="noopener">Five earlier studies of leading journals</a> did that, and their data and code are kept on GitHub.</p>
           <p><b>Why these lists.</b> One is used in a world ranking of universities, one covers open access, two cover regions, and two are national lists from Southeast Asia, where this map is made. OpenAlex carries others, among them lists from South Korea, Türkiye, South Africa, Colombia, Russia and Norway. Another choice would draw a different map.</p>
           <p><b>What the names mean.</b> DOAJ is the Directory of Open Access Journals. SciELO is the Scientific Electronic Library Online. JPPS is Journal Publishing Practices and Standards. SINTA is Indonesia's Science and Technology Index. TCI is the Thai-Journal Citation Index.</p>
           <p><b>Leiden's rule.</b> A core journal needs an international scope and enough references to other core journals. The ranking then treats an article as core <a href="https://open.leidenranking.com/information/indicators" target="_blank" rel="noopener">only if it is written in English</a>. This page counts every article in the core journals, in any language. The ranking also offers results that include other publications.</p>
@@ -166,12 +155,44 @@
     </section>
   </main>
 
+  <footer id="site-footer">
+    <div class="container">
+      <div class="footer-col">
+        <p class="footer-title">OpenKnowledgeAtlas</p>
+        <p>Who decides what counts as knowledge: 250 subjects, 240 countries and territories, seven ways of counting</p>
+        <p>P. Sitthirat</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-label">Source</p>
+        <p><a href="https://github.com/psitthirat/OpenKnowledgeAtlas" target="_blank" rel="noopener">github.com/psitthirat/OpenKnowledgeAtlas</a></p>
+        <p class="footer-label">Contact</p>
+        <p><a href="mailto:peerasitsitthirat@gmail.com">peerasitsitthirat@gmail.com</a></p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-label">Share</p>
+        <div class="share-row" id="share-row">
+          <button type="button" id="share-copy" title="Copy link" aria-label="Copy link"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4.2 4.2 0 0 0 6 0l3.2-3.2a4.2 4.2 0 0 0-6-6L12 6M14 10a4.2 4.2 0 0 0-6 0l-3.2 3.2a4.2 4.2 0 0 0 6 6L12 18"/></svg><svg class="i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <a id="share-x" href="#" target="_blank" rel="noopener" title="Share on X" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 4.5 14 15M18.5 4.5l-13 15"/></svg></a>
+          <a id="share-linkedin" href="#" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 10v8.5M10.8 18.5V10M10.8 13.6c.7-2.3 2.5-3.6 4.300-3.6 2.2 0 3.4 1.5 3.4 3.9v4.6"/><circle cx="6" cy="5.6" r=".8" fill="currentColor"/></svg></a>
+          <a id="share-email" href="#" title="Share by email" aria-label="Share by email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a>
+        </div>
+        <p class="footer-label">Views, whole site</p>
+        <p id="view-counter"><span id="view-count">&mdash;</span></p>
+      </div>
+    </div>
+  </footer>
+
   <dialog id="drawer" aria-labelledby="d-title"><div class="d-bar"><a class="lang" href="th/" hreflang="th" lang="th">ไทย</a><button type="button" class="d-close" aria-label="Close">×</button></div><div id="d-body"></div></dialog>
 
   <script src="shared/vendor/d3.v7.min.js"></script>
   <script src="shared/tooltip.js?v=43"></script>
   <script src="shared/ui.js?v=43"></script>
-  <script src="world/text.js?v=26"></script>
-  <script src="world/world.js?v=26"></script>
+  <script src="world/text.js?v=31"></script>
+  <script src="world/world.js?v=31"></script>
+  <script src="shared/share.js?v=44"></script>
+
+  <!-- Privacy-friendly page-view tracking: https://www.goatcounter.com -->
+  <script data-goatcounter="https://psitthirat.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
