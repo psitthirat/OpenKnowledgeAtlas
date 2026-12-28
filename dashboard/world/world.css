@@ -5,10 +5,10 @@
 .is-world { --hatch: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 5px); }
 .proto { color: var(--muted); font-size: var(--fs-small); border: 1px dashed var(--line); border-radius: 999px; padding: 3px 12px; }
 
-.proto.on-phone { display: none; }
+.on-phone { display: none; }
 .w-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 20px clamp(28px, 5vw, 88px); align-items: end; padding-block: clamp(20px, 3vh, 34px) clamp(14px, 2vh, 22px); }
 .w-hero h1 { font-size: clamp(1.95rem, 1.2rem + 2.1vw, 2.85rem); line-height: 1.06; margin-bottom: .3em; }
-.w-hero .lede { max-width: 72ch; font-size: clamp(1rem, .96rem + .22vw, 1.12rem); }
+.w-hero .lede { max-width: 86ch; font-size: clamp(1rem, .96rem + .22vw, 1.12rem); }
 .w-hero .lede b { color: var(--text); font-weight: 600; }
 .w-search label { display: block; color: var(--muted); font-size: .84rem; margin-bottom: 6px; }
 .w-search-row { display: flex; gap: 8px; }
@@ -52,7 +52,8 @@
 .w-scroll table, .w-lists table { border-collapse: collapse; width: 100%; font-size: .88rem; font-variant-numeric: tabular-nums; }
 .w-scroll th, .w-scroll td { padding: 7px 14px; text-align: right; border-bottom: 1px solid var(--hair); white-space: nowrap; }
 .w-scroll thead th { position: sticky; top: 0; background: var(--surface-2); color: var(--text); font-weight: 600; }
-.w-scroll :is(th, td):first-child { text-align: left; }
+.w-scroll :is(th, td):first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+.w-scroll thead th:first-child { z-index: 1; background: var(--surface-2); }
 .w-scroll tbody th { font-weight: 500; color: var(--text); }
 
 /* ------------------------------------------------------- stacked bars */
@@ -119,13 +120,20 @@
   .w-hero { align-items: start; }
   .judges { padding: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .judges legend { grid-column: 1 / -1; }
-  .judge:first-of-type { grid-column: 1 / -1; }
   .judge small { display: none; }
   .judge { min-height: 44px; align-items: center; }
   .w-stage { padding: 12px 12px 14px; }
+  /* The map comes straight after the switch, so a tap shows its effect. */
+  .is-world main { display: flex; flex-direction: column; } .is-world main > * { order: 4; min-width: 0; }
+  .is-world main > .w-hero { display: contents; } .w-hero > div { order: 1; padding: 20px 0 14px; } .is-world main > .w-map { order: 2; gap: 10px; } .w-hero > .w-search { order: 3; margin-top: 18px; }
+  .w-stage .w-says { order: 2; margin-top: 8px; min-height: 0; } .w-stage figcaption { order: 3; } #circles { flex: none; }
+  #judge-what { display: block; grid-column: 1 / -1; margin: 2px 0 0; font-size: .84rem; line-height: 1.4; min-height: 2.8em; color: var(--text-2); }
 }
 @media (max-width: 760px) {
-  .topbar .proto { display: none; } .proto.on-phone { display: inline-block; margin-bottom: 12px; }
+  .is-world .topbar { gap: 8px; } .is-world .field-menu summary { padding-inline: 9px; gap: 6px; }
+  .topbar .proto { display: none; } .proto.on-phone { display: inline-block; margin-bottom: 10px; }
+  .judges { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .judge { grid-column: span 2; padding: 6px 9px; } .judge:nth-of-type(1), .judge:nth-of-type(2) { grid-column: span 3; }
+  .judge b, .judge .pc { font-size: .86rem; } .lrow-cap { display: block; margin: 8px 0 0; color: var(--muted); font-size: .84rem; }
   .w-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w-field:first-child { grid-column: 1 / -1; }
   .lrow { grid-template-columns: minmax(0, 1fr) auto; } .lrow .bar { grid-column: 1 / -1; grid-row: 2; } .lrow .en { grid-column: 1 / -1; grid-row: 3; text-align: left; font-size: .84rem; color: var(--text-2); }
   .lrow.head { display: none; }

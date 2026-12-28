@@ -10,12 +10,12 @@
   const M = W.meta, ORDER = M.order, at = Object.fromEntries(ORDER.map((k, i) => [k, i]));
   const LIST = {
     all: { name: "Everything in the index", what: "No list, no filter" },
-    core: { name: "Leiden core journals", what: "International journals chosen for the Leiden university ranking" },
-    doaj: { name: "DOAJ", what: "Vetted open access journals, worldwide" },
-    scielo: { name: "SciELO", what: "Latin America, Spain, Portugal and South Africa" },
-    jpps: { name: "JPPS", what: "Journals on African and Asian platforms" },
-    sinta: { name: "SINTA", what: "Indonesia's national accreditation" },
-    tci: { name: "TCI", what: "Thailand's national citation index" },
+    core: { name: "Leiden core journals", what: `The core set of the Leiden university ranking, ${Math.round(100 * M.english.core / M.total.core[0])}% in English` },
+    doaj: { name: "DOAJ", what: "Open access journals only, worldwide" },
+    scielo: { name: "SciELO", what: "Latin America, Spain, Portugal, South Africa", home: "BR" },
+    jpps: { name: "JPPS", what: "Journals on African and Asian platforms", home: "NG" },
+    sinta: { name: "SINTA", what: "Indonesia's national list", home: "ID" },
+    tci: { name: "TCI", what: "Thailand's national list", home: "TH" },
   };
   const GROUP = { hi: "High-income countries", cn: "China", lm: "Other low- and middle-income countries", un: "No World Bank class" };
   const ONE = { hi: "High-income country", cn: "Upper-middle-income country, shown on its own here", lm: "Low- or middle-income country", un: "No World Bank class" };
@@ -54,37 +54,43 @@
       return w > 0 ? `<i class="seg-${g}" style="width:${w.toFixed(2)}%">${inner ? inner(s[g]) : ""}</i>` : "";
     }).join("")}</span>`;
   };
+  const UNIT = "Hatched: the true share of articles. Colours: the rest, divided by country counts, so an article with authors in several countries weighs more.";
   const splitText = (row) => { const s = split(row); return `high-income countries ${pct(s.hi, 1)}, China ${pct(s.cn, 1)}, other low- and middle-income countries ${pct(s.lm, 1)}, no country recorded ${pct(s.no, 1)}`; };
   const one = (g, v, w = 100) => `<span class="bar" aria-hidden="true"><i class="seg-${g}" style="width:${Math.min(100, w * v).toFixed(2)}%"></i></span>`;
 
   const params = new URLSearchParams(location.search);
   let judge = ORDER.includes(params.get("list")) ? params.get("list") : "all";
   let opened = null;
-  function remember() {
+  function remember(push) {
     const p = new URLSearchParams();
     if (judge !== "all") p.set("list", judge);
     if (opened) p.set("open", opened);
-    try { history.replaceState(null, "", p.size ? "?" + p : location.pathname); } catch (e) { /* file:// */ }
+    try { history[push ? "pushState" : "replaceState"]({ panel: !!push || !!(history.state && history.state.panel && opened) }, "", p.size ? "?" + p : location.pathname); } catch (e) { /* file:// */ }
   }
 
   // -------------------------------------------------------------- the lists
+  const share = (k, c) => pct(country.get(c).n[at[k]], country.get(c).n[0]);
+  const owner = (c) => { const n = the(country.get(c).name); return n + (/s$/.test(n) ? "'" : "'s"); };
+  const what = (k) => LIST[k].what + (LIST[k].home ? `. Keeps ${share(k, LIST[k].home)} of ${owner(LIST[k].home)} articles` : "");
   $("t-total").textContent = big(M.total.all[0]);
-  $("judges").insertAdjacentHTML("beforeend", ORDER.map((k) => `<label class="judge"><input type="radio" name="judge" value="${k}"${k === judge ? " checked" : ""}><b>${LIST[k].name}</b><span class="pc">${pct(M.total[k][0], M.total.all[0])}</span><small>${LIST[k].what}</small></label>`).join(""));
+  $("t-core").textContent = share("core", "ID"); $("t-sinta").textContent = share("sinta", "ID");
+  $("judges").insertAdjacentHTML("beforeend", ORDER.map((k) => `<label class="judge"><input type="radio" name="judge" value="${k}"${k === judge ? " checked" : ""}><b>${LIST[k].name}</b><span class="pc">${pct(M.total[k][0], M.total.all[0])}</span><small>${what(k)}</small></label>`).join(""));
+  $("judge-what").textContent = what(judge);
   $("sub-list").innerHTML = ORDER.map((k) => `<option value="${k}">${LIST[k].name}</option>`).join("");
   const key = (out) => ["hi", "cn", "lm"].map((g) => `<span class="legend-item"><span class="sq seg-${g}"></span>${GROUP[g]}</span>`).join("")
-    + `<span class="legend-item"><span class="sq no"></span>No country recorded</span><span class="legend-item"><span class="sq out"></span>${out}</span>`;
-  $("legend").innerHTML = key("Left out by the chosen list");
-  $("legend-2").innerHTML = key("Left out by the chosen list");
+    + `<span class="legend-item"><span class="sq no"></span>No country recorded</span>${out ? `<span class="legend-item"><span class="sq seg-un"></span>Not classified</span><span class="legend-item"><span class="sq out"></span>${out}</span>` : ""}`;
+  $("legend").innerHTML = key("Left out by the list");
+  $("legend-2").innerHTML = key("") + `<span class="legend-item"><span class="sq out"></span>Left out by the list</span>`;
 
   // Countries named in the sentence above the map; their circles carry a name even when it does not fit inside.
-  const NAMED = { all: [], core: ["CN", "US", "BR", "TH", "ID"], doaj: ["CH", "BR", "CN", "ID", "IN"], scielo: ["BR", "MX", "ZA", "US"], jpps: ["NG", "ET", "ZA", "BD", "US"], sinta: ["ID", "MY", "TH", "US"], tci: ["TH", "LA", "ID", "US"] };
+  const NAMED = { all: ["NG", "ZA", "TH"], core: ["CN", "US", "BR", "TH", "ID"], doaj: ["CH", "BR", "CN", "ID", "IN"], scielo: ["BR", "MX", "ZA", "US"], jpps: ["NG", "ET", "ZA", "BD", "US"], sinta: ["ID", "MY", "TH", "US"], tci: ["TH", "ID", "US"] };
   function says() {
     const t = M.total[judge], a = M.total.all;
-    if (judge === "all") return `With nothing filtered out, the largest circle belongs to no country. ${big(a[5])} articles, ${pct(a[5], a[0])} of the total, have no country on record.`;
+    if (judge === "all") return `With no list chosen, the largest circle belongs to no country: ${big(a[5])} articles, ${pct(a[5], a[0])} of the index, have no country on record.`;
     const who = NAMED[judge]
       .map((c) => country.get(c)).sort((x, y) => y.n[at[judge]] / y.n[0] - x.n[at[judge]] / x.n[0])
-      .map((c) => `${the(c.name)} ${pct(c.n[at[judge]], c.n[0])}`);
-    return `${LIST[judge].name} ${judge === "core" ? "keep" : "keeps"} ${pct(t[0], a[0])} of all articles. Share of each country's work kept: ${who.slice(0, -1).join(", ")} and ${who[who.length - 1]}.`;
+      .map((c) => `${pct(c.n[at[judge]], c.n[0])} of ${owner(c.id)}`);
+    return `${judge === "core" ? "The Leiden list" : LIST[judge].name} keeps ${pct(t[0], a[0])} of the index. Of articles with a known country it keeps, for example, ${who.slice(0, -1).join(", ")} and ${who[who.length - 1]}.`;
   }
 
   // ------------------------------------------------------------ the circles
@@ -112,7 +118,7 @@
 
   function drawMap() {
     const box = $("circles"), w = Math.round(box.getBoundingClientRect().width), narrow = w < 600;
-    const h = narrow ? Math.round(w * 1.12) : Math.round(Math.max(400, Math.min(w * .6, window.innerHeight - 440, 640)));
+    const h = narrow ? Math.round(w * 1.04) : Math.round(Math.max(400, Math.min(w * .6, window.innerHeight - 440, 640)));
     box.setAttribute("viewBox", `0 0 ${w} ${h}`); box.style.height = h + "px";
     layout(w, h);
     const svg = d3.select(box); svg.selectAll("*").remove();
@@ -146,13 +152,22 @@
   function nameCircles() {
     pen.select("text.called").style("display", (n) => (NAMED[judge].includes(n.d.id) ? null : "none"));
     pen.filter((n) => NAMED[judge].includes(n.d.id)).raise();
+    // Where two names would touch, the country named in the sentence wins, then the larger circle.
+    const taken = [];
+    pen.nodes().map((el) => ({ el, n: el.__data__ })).filter((o) => o.el.querySelector("text") && o.el.querySelector("text").style.display !== "none")
+      .sort((a, b) => (b.n.d.g === "no") - (a.n.d.g === "no") || NAMED[judge].includes(b.n.d.id) - NAMED[judge].includes(a.n.d.id) || b.n.r - a.n.r)
+      .forEach(({ el, n }) => el.querySelectorAll("text").forEach((s) => {
+        s.style.visibility = "";
+        const b = s.getBBox(), q = { l: n.x + b.x, r: n.x + b.x + b.width, t: n.y + b.y + 2, b: n.y + b.y + b.height - 2 };
+        if (n.d.g !== "no" && taken.some((o) => q.l < o.r && o.l < q.r && q.t < o.b && o.t < q.b)) s.style.visibility = "hidden"; else taken.push(q);
+      }));
     pen.attr("aria-label", (n) => `${n.d.name}, ${fmtInt(n.d.n[0])} articles` + (judge === "all" ? "" : `, ${pct(n.d.n[at[judge]], n.d.n[0])} kept by ${LIST[judge].name}`));
   }
 
   // ----------------------------------------------------- side by side, tables
-  const drawLists = () => { $("lists").innerHTML = `<div class="lrow head" aria-hidden="true"><span>Counted by</span><span class="num">Articles</span><span>Where the authors work</span><span class="num">In English</span></div>`
+  const drawLists = () => { $("lists").innerHTML = `<div class="lrow head" aria-hidden="true"><span>Counted by</span><span class="num">Articles</span><span>Where the authors work</span><span class="num">In English</span></div><p class="on-phone lrow-cap">Where the authors work</p>`
     + ORDER.map((k) => { const t = M.total[k]; return `<div class="lrow"><b>${LIST[k].name}</b><span class="num">${short(t[0])}</span>${bar(t, 1, (v) => (v >= (isNarrow() ? .115 : .055) ? `<span>${pct(v, 1)}</span>` : ""))}<span class="vh">${splitText(t)}</span><span class="num en"><span class="lab">In English: </span>${pct(M.english[k], t[0])}</span></div>`; }).join("")
-    + `<div class="legend">${key("").replace(/<span class="legend-item"><span class="sq out">.*$/, "")}</div>`; };
+    + `<div class="legend">${key("")}</div><p class="fig-note">${UNIT}</p>`; };
 
   $("country-table").addEventListener("toggle", function () {
     const host = this.querySelector(".w-scroll");
@@ -172,7 +187,7 @@
     const list = W.subjects.filter((s) => !text || s.name.toLowerCase().includes(text) || s.field.toLowerCase().includes(text));
     const value = (s) => (sort.value === "no" ? pct(s.n[0][5], s.n[0][0]) : judge === "all" ? short(s.n[0][0]) : pct(s.n[j][0], s.n[0][0]));
     const say = (s) => (judge === "all" ? `${fmtInt(s.n[0][0])} articles, ${splitText(s.n[0])}` : `${pct(s.n[j][0], s.n[0][0])} kept by ${LIST[judge].name}`);
-    const row = (s) => `<button type="button" class="srow" data-s="${s.id}"><span>${esc(s.name)}</span>${bar(s.n[j], kept(s))}<span class="v" aria-hidden="true">${value(s)}</span><span class="vh">${say(s)}</span></button>`;
+    const row = (s) => `<button type="button" class="srow" data-s="${s.id}"><span>${esc(s.name)}</span>${sort.value === "no" ? bar(s.n[0]) : bar(s.n[j], kept(s))}<span class="v" aria-hidden="true">${value(s)}</span><span class="vh">${say(s)}</span></button>`;
     let html;
     const wasOpen = new Set(Array.from($("index").querySelectorAll("details[open] h3"), (h) => h.textContent));
     if (sort.value === "field") {
@@ -184,6 +199,8 @@
     $("index").innerHTML = html;
     if (!text) $("index").querySelectorAll("details").forEach((d) => { if (wasOpen.has(d.querySelector("h3").textContent) && wasOpen.size < 26) d.open = true; });
     $("index-empty").hidden = list.length > 0;
+    $("index-key").textContent = (list.length < W.subjects.length ? `${list.length} of ${W.subjects.length} subjects. ` : "") + "At the right of each row: "
+      + (sort.value === "no" ? "the share without a country, in the whole index." : judge === "all" ? "the number of articles." : `the share ${LIST[judge].name} ${judge === "core" ? "keep" : "keeps"}.`);
   }
   q.addEventListener("input", subjects); sort.addEventListener("change", subjects);
   $("index").addEventListener("click", (evt) => { const b = evt.target.closest("[data-s]"); if (b) open(b.dataset.s); });
@@ -209,8 +226,8 @@
     const known = d3.sum(s.n[0].slice(1, 5)), t = s.n[0], max = s.top.length ? s.top[0][1] : 1;
     return `<h2 id="d-title">${esc(s.name)}</h2><p class="d-sub">${esc(s.field)}</p>
       <p class="d-big">${fmtInt(t[0])} articles, 2015 to 2025. ${pct(t[5], t[0])} have no country on record.</p>${bar(t)}
-      <div class="legend">${key("").replace(/<span class="legend-item"><span class="sq out">.*$/, "")}</div>
-      <p class="d-flag">Counted by machine. No one has read this subject for the map yet, so nothing here says what the numbers mean.</p>
+      <div class="legend">${key("")}</div><p class="fig-note">${UNIT}</p>
+      <p class="d-flag">An automatic count. No expert has checked this subject yet.</p>
       <h3>How much each list keeps</h3>${listRows(s.n.map((r) => r[0]), "any")}
       <h3>Where the authors work</h3>${s.top.map(([c, v]) => `<div class="drow"><button type="button" data-open="${c}">${esc(cName(c))}</button>${one((country.get(c) || { g: "un" }).g, v / max)}<span>${short(v)}</span></div>`).join("")}
       <p class="fig-note">The ten countries on most articles. All countries together: ${fmtInt(known)} country counts.</p>
@@ -231,44 +248,65 @@
     const rows = ids.map((id, i) => { const s = subject.get(id); return { s, n: v[i] || 0, x: ((v[i] || 0) / sum) / (d3.sum(s.n[0].slice(1, 5)) / all) }; });
     const top = rows.slice().sort((a, b) => b.n - a.n).slice(0, 8).filter((r) => r.n), more = rows.filter((r) => r.n >= Math.max(100, .002 * sum)).sort((a, b) => b.x - a.x).slice(0, 6);
     return `<h2 id="d-title">${esc(d.name)}</h2><p class="d-sub">${ONE[d.g]}</p>
-      <p class="d-big">${fmtInt(d.n[0])} articles, 2015 to 2025, with at least one author working here.</p>
-      <h3>How much each list keeps</h3>${listRows(d.n, d.g)}
+      <p class="d-big">${fmtInt(d.n[0])} articles, 2015 to 2025, with at least one author recorded as working here. Work from ${esc(the(d.name))} can also sit among the ${big(NOWHERE.n[0])} articles with no country, so the shares below may be too high.</p>
+      <h3>How much each list keeps</h3>${listRows(d.n, d.g)}<p class="fig-note">A small share shows what a list covers, not how good its journals are.</p>
       <h3>Largest subjects</h3>${top.map((r) => `<div class="drow"><button type="button" data-open="${r.s.id}">${esc(r.s.name)}</button>${one(d.g, r.n / top[0].n)}<span>${short(r.n)}</span></div>`).join("")}
       ${more.length ? `<h3>Where it publishes more than most</h3>${more.map((r) => `<div class="drow"><button type="button" data-open="${r.s.id}">${esc(r.s.name)}</button>${one(d.g, r.x / more[0].x)}<span>${r.x.toFixed(1)}×</span></div>`).join("")}
-      <p class="fig-note">This subject's share of the country's articles, against its share of the world's.</p>` : ""}
-      <p class="d-flag">Only articles with a country on record are here. Work from ${esc(the(d.name))} can also sit among the ${big(NOWHERE.n[0])} with none.</p>`;
+      <p class="fig-note">This subject's share of the country's articles, against its share of the world's.</p>` : ""}`;
   }
-  async function open(id) {
+  async function open(id, fromHistory) {
     const s = subject.get(id), c = id === "NONE" ? NOWHERE : country.get(id);
     if (!s && !c) return;
     const html = s ? subjectPage(s) : await countryPage(c);
     $("d-body").innerHTML = html;
-    if (!drawer.open) drawer.showModal();
-    drawer.scrollTop = 0; opened = id; remember();
+    const fresh = !drawer.open;
+    if (fresh) drawer.showModal();
+    drawer.scrollTop = 0; opened = id;
+    if (!fromHistory && !leaving) remember(fresh);
   }
   drawer.addEventListener("click", (evt) => {
     const b = evt.target.closest("[data-open]");
     if (b) return void open(b.dataset.open);
     if (evt.target.closest(".d-close") || (evt.target === drawer && evt.clientX < drawer.getBoundingClientRect().left)) drawer.close();
   });
-  drawer.addEventListener("close", () => { opened = null; remember(); });
+  // Opening a panel adds a step to the history, so Back closes it, and closing it takes that step away again.
+  // history.back() answers later, so a panel opened in between is written down when the answer comes.
+  let leaving = false;
+  drawer.addEventListener("close", () => {
+    if (!opened) return;
+    opened = null;
+    if (leaving) return;
+    if (history.state && history.state.panel) { leaving = true; history.back(); } else remember();
+  });
+  window.addEventListener("popstate", () => {
+    if (leaving) { leaving = false; remember(!!opened); return; }
+    const id = new URLSearchParams(location.search).get("open");
+    if (id) open(id, true);
+    else { opened = null; if (drawer.open) drawer.close(); remember(); }
+  });
 
-  $("lists-say").textContent = `A national list keeps mostly national work. The Leiden list keeps ${pct(M.total.core[0], M.total.all[0])} of the index, and ${pct(M.english.core, M.total.core[0])} of what it keeps is in English. No row here is the neutral one.`;
+  $("lists-say").textContent = `A small share shows what a list covers, not how good its journals are. A national list covers mostly national work. The Leiden list keeps ${pct(M.total.core[0], M.total.all[0])} of the index, and ${pct(M.english.core, M.total.core[0])} of what it keeps is in English.`;
 
   // -------------------------------------------------------------- the search
   // A country or a subject opens its page; a whole field ("Nursing") filters the list of subjects.
   const names = [...W.countries, ...W.subjects].map((d) => ({ id: d.id, name: d.name, low: d.name.toLowerCase() }));
   names.push(...Array.from(new Set(W.subjects.map((s) => s.field)), (f) => ({ field: f, name: f, low: f.toLowerCase() })));
   $("search-list").innerHTML = names.map((d) => `<option value="${esc(d.name)}">`).join("");
+  const ALIAS = { usa: "US", us: "US", america: "US", uk: "GB", britain: "GB", "great britain": "GB", england: "GB", uae: "AE", korea: "KR", turkey: "TR", "ivory coast": "CI", burma: "MM", swaziland: "SZ", "czech republic": "CZ",
+    holland: "NL", "cape verde": "CV", "east timor": "TL", drc: "CD", "democratic republic of the congo": "CD", macedonia: "MK", vatican: "VA", aotearoa: "NZ" };
+  const plain = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[’']/g, " ").replace(/\s+/g, " ").trim();
+  names.forEach((d) => { d.low = plain(d.name); });
   function find(text) {
-    const t = text.trim().toLowerCase();
+    const t = plain(text).replace(/^the /, "");
     if (!t) return null;
-    return names.find((d) => d.low === t) || W.subjects.map((s) => names.find((d) => d.id === s.id)).find((d) => d.low === "general " + t) || names.find((d) => d.low.startsWith(t)) || names.find((d) => d.low.includes(t));
+    if (ALIAS[t]) return names.find((d) => d.id === ALIAS[t]);
+    return names.find((d) => d.low === t) || names.find((d) => d.low === "general " + t) || (t.length > 2 && names.find((d) => d.low.startsWith(t)))
+      || (t.length > 3 && names.find((d) => (" " + d.low).includes(" " + t))) || null;
   }
   $("search-form").addEventListener("submit", (evt) => {
     evt.preventDefault();
     const hit = find($("search").value);
-    $("search-msg").textContent = hit || !$("search").value.trim() ? "" : "No country or subject has that name.";
+    $("search-msg").textContent = hit || !$("search").value.trim() ? "" : "No country, subject or field has that name. Check the spelling, or look in the lists below.";
     if (hit && hit.id) open(hit.id);
     else if (hit) { q.value = hit.field; subjects(); $("subjects").scrollIntoView(); }
   });
@@ -278,7 +316,7 @@
   function set(k) {
     judge = k;
     document.querySelector(`#judges input[value="${k}"]`).checked = true;
-    $("says").textContent = says();
+    $("says").textContent = says(); $("judge-what").textContent = what(k);
     pen.select(".kept").attr("r", keptR); nameCircles();
     subjects(); remember();
   }
@@ -286,6 +324,8 @@
   $("sub-list").addEventListener("change", (evt) => set(evt.target.value));
 
   const day = new Date(M.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const onDay = (k) => (M.lists[k].version ? new Date(M.lists[k].version + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" }) : "undated");
+  $("how-lists").innerHTML = `<b>Lists.</b> The 2026 editions held by OpenAlex: Leiden core (${onDay("core")}), DOAJ (${onDay("doaj")}), SciELO (${onDay("scielo")}), JPPS with one star or more (${onDay("jpps")}), SINTA ranks 1 to 6 (${onDay("sinta")}), TCI tiers 1 and 2 (${onDay("tci")}). Each is applied to all eleven years: a journal that joined last year counts from 2015, and one that was dropped is missing from every year.`;
   const inSubject = d3.sum(W.subjects, (s) => s.n[0][0]);
   $("how-source").innerHTML = `<b>Source.</b> OpenAlex, counted on ${day}: every record of type "article" published from 2015 to 2025, in any language, ${fmtInt(M.total.all[0])} in all. ${pct(inSubject, M.total.all[0])} of them have a subject.`;
 
@@ -293,5 +333,5 @@
   drawMap(); drawLists(); subjects();
   onResize(() => { drawMap(); drawLists(); subjects(); });
   const first = params.get("open");
-  if (first) open(first);
+  if (first) open(first, true);
 })();
