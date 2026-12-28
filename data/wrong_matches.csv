@@ -1,0 +1,35 @@
+institution_id,institution_name,only_if,unless,authors_meant
+https://openalex.org/I4210109586,Moscow Institute of Thermal Technology,,,MIT
+https://openalex.org/I1279858714,Center for Economic and Policy Research (Washington),CEPR|Economic Policy Research,Economic and Policy|Washington,"CEPR, the European network of economists"
+https://openalex.org/I4210100400,Northwestern University (Philippines),,,"Northwestern University, Illinois"
+https://openalex.org/I4210143738,Universidad de Los Andes (Bolivia),,,"namesakes in Colombia, Chile and Venezuela"
+https://openalex.org/I1311269955,Apple (Israel),,,author notes and other affiliations; no author works there
+https://openalex.org/I4210123968,NOF Corporation (Japan),,,author notes
+https://openalex.org/I36169673,Alstom (France),,,publisher's notes
+https://openalex.org/I4210094916,Scriptorium (Czechia),,,author notes
+https://openalex.org/I19926482,Dr. M.G.R. Educational and Research Institute (India),Author Contributions,,author notes
+https://openalex.org/I2800837690,European Food Information Council (Belgium),informed consent|PhD,,author notes
+https://openalex.org/I4210096112,Rutgers Sexual and Reproductive Health and Rights (Netherlands),Rutgers (?:University|Business),Sexual,"Rutgers University, New Jersey"
+https://openalex.org/I2802154762,KES College (Cyprus),NYU|New York University,,NYU Rory Meyers College of Nursing
+https://openalex.org/I87182695,Universidad del Noreste (Mexico),Northeastern University,,"Northeastern University, Boston"
+https://openalex.org/I4210102982,Centre for Research in Engineering Surface Technology (Ireland),CREST,Engineering,"CREST, Paris"
+https://openalex.org/I4210114322,Institut National de Statistique et d'Economie Appliquée (Morocco),INSEAD,,INSEAD
+https://openalex.org/I111483173,King University (Tennessee),Peking,,Peking University
+https://openalex.org/I1296604144,Memorial Hospital of South Bend,Chang[- ]Gung,,"Chang Gung Memorial Hospital, Taiwan"
+https://openalex.org/I1326427960,Cape Town HVTN Immunology Laboratory / Hutchinson Centre,Fred Hutch,Cape Town,"Fred Hutchinson Cancer Center, Seattle"
+https://openalex.org/I189448455,General Electric (Spain),Healthcare,General Electric|\bGE\b,US health care companies
+https://openalex.org/I4210091444,Institute of Materials Finishing (UK),\bIMF\b,Finishing,International Monetary Fund
+https://openalex.org/I2252078561,Meta (Israel),Facebook,Israel|Tel Aviv,Facebook
+https://openalex.org/I2799899409,Hadassah Medical Center (Israel),Beth Israel,Hadassah|Jerusalem,"Beth Israel Deaconess Medical Center, Boston"
+https://openalex.org/I187476118,Saint Louis University (Madrid),Saint Louis University,Madrid|Spain,"Saint Louis University, Missouri"
+https://openalex.org/I4210161052,Korea University (Japan),Korea University,Tokyo|Japan,"Korea University, Seoul"
+https://openalex.org/I4210086185,Pivot (United States),Madagascar|Ranomafana|Ifanadiana,,"NGO PIVOT, Madagascar"
+https://openalex.org/I1288059949,International Finance Corporation (Kazakhstan),,Kazakhstan|Almaty|Astana,"International Finance Corporation, Washington"
+https://openalex.org/I152333473,Ecolab (United Kingdom),\bECB\b,,European Central Bank
+https://openalex.org/I4210138196,HEC Paris in Qatar,HEC Paris,Qatar|Doha,HEC Paris
+https://openalex.org/I4210089431,National Cancer Center (United States),,United States|USA,"national cancer centers of Korea, Japan and China"
+https://openalex.org/I2801857525,Kellogg's (Canada),Kellogg,,"Kellogg School of Management, Northwestern University"
+https://openalex.org/I4210094797,Integrated Oncology (United States),Center of Integrated|Centre for Integrated|Center for Integrated,,"Center for Integrated Oncology, Germany"
+https://openalex.org/I2800284119,Smith Institute,Smith,,Robert H. Smith School of Business and others
+https://openalex.org/I1299907687,Bloomberg (United States),Bloomberg Faculty of Nursing,Johns Hopkins|Baltimore,"Lawrence S. Bloomberg Faculty of Nursing, Toronto"
+https://openalex.org/I4210148195,Concordia University (United States),Molson|CIREQ|Montr|Quebec,,"Concordia University, Montreal"

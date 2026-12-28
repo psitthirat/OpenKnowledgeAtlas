@@ -22,6 +22,7 @@ import unicodedata
 import geopandas as gpd
 import pandas as pd
 
+from scripts import match_check
 from scripts.affiliation_country import stated_country
 from scripts.export_dashboard_data import ISO2_PATCH, LATEST_FULL_YEAR
 from scripts.title_places import places
@@ -60,7 +61,8 @@ def main(field):
         usecols=["work_id", "publication_year", "author_id", "author_name", "author_position",
                  "is_corresponding", "institution_country_code", "raw_affiliation"],
     )
-    a["iso"] = a["institution_country_code"].str.strip("'")
+    a = match_check.correct(a, field)
+    a["iso"] = a["institution_country_code"].fillna("").str.strip("'")
     a["year"] = a["publication_year"].astype(float).astype(int)
     a = a[a["year"] <= LATEST_FULL_YEAR + 1]
     a["group"] = a["iso"].map(inc["Income group"])

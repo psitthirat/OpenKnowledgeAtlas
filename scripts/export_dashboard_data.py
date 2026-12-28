@@ -28,7 +28,7 @@ import community as community_louvain
 from shapely.geometry.polygon import orient
 from shapely.geometry import MultiPolygon, Polygon
 
-from scripts import network
+from scripts import match_check, network
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DASHBOARD_DIR = os.path.join(REPO_ROOT, "dashboard")
@@ -90,6 +90,7 @@ def main(field):
     print(f"Loading works/authorships for field '{field}'...")
     works_df = pd.read_csv(os.path.join(REPO_ROOT, "data/metadata", field, "works.csv"))
     authorships_df = pd.read_csv(os.path.join(REPO_ROOT, "data/metadata", field, "authorships.csv"))
+    authorships_df = match_check.correct(authorships_df, field)  # wrong institution matches; see scripts/match_check.py
     # process.py stores Namibia's code as 'NA', quotes included, so pandas does not
     # read it as missing. Strip the quotes or it matches no income group and no shape.
     authorships_df["institution_country_code"] = authorships_df["institution_country_code"].str.strip("'")
