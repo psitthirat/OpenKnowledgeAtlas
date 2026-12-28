@@ -29,6 +29,7 @@ Interactive dashboards (choropleth map + co-authorship network explorer) are pub
 GitHub Pages, one per field plus a hub page:
 
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/** — hub, links to every field
+- **https://psitthirat.github.io/OpenKnowledgeAtlas/world/** — All 250 subjects at once: whose work each journal list keeps ([in Thai](https://psitthirat.github.io/OpenKnowledgeAtlas/world/th/))
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/meded/** — Health Professions Education
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/econ/** — Economics & Business
 - **https://psitthirat.github.io/OpenKnowledgeAtlas/palli/** — Hospice & Palliative Care
@@ -75,12 +76,15 @@ scripts/
   export_hub_comparison.py         # Re-aggregates every field's data.js into dashboard/shared/hub_comparison.js for the hub page's cross-field comparison
   title_places.py                  # Finds country names in paper titles (used by export_extra_metrics.py)
   export_extra_metrics.py          # "Who leads" and "who is written about" for every field -> dashboard/<field>/extra.js
+  fetch_world.py, fetch_world_years.py   # Count queries only (no records) for the all-subjects map -> data/world/
+  export_world.py                  # Turns those counts into dashboard/world/data/
   export_hub_authorship.py         # Folds every field's extra.js into dashboard/shared/hub_authorship.js for the hub page
 
 dashboard/
   index.html            # Hub page, links to each field + the cross-field comparison section
   shared/                # style.css, app.js, world.js, vendor/, tooltip.js, share.js -- identical across every field, not duplicated
                             # hub_comparison.js + hub_compare.js are hub-page-only (cross-field comparison data + renderer)
+  world/                 # The all-subjects map: index.html (English), th/index.html (Thai), text.js (all sentences), world.js, data/
   meded/, econ/, palli/, devecon/, hpsr/   # One index.html + data.js + extra.js per field
 
 legacy/                # Pre-OpenAlex, Scopus-era pipeline and the original Thailand subanalysis -- kept for reference, not maintained (see legacy/README.md)

@@ -1,4 +1,4 @@
-/* Prototype: the whole index. Uses the tokens in ../shared/style.css.
+/* The whole index. Uses the tokens in ../shared/style.css.
    Three groups, checked with validate_palette.js --pairs all on both surfaces, 28 Dec 2026: all pass. */
 :root, [data-theme="dark"] { --g-hi: #6b63cc; --g-cn: #2fab9e; --g-lm: #e87726; }
 [data-theme="light"] { --g-hi: #5546b8; --g-cn: #008777; --g-lm: #b1440d; }

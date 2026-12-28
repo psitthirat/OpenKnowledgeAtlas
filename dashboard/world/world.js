@@ -1,4 +1,4 @@
-// Prototype: every article in the index, seen through seven lists.
+// Every article in the index, seen through seven lists.
 // Data: data/world.json and data/countries.json, from scripts/export_world.py.
 (async function () {
   "use strict";
@@ -324,6 +324,9 @@
   // A country or a subject opens its page; a whole field ("Nursing") filters the list of subjects.
   const names = [...W.countries, ...W.subjects].map((d) => ({ id: d.id, name: d.name, en: d.en }));
   names.push(...Array.from(new Map(W.subjects.map((s) => [s.field, s.fieldEn])), ([f, en]) => ({ field: f, name: f, en })));
+  // The five studies can be found too: OpenAlex has no subject for health policy or medical education, for example.
+  const STUDY = { meded: "medical education แพทยศาสตรศึกษา", econ: "", palli: "palliative care ประคับประคอง", devecon: "", hpsr: "health policy health systems นโยบายสุขภาพ ระบบสุขภาพ" };
+  document.querySelectorAll(".w-deep a").forEach((a) => { const name = a.querySelector("b, strong, span").textContent.trim(), key = a.getAttribute("href").split("/").slice(-2)[0]; names.push({ href: a.href, name, en: STUDY[key] }); });
   $("search-list").innerHTML = names.map((d) => `<option value="${esc(d.name)}">`).join("");
   const ALIAS = { usa: "US", us: "US", america: "US", uk: "GB", britain: "GB", "great britain": "GB", england: "GB", uae: "AE", korea: "KR", "s. korea": "KR", "viet nam": "VN", turkey: "TR", "ivory coast": "CI", burma: "MM", swaziland: "SZ", "czech republic": "CZ",
     holland: "NL", "cape verde": "CV", "east timor": "TL", drc: "CD", "democratic republic of the congo": "CD", macedonia: "MK", vatican: "VA", aotearoa: "NZ",
@@ -344,6 +347,7 @@
   }
   function go(d) {
     $("search-hits").innerHTML = "";
+    if (d.href) return void location.assign(d.href);
     if (d.id) return void open(d.id);
     q.value = d.name; subjects(); $("subjects").scrollIntoView();
   }
@@ -353,7 +357,7 @@
     const text = $("search").value.trim(); hits = find(text);
     const exact = hits.length === 1 && hits[0].id;
     $("search-msg").textContent = !text || exact ? "" : hits.length ? T.hits(hits.length) : T.notFound;
-    $("search-hits").innerHTML = exact ? "" : hits.slice(0, 8).map((d, i) => `<li><button type="button" data-i="${i}">${esc(d.name)}${d.field ? ` <small>${T.wholeField(W.subjects.filter((s) => s.field === d.field).length)}</small>` : ""}</button></li>`).join("");
+    $("search-hits").innerHTML = exact ? "" : hits.slice(0, 8).map((d, i) => `<li><button type="button" data-i="${i}">${esc(d.name)}${d.field ? ` <small>${T.wholeField(W.subjects.filter((s) => s.field === d.field).length)}</small>` : d.href ? ` <small>${T.study}</small>` : ""}</button></li>`).join("");
     if (exact) go(hits[0]);
   });
   $("search-hits").addEventListener("click", (evt) => { const b = evt.target.closest("button"); if (b) { $("search-msg").textContent = ""; go(hits[+b.dataset.i]); } });
